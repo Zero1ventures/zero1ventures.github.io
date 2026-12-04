@@ -79,7 +79,7 @@
 </div>
 <script>
 (function(){
-  const URL_ = window.DHI.functionsUrl + "/dhi-leads";
+  const URL_ = window.DHI.functionsUrl + "/leads";
   const NAMES = {general:"Home inspection",warranty11:"11-month warranty",wind:"Wind mitigation",fourpoint:"4-point",wdo:"WDO",pool:"Pool & spa",sewer:"Sewer scope",hud:"Manufactured (HUD)"};
   let key = ""; try { key = sessionStorage.getItem("dhi_key") || ""; } catch(e){}
   let leads = [], filter = "all", selId = null;
@@ -101,7 +101,7 @@
   const isHot = (l) => score(l) >= 5;
 
   async function load(){
-    const r = await fetch(URL_, { headers: { "x-demo-key": key } });
+    const r = await fetch(URL_, { headers: { "x-api-key": key } });
     if (r.status === 401) throw new Error("bad key");
     leads = (await r.json()).leads || [];
     render();
@@ -148,7 +148,7 @@
         <dt>Consent</dt><dd class="fine">${new Date(l.consent_at).toLocaleString()} · IP ${esc(l.consent_ip||"?")}<br>${esc(l.consent_text)}</dd>
       </dl>`;
     $("#st").addEventListener("change", async (e) => {
-      await fetch(URL_, { method:"PATCH", headers:{ "x-demo-key":key, "content-type":"application/json" }, body: JSON.stringify({ id:l.id, status:e.target.value }) });
+      await fetch(URL_, { method:"PATCH", headers:{ "x-api-key":key, "content-type":"application/json" }, body: JSON.stringify({ id:l.id, status:e.target.value }) });
       l.status = e.target.value; l.updated_at = new Date().toISOString(); render();
     });
   }

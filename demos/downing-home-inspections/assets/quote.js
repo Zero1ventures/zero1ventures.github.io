@@ -227,8 +227,8 @@
     };
     btn.disabled = true; btn.textContent = "Sending…";
     try {
-      const r = await fetch(window.DHI.functionsUrl + "/dhi-leads", {
-        method: "POST", headers: { "content-type": "application/json", "x-demo-pass": window.dhiPass() }, body: JSON.stringify(body)
+      const r = await fetch(window.DHI.functionsUrl + "/leads", {
+        method: "POST", headers: { "content-type": "application/json", "x-api-key": window.DHI.formKey }, body: JSON.stringify(body)
       });
       if (!r.ok) throw new Error((await r.json().catch(() => ({}))).error || r.status);
       $("#done-title").textContent = state.mode === "booking" ? "Request received" : "Quote sent";
