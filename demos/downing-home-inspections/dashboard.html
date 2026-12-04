@@ -72,7 +72,7 @@
     </div>
     <div class="filters" id="filters">
       <button data-f="all" class="on">All</button><button data-f="hot">Hot</button><button data-f="booking">Booking requests</button>
-      <button data-f="quote">Quote only</button><button data-f="agent">From agents</button><button data-f="insurance">Insurance</button><button data-f="completed">Completed</button>
+      <button data-f="quote">Quote only</button><button data-f="callback">Chat callbacks</button><button data-f="agent">From agents</button><button data-f="insurance">Insurance</button><button data-f="completed">Completed</button>
     </div>
     <div class="split"><div class="list" id="list"></div><div class="detail" id="detail"><p class="empty">Select a lead.</p></div></div>
   </div>
@@ -90,7 +90,7 @@
   // Hot = booking request with a preferred date within 7 days, or an agent, or still new after a booking request.
   function score(l){
     let s = 0;
-    if (l.lead_type === "booking") s += 3;
+    if (l.lead_type === "booking" || l.lead_type === "callback") s += 3;
     if (l.role === "agent") s += 2;
     if (l.preferred_date) { const d = (new Date(l.preferred_date) - new Date())/864e5; if (d <= 7) s += 3; }
     if ((l.estimate_total||0) >= 400) s += 1;
@@ -122,7 +122,8 @@
       .sort((a,b) => score(b) - score(a) || new Date(b.created_at) - new Date(a.created_at));
     $("#list").innerHTML = f.length ? f.map(l => `<div class="item is-${esc(l.status)}${l.id===selId?" sel":""}" data-id="${l.id}">
       <b>${esc(l.name)}</b><span class="badges">${isHot(l)?'<span class="badge hot">hot</span>':""}<span class="badge st-${esc(l.status)}">${esc(l.status)}</span></span>
-      <small>${esc((l.services||[]).map(s=>NAMES[s]||s).join(", "))}</small><small>${money(l.estimate_total)}</small>
+      ${l.lead_type === "callback" ? `<small>Callback request (chat)</small><small>${esc((l.notes||"").split("\n")[0])}</small>`
+        : `<small>${esc((l.services||[]).map(s=>NAMES[s]||s).join(", "))}</small><small>${money(l.estimate_total)}</small>`}
       <small>${esc(l.address||"")}</small><small>${new Date(l.created_at).toLocaleDateString()}</small></div>`).join("")
       : '<p class="empty">No leads here yet.</p>';
     if (selId) detail(leads.find(l => l.id === selId));
@@ -136,16 +137,16 @@
       <p>${l.phone?`<a class="btn btn-primary btn-sm" href="tel:${esc(l.phone)}">Call ${esc(l.phone)}</a> `:""}${l.phone?`<a class="btn btn-ghost btn-sm" href="sms:${esc(l.phone)}">Text</a> `:""}${l.email?`<a class="btn btn-ghost btn-sm" href="mailto:${esc(l.email)}">Email</a>`:""}</p>
       <label class="field" style="max-width:220px"><span>Status</span><select id="st">${["new","contacted","scheduled","completed","lost"].map(s=>`<option${s===l.status?" selected":""}>${s}</option>`).join("")}</select></label>
       <dl>
-        <dt>Request</dt><dd>${l.lead_type === "booking" ? "Booking request" : "Quote only"}</dd>
-        <dt>Preferred</dt><dd>${esc(l.preferred_date||"—")} ${esc(l.time_window||"")}</dd>
-        <dt>Role</dt><dd>${esc(l.role||"—")}${l.agent_name?` · agent: ${esc(l.agent_name)}`:""}</dd>
+        <dt>Request</dt><dd>${{booking:"Booking request",callback:"Callback request (chat)"}[l.lead_type] || "Quote only"}</dd>
+        ${l.lead_type === "callback" ? "" : `<dt>Preferred</dt><dd>${esc(l.preferred_date||"—")} ${esc(l.time_window||"")}</dd>
+        <dt>Role</dt><dd>${esc(l.role||"—")}${l.agent_name?` · agent: ${esc(l.agent_name)}`:""}</dd>`}
         <dt>Address</dt><dd>${esc(l.address||"—")}</dd>
-        <dt>Property</dt><dd>${esc(l.sqft||"?")} sq ft · built ${esc(l.year_built||"?")} · ${esc(l.home_type||"")}</dd>
-        <dt>Estimate</dt><dd>${lines}<br><b>${money(l.estimate_total)}</b></dd>
-        <dt>Notes</dt><dd>${esc(l.notes||"—")}</dd>
+        ${l.lead_type === "callback" ? "" : `<dt>Property</dt><dd>${esc(l.sqft||"?")} sq ft · built ${esc(l.year_built||"?")} · ${esc(l.home_type||"")}</dd>
+        <dt>Estimate</dt><dd>${lines}<br><b>${money(l.estimate_total)}</b></dd>`}
+        <dt>${l.lead_type === "callback" ? "About" : "Notes"}</dt><dd style="white-space:pre-line">${esc(l.notes||"—")}</dd>
         <dt>Received</dt><dd>${new Date(l.created_at).toLocaleString()}</dd>
         <dt>Source</dt><dd>${esc(l.source_page||"")} ${l.referrer?"· from "+esc(l.referrer):""}</dd>
-        <dt>Consent</dt><dd class="fine">${new Date(l.consent_at).toLocaleString()} · IP ${esc(l.consent_ip||"?")}<br>${esc(l.consent_text)}</dd>
+        <dt>Consent</dt><dd class="fine">${new Date(l.consent_at).toLocaleString()} ${l.consent_ip ? " · IP "+esc(l.consent_ip) : l.source_page === "chat" ? " · confirmed in chat" : ""}<br>${esc(l.consent_text)}</dd>
       </dl>`;
     $("#st").addEventListener("change", async (e) => {
       await fetch(URL_, { method:"PATCH", headers:{ "x-api-key":key, "content-type":"application/json" }, body: JSON.stringify({ id:l.id, status:e.target.value }) });

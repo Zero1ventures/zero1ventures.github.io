@@ -22,6 +22,8 @@
  *           data-badge="AI"                         (small label after the title)
  *           data-feedback="off"                     (hide thumbs up/down; on by default)
  *           data-position="right"                   (right | left)
+ *           data-mobile-offset="64"                 (px to lift the launcher above a fixed bottom bar on small screens)
+ *           data-mobile-width="880"                 (max viewport width for data-mobile-offset; default 880)
  *           data-support-email="support@example.com"
  *           data-consent="Custom consent text"
  *           data-privacy-url="https://example.com/privacy"></script>
@@ -49,6 +51,9 @@
     greeting: ds.greeting || "Hi! How can I help?",
     color: hex(ds.color, "#2563eb"),                 // header
     position: ds.position === "left" ? "left" : "right",
+    // Lift the launcher above a site's fixed bottom bar on small screens: data-mobile-offset="64" (px), below data-mobile-width (default 880).
+    mobileOffset: Math.max(0, Math.min(200, parseInt(ds.mobileOffset, 10) || 0)),
+    mobileWidth: Math.max(320, Math.min(1400, parseInt(ds.mobileWidth, 10) || 880)),
     supportEmail: ds.supportEmail || "",
     privacyUrl: ds.privacyUrl || "",
     consent: ds.consent || "You're chatting with an AI assistant. It answers from our help articles, can't see or change your account, and can make mistakes. Chats are recorded and may be reviewed to improve answers. Please don't share passwords, codes, payment details or other personal information.",
@@ -106,6 +111,8 @@
     ".panel{position:fixed;bottom:88px;" + side + ":20px;width:380px;max-width:calc(100vw - 24px);height:560px;max-height:calc(100vh - 110px);background:#fff;color:#1f2937;border:1px solid rgba(0,0,0,.08);border-radius:16px;box-shadow:0 16px 48px rgba(0,0,0,.24);display:none;flex-direction:column;overflow:hidden;z-index:2147483001;font-size:14.5px;line-height:1.5}",
     ".panel.open{display:flex}",
     "@media (max-width:480px){.panel{inset:0;width:100%;height:100%;max-width:none;max-height:none;border-radius:0;bottom:0}.launch.hide,.teaser.hide{display:none}.launch{bottom:16px;" + side + ":16px}.teaser{bottom:82px;" + side + ":16px}}",
+    CFG.mobileOffset ? "@media (max-width:" + CFG.mobileWidth + "px){.launch{bottom:" + (16 + CFG.mobileOffset) + "px}.teaser{bottom:" + (82 + CFG.mobileOffset) + "px}.panel{bottom:" + (88 + CFG.mobileOffset) + "px;max-height:calc(100vh - " + (110 + CFG.mobileOffset) + "px)}}" : "",
+    CFG.mobileOffset ? "@media (max-width:480px){.panel{bottom:0;max-height:none}}" : "",
     ".head{background:var(--brand);color:var(--on-brand);padding:14px 16px;display:flex;align-items:flex-start;justify-content:space-between;gap:8px}",
     ".head b{display:block;font:700 17px/1.2 " + HEAD + "}.head span{display:block;margin-top:2px;font-size:12.5px;opacity:.85}",
     ".head.solo{align-items:center}",
@@ -280,10 +287,10 @@
     if (!d || !d.action_id) return;
     log.querySelectorAll(".card .row").forEach(function (r) { r.remove(); });   // older proposals can't be confirmed anymore
     var card = add("card", "<b>" + esc(d.title || "Please confirm") + "</b>" + (d.lines || []).map(function (l) { return "<div>" + esc(l) + "</div>"; }).join("") +
-      "<div class='row'><button class='ok' type='button'>Confirm</button><button class='chg' type='button'>Change</button></div>");
+      "<div class='row'><button class='ok' type='button'>" + esc(d.confirm_label || "Confirm") + "</button><button class='chg' type='button'>Change</button></div>");
     var row = card.querySelector(".row");
     function status(t) { row.remove(); var st = document.createElement("div"); st.className = "st"; st.textContent = t; card.appendChild(st); }
-    card.querySelector(".chg").addEventListener("click", function () { if (busy) return; status("Not booked"); ask("I'd like to change something."); });
+    card.querySelector(".chg").addEventListener("click", function () { if (busy) return; status(d.undone_label || "Not booked"); ask("I'd like to change something."); });
     card.querySelector(".ok").addEventListener("click", async function () {
       if (busy) return;
       busy = true; send.disabled = true;
@@ -296,9 +303,9 @@
         okRes = res.ok && r.ok;
       } catch (e) {}
       busy = false; send.disabled = false;
-      if (okRes) { status("Booked" + (r.ref ? " · Ref " + r.ref : "")); if (r.message && !r.repeat) add("m b", render(r.message)); }
+      if (okRes) { status((d.done_label || "Booked") + (r.ref ? " · Ref " + r.ref : "")); if (r.message && !r.repeat) add("m b", render(r.message)); }
       else if (r.error === "busy") { row.querySelectorAll("button").forEach(function (b) { b.disabled = false; }); }
-      else { status("Not booked"); add("m e", esc(r.message || "Sorry, that didn't go through.") + supportLine()); }
+      else { status(d.undone_label || "Not booked"); add("m e", esc(r.message || "Sorry, that didn't go through.") + supportLine()); }
       log.scrollTop = log.scrollHeight;
     });
   }
