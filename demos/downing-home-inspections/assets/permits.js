@@ -57,7 +57,11 @@
     }
     $("#ps-results").innerHTML = out.join("") ||
       `<div class="pcard pending"><h3>No match yet</h3><p>We cover Orange, Osceola, Seminole, Lake and Polk counties. Try the county name, or call Neil and he'll point you to the right office.</p></div>`;
-    $("#ps-count").textContent = q ? `${shown} result${shown === 1 ? "" : "s"} for "${$("#ps-q").value.trim()}"` : "";
+    // People often type a street address; the directory only knows places.
+    const looksLikeAddress = /\d/.test($("#ps-q").value);
+    $("#ps-count").textContent = looksLikeAddress
+      ? "Type the city or county, not the street address. You'll search the address on the official site."
+      : q ? `${shown} result${shown === 1 ? "" : "s"} for "${$("#ps-q").value.trim()}"` : "";
   }
 
   $("#ps-q").addEventListener("input", render);
