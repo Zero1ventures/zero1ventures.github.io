@@ -210,3 +210,10 @@ details > div { padding-top: .6rem; color: var(--ink); }
 .page-head + section { padding-top: clamp(2.2rem, 5vw, 3.2rem); }
 .prose > :first-child { margin-top: 0; }
 .hero { padding-bottom: clamp(3rem, 6vw, 4.5rem); }
+.portrait-img { width: 100%; max-width: 341px; border-radius: var(--radius); box-shadow: 0 18px 40px -28px rgba(47,70,57,.5); }
+.meet { display: grid; grid-template-columns: 220px 1fr; gap: clamp(1.5rem, 4vw, 3rem); align-items: center; max-width: 900px; }
+.meet img { width: 220px; border-radius: var(--radius); }
+@media (max-width: 640px) { .meet { grid-template-columns: 1fr; } .meet img { width: 180px; } }
+.about-grid { display: grid; grid-template-columns: 341px 1fr; gap: clamp(2rem, 5vw, 4rem); align-items: start; max-width: 1000px; }
+.about-grid .portrait-img { position: sticky; top: 100px; }
+@media (max-width: 760px) { .about-grid { grid-template-columns: 1fr; } .about-grid .portrait-img { position: static; max-width: 260px; } }
