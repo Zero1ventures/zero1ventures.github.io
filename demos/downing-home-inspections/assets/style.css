@@ -275,3 +275,13 @@ input:focus,select:focus,textarea:focus{outline:2px solid var(--accent);outline-
 
 
 .estimate td small{font-weight:400}
+/* Hero "Need a quick answer?" box: opens the Zorah chat with the question */
+.askbox{margin:22px 0 4px;background:#fff;border:1px solid var(--line);border-radius:12px;padding:16px;box-shadow:0 6px 20px rgba(18,50,79,.06);max-width:560px}
+.askbox label{display:block;font-family:var(--head);font-weight:700;color:var(--navy-2);margin-bottom:8px}
+.askrow{display:flex;gap:8px}
+.askrow input{flex:1;min-width:0}
+.askrow .btn{flex:none;padding-left:22px;padding-right:22px}
+.askchips{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
+.askchips button{font:inherit;font-size:.9rem;font-weight:600;color:var(--accent-2);background:#EEF6FB;border:1px solid #CFE6F4;border-radius:999px;padding:6px 12px;cursor:pointer}
+.askchips button:hover{background:#DDEFFA}
+.askfine{margin:10px 0 0;font-size:.85rem;color:var(--muted)}

@@ -28,7 +28,8 @@
  *           data-consent="Custom consent text"
  *           data-privacy-url="https://example.com/privacy"></script>
  *
- * JS API: window.Zorah.open(), window.Zorah.close()
+ * JS API: window.Zorah.open(), window.Zorah.open("question") opens the chat and sends that question
+ *         (after the visitor accepts the consent notice, if they haven't yet), window.Zorah.close()
  */
 (function () {
   "use strict";
@@ -154,6 +155,7 @@
     ".consent{padding:18px 16px;display:flex;flex-direction:column;gap:14px;font-size:13.5px;color:#374151;background:#fff;flex:1;overflow-y:auto}",
     ".consent .go{background:var(--accent);color:var(--on-accent);border:0;border-radius:12px;padding:12px 18px;font:700 15px/1 " + HEAD + ";cursor:pointer;align-self:flex-start}",
     ".consent a{color:var(--brand);font-weight:600}",
+    ".consent .pq{background:#f3f4f6;border-radius:10px;padding:10px 12px;color:#111827;font-weight:600;white-space:pre-wrap;word-break:break-word}",
     "form{display:flex;gap:8px;padding:10px;border-top:1px solid #e5e7eb;background:#fff}",
     "textarea{flex:1;resize:none;border:1.5px solid #d1d5db;border-radius:12px;padding:9px 11px;font-size:14px;min-height:42px;max-height:120px;color:#1f2937}",
     "textarea:focus{border-color:var(--accent);outline:none}",
@@ -315,8 +317,14 @@
     consentBox.hidden = false; log.hidden = true; form.hidden = true;
     consentBox.innerHTML = "<div>" + esc(CFG.consent) + (CFG.privacyUrl ? " <a href='" + esc(CFG.privacyUrl) + "' target='_blank' rel='noopener noreferrer'>Privacy Policy</a>" : "") + "</div>" +
       "<button class='go' type='button'>Start chat</button>";
+    if (pendingQ) {
+      var pq = document.createElement("div"); pq.className = "pq";
+      pq.textContent = "Your question: " + pendingQ;
+      consentBox.insertBefore(pq, consentBox.querySelector(".go"));
+    }
     consentBox.querySelector(".go").addEventListener("click", function () {
       consented = true; store.set("consent", "1"); showChat();
+      if (pendingQ) { var q = pendingQ; pendingQ = null; askNow(q); }
     });
   }
   function showChat() {
@@ -333,10 +341,20 @@
     setTimeout(function () { ta.focus(); }, 0);
   }
 
-  function open() {
+  // A question passed by the page (e.g. an "Ask" box) waits for consent if needed, then is sent.
+  var pendingQ = null;
+  function askNow(q) {
+    var sg = log.querySelector(".sugg"); if (sg) sg.remove();
+    if (busy) { ta.value = q; return; }
+    ask(q);
+  }
+  function open(q) {
+    q = typeof q === "string" ? q.trim().slice(0, 1000) : "";
+    if (q && !consented) pendingQ = q;
     panel.classList.add("open"); launch.setAttribute("aria-expanded", "true"); launch.classList.add("hide");
     hideTeaser(true);
     consented ? showChat() : showConsent();
+    if (q && consented) askNow(q);
   }
   function close() {
     panel.classList.remove("open"); launch.setAttribute("aria-expanded", "false"); launch.classList.remove("hide"); launch.focus();
