@@ -31,7 +31,7 @@
     var g = document.createElement("div");
     g.id = "gate";
     g.innerHTML =
-      '<form><h2>Concept preview</h2><p>This is a private concept demo by Zero1 Ventures. Enter the passcode to continue.</p>' +
+      '<form><h2>Stahl Therapy</h2><p>This site is in private preview. Enter the passcode to continue.</p>' +
       '<label><span>Passcode</span><input type="password" autocomplete="off" required></label>' +
       '<p class="err" aria-live="polite"></p><button class="btn btn-primary" type="submit">Open preview</button></form>';
     document.body.prepend(g);
