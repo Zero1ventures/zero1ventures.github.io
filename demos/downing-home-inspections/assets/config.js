@@ -1,6 +1,9 @@
 // Downing Home Inspections concept — shared config
 window.DHI = {
   functionsUrl: "https://qnrhpgxndmktegittmii.supabase.co/functions/v1", // Zorah (Z1 Platform)
+  supabaseUrl: "https://qnrhpgxndmktegittmii.supabase.co",
+  publishableKey: "sb_publishable_1cOXWznZBN2ZEMv5ul0adw_k4jpW0dz", // public by design; RLS protects the data
+  tenant: "downing",
   // Public, origin-locked key: it can only submit leads from zero1co.com, never read them.
   formKey: "zf_dhi_2uG1NdjMehn5v7zCqOhz9-b7hAJsSxNa",
   passHash: "a7e5f99378a481a04a9147e4e3ee27dbd14c77b52f86ae1abe1ceb054ce9df67",
