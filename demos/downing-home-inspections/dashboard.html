@@ -65,10 +65,10 @@
     <div class="tiles">
       <div class="tile"><b id="t-new">0</b><span>New, not contacted</span></div>
       <div class="tile"><b id="t-book">0</b><span>Open booking requests</span></div>
-      <div class="tile"><b id="t-value">$0</b><span>Open estimate value</span></div>
+      <div class="tile"><b id="t-value">$0</b><span>Open value (starting prices)</span></div>
       <div class="tile"><b id="t-week">0</b><span>Leads, last 7 days</span></div>
       <div class="tile closed"><b id="t-booked">0</b><span>Completed bookings</span></div>
-      <div class="tile closed"><b id="t-closed">$0</b><span>Closed estimate value</span></div>
+      <div class="tile closed"><b id="t-closed">$0</b><span>Closed value (starting prices)</span></div>
     </div>
     <div class="filters" id="filters">
       <button data-f="all" class="on">All</button><button data-f="hot">Hot</button><button data-f="booking">Booking requests</button>
@@ -80,7 +80,7 @@
 <script>
 (function(){
   const URL_ = window.DHI.functionsUrl + "/leads";
-  const NAMES = {general:"Home inspection",warranty11:"11-month warranty",wind:"Wind mitigation",fourpoint:"4-point",wdo:"WDO",pool:"Pool & spa",sewer:"Sewer scope",hud:"Manufactured (HUD)"};
+  const NAMES = {general:"Home inspection",prelisting:"Pre-listing",warranty11:"11-month warranty",wind:"Wind mitigation",fourpoint:"4-point",wdo:"WDO",pool:"Pool & spa",sewer:"Sewer scope",rush:"EXPRESS requested",hud:"Manufactured (HUD)"};
   let key = ""; try { key = sessionStorage.getItem("dhi_key") || ""; } catch(e){}
   let leads = [], filter = "all", selId = null;
   const $ = (q) => document.querySelector(q);
@@ -92,6 +92,7 @@
     let s = 0;
     if (l.lead_type === "booking" || l.lead_type === "callback") s += 3;
     if (l.role === "agent") s += 2;
+    if ((l.services||[]).includes("rush")) s += 3; // asked for express scheduling
     if (l.preferred_date) { const d = (new Date(l.preferred_date) - new Date())/864e5; if (d <= 7) s += 3; }
     if ((l.estimate_total||0) >= 400) s += 1;
     if (l.status !== "new") s -= 2;
@@ -130,7 +131,7 @@
   }
   function detail(l){
     if (!l) return;
-    const lines = (l.estimate_lines||[]).map(x => `${esc(x.label)}: ${money(x.price)}`).join("<br>");
+    const lines = (l.estimate_lines||[]).map(x => `${esc(x.label)}: ${x.from ? "from " : ""}${money(x.price)}`).join("<br>");
     const bar = l.status === "completed" ? `<p class="donebar">\u2713 Completed${l.updated_at?" · "+new Date(l.updated_at).toLocaleDateString():""} · ${money(l.estimate_total)}</p>`
       : l.status === "lost" ? `<p class="lostbar">Marked lost</p>` : "";
     $("#detail").innerHTML = `${bar}<h2 style="font-size:1.4rem">${esc(l.name)}</h2>
@@ -142,7 +143,7 @@
         <dt>Role</dt><dd>${esc(l.role||"—")}${l.agent_name?` · agent: ${esc(l.agent_name)}`:""}</dd>`}
         <dt>Address</dt><dd>${esc(l.address||"—")}</dd>
         ${l.lead_type === "callback" ? "" : `<dt>Property</dt><dd>${esc(l.sqft||"?")} sq ft · built ${esc(l.year_built||"?")} · ${esc(l.home_type||"")}</dd>
-        <dt>Estimate</dt><dd>${lines}<br><b>${money(l.estimate_total)}</b></dd>`}
+        <dt>Estimate</dt><dd>${lines}<br><b>${money(l.estimate_total)}</b>${(l.estimate_lines||[]).some(x=>x.from)?" <small class=\"fine\">starting total &middot; you set the final price</small>":""}</dd>`}
         <dt>${l.lead_type === "callback" ? "About" : "Notes"}</dt><dd style="white-space:pre-line">${esc(l.notes||"—")}</dd>
         <dt>Received</dt><dd>${new Date(l.created_at).toLocaleString()}</dd>
         <dt>Source</dt><dd>${esc(l.source_page||"")} ${l.referrer?"· from "+esc(l.referrer):""}</dd>

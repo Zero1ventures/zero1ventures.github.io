@@ -1,79 +1,34 @@
 // Instant quote + booking request (Downing Home Inspections concept)
 (function () {
+  // Starting prices only (Dec 2026): visitors see where each inspection starts, never a calculated total.
+  // Neil confirms the real price. estimate_total sent with the lead is the sum of starting prices,
+  // a floor that only the lead inbox shows.
   const P = window.DHI.pricing;
-  const ORDER = ["general", "warranty11", "wind", "fourpoint", "wdo", "pool", "sewer", "hud"];
-  const NAMES = {
-    general: P.general.label, warranty11: P.warranty11.label, wind: P.wind.label, fourpoint: P.fourpoint.label,
-    wdo: P.wdo.label, pool: P.pool.label, sewer: P.sewer.label, hud: P.hud.label
-  };
+  const PRIMARY = ["general", "prelisting", "warranty11"];
 
-  function sizePrice(cfg, sqft) {
-    sqft = Math.max(400, Number(sqft) || 2000);
-    for (const [max, price] of cfg.tiers) if (sqft <= max) return price;
-    const [lastMax, lastPrice] = cfg.tiers[cfg.tiers.length - 1];
-    return Math.round((lastPrice + (sqft - lastMax) * cfg.over) / 5) * 5;
-  }
-
-  // Returns { lines:[{key,label,price,note}], total, saved }
-  function estimate(sel, prop) {
-    const s = new Set(sel);
-    if (s.has("general") && s.has("warranty11")) s.delete("warranty11");
+  // Returns { lines:[{key,label,price,from,note}], total }
+  function estimate(sel) {
+    const s = new Set(sel.filter((k) => P[k] && k !== "rush"));
+    // A pre-listing or 11-month inspection is a full inspection, so drop duplicates of the general one.
+    if (s.has("general")) { s.delete("warranty11"); s.delete("prelisting"); }
+    if (s.has("prelisting")) s.delete("warranty11");
+    const primary = PRIMARY.find((k) => s.has(k)) || null;
     const lines = [];
-    let saved = 0;
-    const primary = s.has("general") ? "general" : s.has("warranty11") ? "warranty11" : null;
-    const year = Number(prop.year) || 0;
-    const age = year ? new Date().getFullYear() - year : 0;
-
-    if (primary) {
-      const cfg = P[primary];
-      let price = sizePrice(cfg, prop.sqft);
-      let note = (Number(prop.sqft) || 2000).toLocaleString() + " sq ft";
-      if (cfg.ageOver40 && age > 40) { price += cfg.ageOver40; note += ", built " + year; }
-      if (prop.type === "condo") { price -= 25; note += ", condo"; }
-      lines.push({ key: primary, label: cfg.label, price, note });
+    if (primary) lines.push({ key: primary, label: P[primary].label, price: P[primary].from, from: true, note: "price depends on size, age and add-ons" });
+    for (const k of ["wind", "fourpoint"]) if (s.has(k)) {
+      lines.push(primary
+        ? { key: k, label: P[k].label, price: P[k].addon, from: true, note: "add-on rate with your inspection" }
+        : { key: k, label: P[k].label, price: P[k].standalone, from: false, note: s.has("wind") && s.has("fourpoint") && k === "fourpoint" ? "booked with wind mitigation, Neil may quote a package price" : "" });
     }
-    const wantWind = s.has("wind"), want4 = s.has("fourpoint");
-    if (!primary && wantWind && want4) {
-      const sep = P.wind.standalone + P.fourpoint.standalone;
-      lines.push({ key: "windfour", label: "Wind mitigation + 4-point bundle", price: P.windFourBundle, note: "insurance bundle" });
-      saved += sep - P.windFourBundle;
-    } else {
-      for (const k of ["wind", "fourpoint"]) if (s.has(k)) {
-        const price = primary ? P[k].addon : P[k].standalone;
-        if (primary) saved += P[k].standalone - P[k].addon;
-        lines.push({ key: k, label: P[k].label, price, note: primary ? "add-on rate" : "" });
-      }
-    }
-    let first = !primary && !(wantWind || want4);
-    for (const k of ["wdo", "pool", "sewer", "hud"]) if (s.has(k)) {
-      const addon = !first;
-      const price = addon ? P[k].addon : P[k].standalone;
-      if (addon) saved += P[k].standalone - P[k].addon;
-      lines.push({ key: k, label: P[k].label, price, note: addon ? "add-on rate" : "" });
-      first = false;
-    }
+    for (const k of ["wdo", "pool", "sewer"]) if (s.has(k)) lines.push({ key: k, label: P[k].label, price: P[k].from, from: true, note: "" });
     const total = lines.reduce((a, l) => a + l.price, 0);
-    return { lines, total, saved };
+    return { lines, total };
   }
   window.dhiEstimate = estimate;
 
   const $ = (q, el = document) => el.querySelector(q);
   const $$ = (q, el = document) => [...el.querySelectorAll(q)];
   const money = (n) => "$" + n.toLocaleString();
-
-  // ---------- hero quick quote ----------
-  const qq = $("#qq");
-  if (qq) {
-    const upd = () => {
-      const svc = $("#qq-svc").value;
-      const sel = svc === "insurance" ? ["wind", "fourpoint"] : [svc];
-      const e = estimate(sel, { sqft: $("#qq-sqft").value, year: $("#qq-year").value });
-      $("#qq-total").textContent = money(e.total);
-      $("#qq-go").href = qq.dataset.quote + "?s=" + sel.join(",") + "&sqft=" + encodeURIComponent($("#qq-sqft").value) + "&year=" + encodeURIComponent($("#qq-year").value);
-    };
-    $$("select,input", qq).forEach((el) => el.addEventListener("input", upd));
-    upd();
-  }
 
   // ---------- wizard ----------
   const wiz = $("#wizard");
@@ -87,12 +42,13 @@
   if (params.get("sqft")) $("#sqft").value = params.get("sqft");
   if (params.get("year")) $("#year").value = params.get("year");
 
-  const PRESETS = { buying: ["general", "wdo", "wind", "fourpoint"], insurance: ["wind", "fourpoint"], newbuild: ["warranty11"], other: [] };
+  const PRESETS = { buying: ["general", "wdo", "wind", "fourpoint"], selling: ["prelisting"], insurance: ["wind", "fourpoint"], newbuild: ["warranty11"] };
   $$("input[name=reason]", wiz).forEach((r) => r.addEventListener("change", () => {
     $$("input[name=svc]", wiz).forEach((cb) => (cb.checked = PRESETS[r.value].includes(cb.value)));
   }));
 
   function selected() { return $$("input[name=svc]:checked", wiz).map((c) => c.value); }
+  function withRush() { const f = $("#contact-form"); return selected().concat(state.mode === "booking" && f.rush && f.rush.checked ? ["rush"] : []); }
   function prop() {
     return { sqft: $("#sqft").value, year: $("#year").value, type: $("#htype").value, address: $("#addr").value.trim() };
   }
@@ -106,10 +62,9 @@
 
   function renderEstimate() {
     const e = estimate(selected(), prop());
-    const rows = e.lines.map((l) => `<tr><td>${l.label}${l.note ? `<br><small class="fine">${l.note}</small>` : ""}</td><td>${money(l.price)}</td></tr>`).join("");
-    $("#est").innerHTML = `<table>${rows}<tr class="total"><td>Estimated total</td><td>${money(e.total)}</td></tr></table>` +
-      (e.saved > 0 ? `<p class="save-note">You save ${money(e.saved)} by bundling.</p>` : "") +
-      `<p class="fine">Estimate based on what you entered. Neil confirms the final price before your inspection; nothing is charged online.</p>`;
+    const rows = e.lines.map((l) => `<tr><td>${l.label}${l.note ? `<br><small class="fine">${l.note}</small>` : ""}</td><td>${l.from ? "from " : ""}${money(l.price)}</td></tr>`).join("");
+    $("#est").innerHTML = `<table>${rows}</table>` +
+      `<p class="fine" style="margin-top:12px">These are starting prices. Every home is different, so Neil confirms your exact price by call or text before the inspection. Nothing is charged online.</p>`;
     state.est = e;
   }
 
@@ -131,7 +86,7 @@
     else if (to === "book" || to === "quote") {
       state.mode = to === "book" ? "booking" : "quote";
       $$(".book-only", wiz).forEach((el) => (el.hidden = state.mode !== "booking"));
-      $("#submit-btn").textContent = state.mode === "booking" ? "Request this inspection" : "Send me this quote";
+      $("#submit-btn").textContent = state.mode === "booking" ? "Request this inspection" : "Send me a quote";
       show(3);
     }
   });
@@ -212,7 +167,7 @@
     const p = prop();
     const body = {
       lead_type: state.mode,
-      services: selected(),
+      services: withRush(),
       reason: ($("input[name=reason]:checked", wiz) || {}).value || null,
       address: p.address, sqft: Number(p.sqft) || null, year_built: Number(p.year) || null, home_type: p.type,
       estimate_total: state.est.total, estimate_lines: state.est.lines,
@@ -234,11 +189,11 @@
       $("#done-title").textContent = state.mode === "booking" ? "Request received" : "Quote sent";
       $("#done-msg").textContent = state.mode === "booking"
         ? `Thanks, ${name.split(" ")[0]}. Neil will call or text to confirm your date and time.`
-        : `Thanks, ${name.split(" ")[0]}. Your ${money(state.est.total)} estimate is saved and Neil will follow up.`;
+        : `Thanks, ${name.split(" ")[0]}. Neil will follow up with your price.`;
       show(4);
     } catch (e) {
       err.textContent = "Something went wrong sending that. Please call " + window.DHI.phone + ".";
-      btn.disabled = false; btn.textContent = state.mode === "booking" ? "Request this inspection" : "Send me this quote";
+      btn.disabled = false; btn.textContent = state.mode === "booking" ? "Request this inspection" : "Send me a quote";
     }
   });
 })();

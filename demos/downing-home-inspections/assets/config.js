@@ -8,16 +8,17 @@ window.DHI = {
   phoneHref: "tel:+17272434158",
   email: "neil.downing@outlook.com",
 
-  // PLACEHOLDER PRICING — replace with Neil's real prices before launch.
+  // Starting prices from Neil (Dec 2 2026 call). The site shows "starting at" prices only;
+  // Neil confirms every job's price himself. Keep in sync with tools/content.py.
   pricing: {
-    general: { label: "General home inspection", tiers: [[1500, 325], [2500, 375], [3500, 450], [5000, 550]], over: 0.12, ageOver40: 50 },
-    warranty11: { label: "11-month builder warranty inspection", tiers: [[1500, 300], [2500, 350], [3500, 425], [5000, 525]], over: 0.11, ageOver40: 0 },
-    wind: { label: "Wind mitigation", standalone: 100, addon: 75 },
-    fourpoint: { label: "4-point inspection", standalone: 100, addon: 75 },
-    windFourBundle: 150, // wind + 4-point together, without a general inspection
-    pool: { label: "Pool & spa", standalone: 150, addon: 100 },
-    wdo: { label: "WDO / termite report", standalone: 125, addon: 95 },
-    sewer: { label: "Sewer camera inspection", standalone: 225, addon: 175 },
-    hud: { label: "Manufactured home (HUD) certification", standalone: 250, addon: 200 }
+    general: { label: "General home inspection", from: 340 },
+    prelisting: { label: "Pre-listing inspection", from: 340 },
+    warranty11: { label: "11-month builder warranty inspection", from: 340 },
+    wind: { label: "Wind mitigation", standalone: 150, addon: 75 },
+    fourpoint: { label: "4-point inspection", standalone: 200, addon: 75 },
+    pool: { label: "Pool & spa (visual)", from: 100 },
+    wdo: { label: "WDO / termite report", from: 175 },
+    sewer: { label: "Sewer camera inspection", from: 275 },
+    rush: { label: "Express scheduling requested" }
   }
 };

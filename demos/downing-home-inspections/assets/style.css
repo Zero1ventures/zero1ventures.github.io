@@ -264,3 +264,14 @@ input:focus,select:focus,textarea:focus{outline:2px solid var(--accent);outline-
 @media (max-width:880px){.paths.four{grid-template-columns:1fr}}
 .ask-more{margin-top:18px;color:var(--muted)}
 .linkbtn{background:none;border:0;padding:0;font:inherit;color:var(--accent);text-decoration:underline;cursor:pointer}
+/* Dec 2026 updates: starting-price table, headshot, county pages, permit picker */
+.ptable{width:100%;border-collapse:collapse;margin-top:6px}
+.ptable td{padding:7px 0;border-bottom:1px solid var(--line);font-size:.98rem}
+.ptable td:last-child{text-align:right;font-weight:700;color:var(--navy-2);white-space:nowrap}
+.headshot{float:right;width:240px;height:auto;border-radius:10px;margin:0 0 16px 24px;box-shadow:0 10px 30px rgba(18,50,79,.12)}
+@media (max-width:620px){.headshot{float:none;display:block;width:100%;max-width:300px;margin:0 auto 18px}}
+.prose ul.cols2{columns:2;column-gap:28px}
+@media (max-width:520px){.prose ul.cols2{columns:1}}
+.psearch .ps-counties{margin:0 0 16px}
+.psearch select{width:100%}
+.estimate td small{font-weight:400}

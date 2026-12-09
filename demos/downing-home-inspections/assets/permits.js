@@ -1,4 +1,5 @@
 // Central Florida permit search directory (Downing Home Inspections concept)
+// Visitors pick a county and/or a city or community from a list (no free-text box). ?q=<name> preselects one.
 (function () {
   const D = window.DHI_PERMITS;
   if (!D) return;
@@ -6,6 +7,7 @@
   const esc = (s) => String(s ?? "").replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
   const norm = (s) => String(s || "").toLowerCase().replace(/^(city|town) of /, "").replace(/[^a-z0-9 ]/g, "").replace(/\bsaint\b/g, "st").replace(/\s+/g, " ").trim();
   const countyName = Object.fromEntries(D.counties.map((c) => [c.id, c.name]));
+  const sel = $("#ps-place");
   let county = "";
   const reportHref = (e) => {
     const body = `Hi Neil,\n\nA permit search link for ${e.name} isn't working.\n\nLinks on the card:\n${e.links.map((l) => `- ${l.label}: ${l.url}`).join("\n")}\n\nWhat happened (optional):\n`;
@@ -35,39 +37,51 @@
   }
 
   function render() {
-    const q = norm($("#ps-q").value);
+    const q = norm(sel.value);
     const out = [];
-    let shown = 0;
     for (const c of D.counties) {
       if (county && c.id !== county) continue;
-      const entries = D.entries.filter((e) => e.county === c.id);
       let cards = [];
-      for (const e of entries) {
-        if (!q || norm(e.name).includes(q) || norm(c.name).includes(q) || (e.keywords || []).some((k) => norm(k).includes(q))) { cards.push(card(e)); continue; }
-        const hit = (e.aliases || []).find((a) => norm(a).includes(q));
+      for (const e of D.entries.filter((x) => x.county === c.id)) {
+        if (!q || norm(e.name) === q || norm(c.name) === q || (e.keywords || []).some((k) => norm(k) === q)) { cards.push(card(e)); continue; }
+        const hit = (e.aliases || []).find((a) => norm(a) === q);
         if (hit) cards.push(card(e, `${esc(hit)} is an unincorporated community, so permits there are usually handled by ${esc(c.name)}. Confirm on the property appraiser record, since some edges have been annexed into nearby cities.`));
       }
-      const pend = c.pending.filter((p) => !q || norm(p).includes(q) || norm(c.name).includes(q));
+      const pend = c.pending.filter((p) => !q || norm(p) === q);
       if (q) cards = cards.concat(pend.map((p) => pendingCard(p, c.id)));
       if (!cards.length && !(!q && pend.length)) continue;
-      shown += cards.length;
       const pendNote = !q && pend.length
         ? `<p class="pc-pending">Also issue their own permits (links being verified): ${pend.map(esc).join(", ")}.</p>` : "";
       out.push(`<section class="pcounty"><h2>${esc(c.name)}</h2><div class="pgrid">${cards.join("")}</div>${pendNote}</section>`);
     }
     $("#ps-results").innerHTML = out.join("") ||
-      `<div class="pcard pending"><h3>No match yet</h3><p>We cover Orange, Osceola, Seminole, Lake and Polk counties. Try the county name, or call Neil and he'll point you to the right office.</p></div>`;
-    $("#ps-count").textContent = q ? `${shown} result${shown === 1 ? "" : "s"} for "${$("#ps-q").value.trim()}"` : "";
+      `<div class="pcard pending"><h3>Nothing in that county</h3><p>That city or community is in a different county. Pick "All counties" or call Neil and he'll point you to the right office.</p></div>`;
+    $("#ps-count").textContent = q ? `Showing the permit office for ${sel.value}. Search the property's address on that site.` : "";
   }
 
-  $("#ps-q").addEventListener("input", render);
+  sel.addEventListener("change", () => {
+    // Choosing a place shows it whatever county button was on.
+    if (sel.value) { county = ""; document.querySelectorAll("#ps-counties button").forEach((x) => x.classList.toggle("on", x.dataset.county === "")); }
+    render();
+  });
   $("#ps-counties").addEventListener("click", (e) => {
     const b = e.target.closest("button"); if (!b) return;
     county = b.dataset.county;
+    sel.value = "";
     document.querySelectorAll("#ps-counties button").forEach((x) => x.classList.toggle("on", x === b));
     render();
   });
-  const pre = new URLSearchParams(location.search).get("q");
-  if (pre) $("#ps-q").value = pre;
+  // Deep links: ?q=Kissimmee or ?q=Orange County
+  const pre = norm(new URLSearchParams(location.search).get("q"));
+  if (pre) {
+    const c = D.counties.find((x) => norm(x.name) === pre);
+    if (c) {
+      county = c.id;
+      document.querySelectorAll("#ps-counties button").forEach((x) => x.classList.toggle("on", x.dataset.county === c.id));
+    } else {
+      const o = [...sel.options].find((x) => norm(x.value) === pre);
+      if (o) sel.value = o.value;
+    }
+  }
   render();
 })();
