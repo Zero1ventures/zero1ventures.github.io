@@ -272,6 +272,6 @@ input:focus,select:focus,textarea:focus{outline:2px solid var(--accent);outline-
 @media (max-width:620px){.headshot{float:none;display:block;width:100%;max-width:300px;margin:0 auto 18px}}
 .prose ul.cols2{columns:2;column-gap:28px}
 @media (max-width:520px){.prose ul.cols2{columns:1}}
-.psearch .ps-counties{margin:0 0 16px}
-.psearch select{width:100%}
+
+
 .estimate td small{font-weight:400}
