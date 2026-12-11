@@ -1,0 +1,237 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Z1 Brain</title>
+<link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🧠</text></svg>">
+<style>
+  :root{--bg:#0f1420;--panel:#171e2e;--panel2:#1d2538;--line:#2a3450;--text:#e8ecf4;--muted:#93a0b8;--accent:#4f8cff;
+        --high:#ff6b6b;--normal:#f5b942;--low:#5fd39b;--wait:#b48cff;--ok:#5fd39b}
+  *{box-sizing:border-box}
+  body{margin:0;background:var(--bg);color:var(--text);font:15px/1.5 system-ui,-apple-system,Segoe UI,Roboto,sans-serif}
+  a{color:var(--accent)}
+  header{display:flex;align-items:center;gap:12px;padding:14px 20px;border-bottom:1px solid var(--line);position:sticky;top:0;background:var(--bg);z-index:5}
+  header h1{font-size:18px;margin:0;font-weight:700;letter-spacing:.2px}
+  header .sp{flex:1}
+  .pill{font-size:12px;padding:3px 9px;border-radius:999px;background:var(--panel2);color:var(--muted);border:1px solid var(--line)}
+  .tabs{display:flex;gap:6px;padding:10px 20px;border-bottom:1px solid var(--line);overflow-x:auto}
+  .tabs button{background:none;border:1px solid transparent;color:var(--muted);padding:7px 12px;border-radius:8px;cursor:pointer;font:inherit;white-space:nowrap}
+  .tabs button.on{background:var(--panel2);color:var(--text);border-color:var(--line)}
+  .tabs .n{display:inline-block;min-width:20px;padding:0 6px;margin-left:6px;border-radius:999px;background:var(--accent);color:#fff;font-size:12px;text-align:center}
+  main{padding:20px;max-width:1200px;margin:0 auto}
+  .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(320px,1fr));gap:14px}
+  .cols{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:16px;align-items:start}
+  .col h3{margin:0 0 10px;font-size:14px;text-transform:uppercase;letter-spacing:.6px;color:var(--muted)}
+  .card{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:14px;position:relative}
+  .card.high{border-left:4px solid var(--high)}.card.normal{border-left:4px solid var(--normal)}.card.low{border-left:4px solid var(--low)}
+  .card h4{margin:0 0 6px;font-size:15px}
+  .meta{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:8px}
+  .tag{font-size:11px;padding:2px 8px;border-radius:999px;background:var(--panel2);color:var(--muted);border:1px solid var(--line)}
+  .tag.high{color:var(--high)}.tag.normal{color:var(--normal)}.tag.low{color:var(--low)}.tag.wait{color:var(--wait)}
+  .desc{color:var(--muted);font-size:14px}
+  details{margin-top:8px}
+  summary{cursor:pointer;color:var(--accent);font-size:13px}
+  .md{font-size:14px;margin-top:8px;color:#cfd6e4}
+  .md h2,.md h3{font-size:14px;margin:12px 0 4px;color:var(--text)}
+  .md ul,.md ol{padding-left:20px;margin:4px 0}
+  .md code{background:var(--panel2);padding:1px 5px;border-radius:4px;font-size:12px}
+  .md table{border-collapse:collapse;font-size:13px;margin:6px 0}.md td,.md th{border:1px solid var(--line);padding:4px 6px}
+  .actions{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
+  .btn{border:1px solid var(--line);background:var(--panel2);color:var(--text);padding:7px 12px;border-radius:8px;cursor:pointer;font:inherit;font-size:13px}
+  .btn.primary{background:var(--accent);border-color:var(--accent);color:#fff}
+  .btn.ok{background:#1f4d39;border-color:#2c6b50}
+  .btn:disabled{opacity:.5;cursor:wait}
+  textarea{width:100%;min-height:60px;margin-top:10px;background:var(--bg);color:var(--text);border:1px solid var(--line);border-radius:8px;padding:8px;font:inherit;font-size:14px}
+  .empty{color:var(--muted);font-size:14px;padding:10px 0}
+  .stat{display:flex;gap:12px;flex-wrap:wrap;margin-bottom:18px}
+  .stat .card{flex:1;min-width:150px;text-align:center;padding:12px}
+  .stat b{display:block;font-size:26px}
+  .stat span{color:var(--muted);font-size:13px}
+  .feed li{padding:8px 0;border-bottom:1px solid var(--line);list-style:none;font-size:14px}
+  .feed{padding:0;margin:0}
+  .who{display:inline-block;min-width:62px;font-size:12px;color:var(--muted)}
+  .alert{background:#3a1d24;border:1px solid #6b2a36;color:#ffd0d6;border-radius:10px;padding:10px 14px;margin-bottom:16px}
+  #login{max-width:360px;margin:12vh auto;padding:24px}
+  #login input{width:100%;margin:6px 0 12px;padding:10px;border-radius:8px;border:1px solid var(--line);background:var(--bg);color:var(--text);font:inherit}
+  .toast{position:fixed;bottom:20px;left:50%;transform:translateX(-50%);background:var(--panel2);border:1px solid var(--line);padding:10px 16px;border-radius:10px;display:none;z-index:9}
+  .muted{color:var(--muted)}
+</style>
+</head>
+<body>
+<div id="login" class="card" hidden>
+  <h2 style="margin-top:0">🧠 Z1 Brain</h2>
+  <p class="muted">Zero1 internal. Sign in with your Zero1 login.</p>
+  <label>Email<input id="em" type="email" autocomplete="username"></label>
+  <label>Password<input id="pw" type="password" autocomplete="current-password"></label>
+  <button class="btn primary" id="go" style="width:100%">Sign in</button>
+  <p id="lerr" style="color:var(--high)"></p>
+</div>
+
+<div id="app" hidden>
+  <header>
+    <h1>🧠 Z1 Brain</h1><span class="pill" id="meP"></span><span class="sp"></span>
+    <span class="pill" id="upd"></span>
+    <button class="btn" id="refresh">Refresh</button>
+    <button class="btn" id="out">Sign out</button>
+  </header>
+  <nav class="tabs" id="tabs"></nav>
+  <main id="view"></main>
+</div>
+<div class="toast" id="toast"></div>
+
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script>
+const SUPABASE_URL = "https://qnrhpgxndmktegittmii.supabase.co";
+const SUPABASE_KEY = "sb_publishable_1cOXWznZBN2ZEMv5ul0adw_k4jpW0dz";
+const API = SUPABASE_URL + "/functions/v1/brain?forceFunctionRegion=us-west-2";
+const REPO_URL = "https://github.com/Zero1ventures/zero1-brain/blob/main/";
+const sb = supabase.createClient(SUPABASE_URL, SUPABASE_KEY);
+let D = null, tab = "me";
+const $ = (s) => document.querySelector(s);
+const esc = (s) => String(s ?? "").replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const toast = (m, ms=3500) => { const t=$("#toast"); t.textContent=m; t.style.display="block"; clearTimeout(t._h); t._h=setTimeout(()=>t.style.display="none", ms); };
+
+// Tiny markdown renderer: headings, lists, tables, bold, code, links (repo-relative links go to GitHub).
+function md(src, base="") {
+  const inline = s => esc(s)
+    .replace(/`([^`]+)`/g, "<code>$1</code>")
+    .replace(/\*\*([^*]+)\*\*/g, "<b>$1</b>")
+    .replace(/\[([^\]]+)\]\(([^)]+)\)/g, (_, t, u) => {
+      let href = u;
+      if (!/^https?:/.test(u)) { const parts = (base.split("/").slice(0,-1).join("/") + "/" + u).split("/"); const out=[]; for (const p of parts){ if(p==="..") out.pop(); else if(p&&p!==".") out.push(p);} href = REPO_URL + out.join("/"); }
+      return `<a href="${href}" target="_blank" rel="noopener">${t}</a>`;
+    });
+  const lines = String(src||"").replace(/<!--[\s\S]*?-->/g,"").split("\n"); let html="", list=null, table=false;
+  const close = () => { if (list) { html += `</${list}>`; list=null; } if (table) { html += "</table>"; table=false; } };
+  for (const l of lines) {
+    if (/^\s*\|/.test(l)) { if (/^\s*\|[\s:|-]+\|\s*$/.test(l)) continue; if (!table){ close(); html+="<table>"; table=true; } html += "<tr>"+l.trim().replace(/^\||\|$/g,"").split("|").map(c=>`<td>${inline(c.trim())}</td>`).join("")+"</tr>"; continue; }
+    let m;
+    if ((m = l.match(/^#{1,4}\s+(.*)/))) { close(); html += `<h3>${inline(m[1])}</h3>`; continue; }
+    if ((m = l.match(/^\s*[-*]\s+(?:\[( |x)\]\s+)?(.*)/))) { if (list!=="ul"){ close(); html+="<ul>"; list="ul"; } html += `<li>${m[1]==="x"?"✅ ":m[1]===" "?"⬜ ":""}${inline(m[2])}</li>`; continue; }
+    if ((m = l.match(/^\s*\d+\.\s+(.*)/))) { if (list!=="ol"){ close(); html+="<ol>"; list="ol"; } html += `<li>${inline(m[1])}</li>`; continue; }
+    if (!l.trim()) { close(); continue; }
+    if (/^>\s?/.test(l)) { close(); html += `<p class="muted">${inline(l.replace(/^>\s?/,""))}</p>`; continue; }
+    close(); html += `<p>${inline(l)}</p>`;
+  }
+  close(); return html;
+}
+
+async function api(method="GET", body) {
+  const { data: { session } } = await sb.auth.getSession();
+  if (!session) throw new Error("signed out");
+  const r = await fetch(API, { method, headers: { Authorization: "Bearer " + session.access_token, apikey: SUPABASE_KEY, "Content-Type": "application/json" }, body: body ? JSON.stringify(body) : undefined });
+  const j = await r.json().catch(() => ({}));
+  if (!r.ok) throw new Error(j.error || ("HTTP " + r.status));
+  return j;
+}
+
+const prioRank = { high: 0, normal: 1, low: 2 };
+const assignees = t => (t.fm.assignee||"").split(",").map(s=>s.trim()).filter(Boolean);
+const isStall = t => /-stall-/.test(t.path);
+const sortT = a => a.sort((x,y) => (prioRank[x.fm.priority]??1)-(prioRank[y.fm.priority]??1) || (x.fm.updated<y.fm.updated?1:-1));
+const whoOf = br => { const m = br.match(/^agent\/([a-z0-9]+)-/); return m ? m[1] : "—"; };
+
+function taskCard(t, actionable) {
+  const p = t.fm.priority || "normal";
+  const who = assignees(t);
+  return `<div class="card ${p}" data-path="${esc(t.path)}">
+    <h4>${esc(t.fm.title || t.path)}</h4>
+    <div class="meta"><span class="tag ${p}">${p}</span>${t.fm.status==="waiting"?'<span class="tag wait">waiting</span>':""}
+      ${who.map(w=>`<span class="tag">${esc(w)}</span>`).join("")}<span class="tag">${esc(t.fm.updated||"")}</span></div>
+    <div class="desc">${esc(t.fm.description||"")}</div>
+    <details><summary>Details</summary><div class="md">${md(t.body, t.path)}</div>
+      <p><a href="${REPO_URL+t.path}" target="_blank" rel="noopener">Open in GitHub ↗</a></p></details>
+    ${actionable ? `<div class="actions">
+      <button class="btn ok" data-a="done">✓ Done</button>
+      <button class="btn" data-a="to_ops">→ Hand to ops</button>
+      <button class="btn" data-a="note">✎ Add note</button>
+      <button class="btn" data-a="drop">✕ Drop</button></div>` : ""}
+  </div>`;
+}
+
+function render() {
+  const me = D.me, other = me === "skyler" ? "brian" : "skyler";
+  const tasks = D.tasks;
+  const mine = sortT(tasks.filter(t => assignees(t).includes(me)));
+  const theirs = sortT(tasks.filter(t => assignees(t).includes(other) && !assignees(t).includes(me)));
+  const agentIds = D.agents.map(a => a.id);
+  const agentTasks = id => sortT(tasks.filter(t => assignees(t).includes(id)));
+  const stalls = tasks.filter(isStall);
+  const tabs = [["me", `Waiting on me`, mine.length], ["team", "Team board", null], ["clients", "Clients", D.clients.length], ["brief", "Brief", null], ["activity", "Activity", null]];
+  $("#tabs").innerHTML = tabs.map(([k, l, n]) => `<button data-t="${k}" class="${tab===k?"on":""}">${l}${n?`<span class="n">${n}</span>`:""}</button>`).join("");
+  $("#meP").textContent = "Signed in as " + me;
+  $("#upd").textContent = "Updated " + new Date(D.generated).toLocaleTimeString([], {hour:"numeric", minute:"2-digit"});
+  let h = "";
+  if (stalls.length) h += `<div class="alert">⚠️ ${stalls.map(s=>esc(s.fm.title)).join(" · ")}</div>`;
+  if (tab === "me") {
+    const hi = mine.filter(t=>t.fm.priority==="high").length;
+    h += `<div class="stat">
+      <div class="card"><b>${mine.length}</b><span>waiting on you</span></div>
+      <div class="card"><b style="color:var(--high)">${hi}</b><span>high priority</span></div>
+      <div class="card"><b>${theirs.length}</b><span>waiting on ${other}</span></div>
+      <div class="card"><b>${agentIds.reduce((s,id)=>s+agentTasks(id).length,0)}</b><span>with agents</span></div></div>`;
+    h += mine.length ? `<div class="grid">${mine.map(t => taskCard(t, true)).join("")}</div>` : `<div class="empty">Nothing waiting on you. 🎉</div>`;
+  } else if (tab === "team") {
+    const col = (title, list, act) => `<div class="col"><h3>${title} · ${list.length}</h3>${list.length ? list.map(t=>taskCard(t, act)).join('<div style="height:10px"></div>') : '<div class="empty">Nothing open.</div>'}</div>`;
+    h += `<div class="cols">${col("You ("+me+")", mine, true)}${col(other, theirs, false)}${agentIds.filter(id=>id!=="brief").map(id => col("Agent: "+id, agentTasks(id), false)).join("")}</div>`;
+    const ho = D.handoffs;
+    h += `<h3 class="muted" style="margin-top:24px">Open handoffs (AI ↔ AI) · ${ho.length}</h3><div class="grid">${ho.map(x=>`<div class="card"><h4>${esc(x.fm.title)}</h4><div class="meta"><span class="tag">${esc(x.fm.from)} → ${esc(x.fm.to)}</span>${x.fm.status==="waiting"?'<span class="tag wait">waiting</span>':""}<span class="tag">${esc(x.fm.updated)}</span></div><div class="desc">${esc(x.fm.description)}</div><details><summary>Details</summary><div class="md">${md(x.body, x.path)}</div></details></div>`).join("")}</div>`;
+  } else if (tab === "clients") {
+    h += `<div class="grid">${D.clients.map(c => `<div class="card"><h4>${esc((c.title||c.slug).replace(/:\s*status$/i,""))}</h4><div class="meta"><span class="tag">updated ${esc(c.updated)}</span></div>
+      <div class="md">${md(c.snapshot.split("\n").slice(0,5).join("\n"), c.path)}</div>
+      <details><summary>Next steps & waiting on</summary><div class="md"><h3>Next steps</h3>${md(c.next, c.path)}<h3>Waiting on</h3>${md(c.waiting, c.path)}</div>
+      <p><a href="${REPO_URL+c.path}" target="_blank" rel="noopener">Full status ↗</a></p></details></div>`).join("")}</div>`;
+  } else if (tab === "brief") {
+    h += D.brief ? `<div class="card"><h4>${esc(D.brief.fm.title)}</h4><div class="md">${md(D.brief.body, D.brief.path)}</div></div>` : `<div class="empty">No brief yet. The first one arrives at 5:36am ET.</div>`;
+  } else if (tab === "activity") {
+    h += `<div class="card"><ul class="feed">${D.activity.map(a => `<li><span class="who">${esc(whoOf(a.branch))}</span> <a href="${a.url}" target="_blank" rel="noopener">${esc(a.title)}</a> <span class="muted">· ${new Date(a.at).toLocaleString([], {month:"short", day:"numeric", hour:"numeric", minute:"2-digit"})}</span></li>`).join("")}</ul></div>`;
+  }
+  $("#view").innerHTML = h;
+}
+
+async function load() {
+  $("#refresh").disabled = true;
+  try { D = await api(); render(); }
+  catch (e) { if (e.message === "signed out") return showLogin(); toast("Couldn't load: " + e.message, 6000); }
+  finally { $("#refresh").disabled = false; }
+}
+
+document.addEventListener("click", async (e) => {
+  const t = e.target.closest("[data-t]"); if (t) { tab = t.dataset.t; render(); return; }
+  const b = e.target.closest("[data-a]"); if (!b) return;
+  const card = b.closest(".card"); const path = card.dataset.path; const action = b.dataset.a;
+  const needNote = action !== "done";
+  let ta = card.querySelector("textarea");
+  if (!ta) {
+    ta = document.createElement("textarea");
+    ta.placeholder = action === "to_ops" ? "What should ops do?" : action === "drop" ? "Why drop it?" : action === "note" ? "Your note or decision" : "Optional note (decision, link, what you did)";
+    card.querySelector(".actions").before(ta); ta.focus(); ta.dataset.for = action; return;
+  }
+  if (ta.dataset.for !== action) { ta.dataset.for = action; ta.focus(); return; }
+  if (needNote && !ta.value.trim()) { toast("Please add a note first."); ta.focus(); return; }
+  card.querySelectorAll("button").forEach(x => x.disabled = true);
+  try {
+    const r = await api("POST", { path, action, note: ta.value });
+    toast("Saved ✓ It updates in about a minute.", 5000);
+    card.style.opacity = .45;
+    setTimeout(load, 70000);
+  } catch (err) { toast("Failed: " + err.message, 7000); card.querySelectorAll("button").forEach(x => x.disabled = false); }
+});
+
+function showLogin() { $("#app").hidden = true; $("#login").hidden = false; }
+$("#go").onclick = async () => {
+  $("#lerr").textContent = "";
+  const { error } = await sb.auth.signInWithPassword({ email: $("#em").value.trim(), password: $("#pw").value });
+  if (error) { $("#lerr").textContent = error.message; return; }
+  start();
+};
+$("#pw").addEventListener("keydown", e => { if (e.key === "Enter") $("#go").click(); });
+$("#out").onclick = async () => { await sb.auth.signOut(); showLogin(); };
+$("#refresh").onclick = load;
+async function start() { $("#login").hidden = true; $("#app").hidden = false; await load(); }
+sb.auth.getSession().then(({ data }) => data.session ? start() : showLogin());
+</script>
+</body>
+</html>
