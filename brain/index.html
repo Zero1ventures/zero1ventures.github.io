@@ -8,7 +8,7 @@
 <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🧠</text></svg>">
 <style>
   :root{--bg:#0f1420;--panel:#171e2e;--panel2:#1d2538;--line:#2a3450;--text:#e8ecf4;--muted:#93a0b8;--accent:#4f8cff;
-        --high:#ff6b6b;--normal:#f5b942;--low:#5fd39b;--wait:#b48cff;--ok:#5fd39b}
+        --high:#ff6b6b;--normal:#f5b942;--low:#8a93a6;--wait:#b48cff;--ok:#5fd39b}
   *{box-sizing:border-box}
   body{margin:0;background:var(--bg);color:var(--text);font:15px/1.5 system-ui,-apple-system,Segoe UI,Roboto,sans-serif}
   a{color:var(--accent)}
@@ -57,18 +57,28 @@
   #login input{width:100%;margin:6px 0 12px;padding:10px;border-radius:8px;border:1px solid var(--line);background:var(--bg);color:var(--text);font:inherit}
   .toast{position:fixed;bottom:20px;left:50%;transform:translateX(-50%);background:var(--panel2);border:1px solid var(--line);padding:10px 16px;border-radius:10px;display:none;z-index:9}
   .muted{color:var(--muted)}
-  .list{display:flex;flex-direction:column;gap:8px}
-  .row{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:4px 18px;align-items:center;padding:12px 16px}
-  .row .top{display:flex;flex-wrap:wrap;align-items:center;gap:6px 10px}
-  .row h4{margin:0}
-  .row .meta{margin:0}
-  .row .desc{margin-top:4px}
+  .list{display:flex;flex-direction:column;gap:10px}
+  .row{padding:14px 16px 0;border-radius:0;border-left:4px solid var(--line)}
+  .row.high{border-left-color:var(--high)}.row.normal{border-left-color:var(--normal)}.row.low{border-left-color:var(--low)}
+  .row .top{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:8px 18px;align-items:start}
+  .row h4{margin:0;font-size:16px;cursor:pointer}
+  .row h4:hover{color:var(--accent)}
+  .row .desc{margin-top:3px}
+  .facts{display:flex;flex-wrap:wrap;gap:6px 18px;margin-top:9px;font-size:13px;color:var(--muted)}
+  .facts b{color:var(--text);font-weight:600}
+  .facts .p-high{color:var(--high)}.facts .p-normal{color:var(--normal)}.facts .p-low{color:var(--low)}.facts .p-wait{color:var(--wait)}
   .row .actions{margin:0;flex-wrap:nowrap;justify-content:flex-end}
-  .row details,.row textarea{grid-column:1/-1}
-  .row details{margin-top:4px}
+  .row textarea{margin:12px 0 0}
+  .dx{margin:12px -16px 0;padding:10px 16px;border-top:1px solid var(--line);background:var(--panel2);color:var(--accent);font-size:14px;cursor:pointer;display:flex;align-items:center;gap:8px;user-select:none}
+  .dx:hover{background:#243050}
+  .dx .chev{display:inline-block;transition:transform .15s}
+  .row.open .dx .chev{transform:rotate(180deg)}
+  .full{display:none;margin:0 -16px;padding:12px 16px 16px;border-top:1px solid var(--line)}
+  .row.open .full{display:block}
+  .filters{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin:0 0 14px;font-size:14px;color:var(--muted)}
+  .filters select{background:var(--panel);color:var(--text);border:1px solid var(--line);border-radius:8px;padding:7px 10px;font:inherit;font-size:14px}
   .section{margin:22px 0 10px;font-size:14px;text-transform:uppercase;letter-spacing:.6px;color:var(--muted)}
-  @media (max-width:760px){#meP,#upd{display:none}header h1{white-space:nowrap}}
-  @media (max-width:760px){.row{grid-template-columns:1fr}.row .actions{flex-wrap:wrap;justify-content:flex-start;margin-top:6px}}
+  @media (max-width:760px){#meP,#upd{display:none}header h1{white-space:nowrap}.row .top{grid-template-columns:1fr}.row .actions{flex-wrap:wrap;justify-content:flex-start;margin-top:4px}}
 </style>
 </head>
 <body>
@@ -147,24 +157,60 @@ const isStall = t => /-stall-/.test(t.path);
 const sortT = a => a.sort((x,y) => (prioRank[x.fm.priority]??1)-(prioRank[y.fm.priority]??1) || (x.fm.updated<y.fm.updated?1:-1));
 const whoOf = br => { const m = br.match(/^agent\/([a-z0-9]+)-/); return m ? m[1] : "—"; };
 
+const HUMANS = { skyler: "Skyler", brian: "Brian" };
+const nm = id => HUMANS[id] || id;
+const MON = ["Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov","Dec"];
+const fmtD = d => { const m = String(d||"").match(/^(\d{4})-(\d{2})-(\d{2})/); return m ? `${MON[+m[2]-1]} ${+m[3]}` : ""; };
+const createdOf = path => { const m = path.split("/").pop().match(/^(\d{4}-\d{2}-\d{2})/); return m ? m[1] : ""; };
+const joinNames = a => a.length > 1 ? a.slice(0,-1).join(", ") + " and " + a.at(-1) : (a[0] || "nobody");
+let F = { who: "all", prio: "all" };
+try { Object.assign(F, JSON.parse(localStorage.getItem("z1brain.filters") || "{}")); } catch {}
+const saveF = () => { try { localStorage.setItem("z1brain.filters", JSON.stringify(F)); } catch {} };
+const passP = t => F.prio === "all" || (t.fm.priority || "normal") === F.prio;
+
+function rowShell(cls, path, headHtml, actionsHtml, bodyHtml) {
+  return `<div class="card row ${cls}" ${path ? `data-path="${esc(path)}"` : ""}>
+    <div class="top"><div class="main">${headHtml}</div>${actionsHtml || "<div></div>"}</div>
+    <div class="dx" data-x="1"><span class="chev">▾</span><span class="dxl">Show full task: context, history, links</span></div>
+    <div class="full"><div class="md">${bodyHtml}</div></div>
+  </div>`;
+}
+
 function taskCard(t, actionable) {
   const p = t.fm.priority || "normal";
-  const who = assignees(t);
-  return `<div class="card row ${p}" data-path="${esc(t.path)}">
-    <div class="main">
-      <div class="top"><h4>${esc(t.fm.title || t.path)}</h4>
-        <div class="meta"><span class="tag ${p}">${p}</span>${t.fm.status==="waiting"?'<span class="tag wait">waiting</span>':""}
-        ${who.map(w=>`<span class="tag">${esc(w)}</span>`).join("")}<span class="tag">${esc(t.fm.updated||"")}</span></div></div>
-      <div class="desc">${esc(t.fm.description||"")}</div>
-    </div>
-    ${actionable ? `<div class="actions">
+  const who = assignees(t).map(nm);
+  const created = createdOf(t.path), upd = t.fm.updated;
+  const head = `<h4 data-x="1">${esc(t.fm.title || t.path)}</h4>
+    <div class="desc">${esc(t.fm.description||"")}</div>
+    <div class="facts">
+      <span>⚑ Priority <b class="p-${p}">${p[0].toUpperCase()+p.slice(1)}</b></span>
+      <span>👤 Assigned to <b>${esc(joinNames(who))}</b></span>
+      ${t.fm.status==="waiting" ? `<span>⏸ Status <b class="p-wait">Waiting</b></span>` : ""}
+      ${created ? `<span>📅 Created <b>${fmtD(created)}</b></span>` : ""}
+      ${upd && upd !== created ? `<span>🕑 Updated <b>${fmtD(upd)}</b></span>` : ""}
+    </div>`;
+  const acts = actionable ? `<div class="actions">
       <button class="btn ok" data-a="done">✓ Done</button>
       <button class="btn" data-a="to_agent">→ Hand to ${myAgent()}</button>
       <button class="btn" data-a="note">✎ Add note</button>
-      <button class="btn" data-a="drop">✕ Drop</button></div>` : "<div></div>"}
-    <details><summary>Details</summary><div class="md">${md(t.body, t.path)}</div>
-      <p><a href="${REPO_URL+t.path}" target="_blank" rel="noopener">Open in GitHub ↗</a></p></details>
-  </div>`;
+      <button class="btn" data-a="drop">✕ Drop</button></div>` : "";
+  return rowShell(p, t.path, head, acts, md(t.body, t.path) + `<p><a href="${REPO_URL+t.path}" target="_blank" rel="noopener">Open in GitHub ↗</a></p>`);
+}
+
+function handoffRow(x) {
+  const head = `<h4 data-x="1">${esc(x.fm.title)}</h4><div class="desc">${esc(x.fm.description)}</div>
+    <div class="facts"><span>↔ From <b>${esc(nm(x.fm.from))}</b> to <b>${esc(nm(x.fm.to))}</b></span>
+    ${x.fm.status==="waiting" ? `<span>⏸ Status <b class="p-wait">Waiting</b></span>` : ""}
+    ${createdOf(x.path) ? `<span>📅 Created <b>${fmtD(createdOf(x.path))}</b></span>` : ""}
+    <span>🕑 Updated <b>${fmtD(x.fm.updated)}</b></span></div>`;
+  return rowShell("", "", head, "", md(x.body, x.path) + `<p><a href="${REPO_URL+x.path}" target="_blank" rel="noopener">Open in GitHub ↗</a></p>`);
+}
+
+function filterBar(showWho, whoOpts) {
+  const opt = (v, l, cur) => `<option value="${v}" ${cur===v?"selected":""}>${l}</option>`;
+  return `<div class="filters">Filter
+    ${showWho ? `<select data-f="who">${opt("all","Assignee: everyone",F.who)}${whoOpts.map(w=>opt(w, nm(w), F.who)).join("")}</select>` : ""}
+    <select data-f="prio">${opt("all","Priority: all",F.prio)}${opt("high","High",F.prio)}${opt("normal","Normal",F.prio)}${opt("low","Low",F.prio)}</select></div>`;
 }
 
 function render() {
@@ -177,7 +223,7 @@ function render() {
   const stalls = tasks.filter(isStall);
   const tabs = [["me", `Waiting on me`, mine.length], ["team", "Team board", null], ["clients", "Clients", D.clients.length], ["brief", "Brief", null], ["activity", "Activity", null]];
   $("#tabs").innerHTML = tabs.map(([k, l, n]) => `<button data-t="${k}" class="${tab===k?"on":""}">${l}${n?`<span class="n">${n}</span>`:""}</button>`).join("");
-  $("#meP").textContent = "Signed in as " + me;
+  $("#meP").textContent = "Signed in as " + nm(me);
   $("#upd").textContent = "Updated " + new Date(D.generated).toLocaleTimeString([], {hour:"numeric", minute:"2-digit"});
   let h = "";
   if (stalls.length) h += `<div class="alert">⚠️ ${stalls.map(s=>esc(s.fm.title)).join(" · ")}</div>`;
@@ -186,14 +232,18 @@ function render() {
     h += `<div class="stat">
       <div class="card"><b>${mine.length}</b><span>waiting on you</span></div>
       <div class="card"><b style="color:var(--high)">${hi}</b><span>high priority</span></div>
-      <div class="card"><b>${theirs.length}</b><span>waiting on ${other}</span></div>
+      <div class="card"><b>${theirs.length}</b><span>waiting on ${nm(other)}</span></div>
       <div class="card"><b>${agentIds.reduce((s,id)=>s+agentTasks(id).length,0)}</b><span>with agents</span></div></div>`;
-    h += mine.length ? `<div class="list">${mine.map(t => taskCard(t, true)).join("")}</div>` : `<div class="empty">Nothing waiting on you. 🎉</div>`;
+    const mineF = mine.filter(passP);
+    h += filterBar(false);
+    h += mineF.length ? `<div class="list">${mineF.map(t => taskCard(t, true)).join("")}</div>` : `<div class="empty">${mine.length ? "No tasks match this filter." : "Nothing waiting on you. 🎉"}</div>`;
   } else if (tab === "team") {
-    const sec = (title, list, act) => `<h3 class="section">${title} · ${list.length}</h3>${list.length ? `<div class="list">${list.map(t=>taskCard(t, act)).join("")}</div>` : '<div class="empty">Nothing open.</div>'}`;
-    h += sec("You ("+me+")", mine, true) + sec(other, theirs, false) + agentIds.filter(id=>id!=="brief").map(id => sec("Agent: "+id, agentTasks(id), false)).join("");
+    const groups = [[me, "You ("+nm(me)+")", mine, true], [other, nm(other), theirs, false], ...agentIds.filter(id=>id!=="brief").map(id => [id, "Agent: "+id, agentTasks(id), false])];
+    h += filterBar(true, groups.map(g => g[0]));
+    const sec = (title, list, act) => { const l = list.filter(passP); return `<h3 class="section">${title} · ${l.length}</h3>${l.length ? `<div class="list">${l.map(t=>taskCard(t, act)).join("")}</div>` : '<div class="empty">Nothing open.</div>'}`; };
+    h += groups.filter(g => F.who === "all" || F.who === g[0]).map(g => sec(g[1], g[2], g[3])).join("");
     const ho = D.handoffs;
-    h += `<h3 class="section">Open handoffs (AI ↔ AI) · ${ho.length}</h3><div class="list">${ho.map(x=>`<div class="card row"><div class="main"><div class="top"><h4>${esc(x.fm.title)}</h4><div class="meta"><span class="tag">${esc(x.fm.from)} → ${esc(x.fm.to)}</span>${x.fm.status==="waiting"?'<span class="tag wait">waiting</span>':""}<span class="tag">${esc(x.fm.updated)}</span></div></div><div class="desc">${esc(x.fm.description)}</div></div><div></div><details><summary>Details</summary><div class="md">${md(x.body, x.path)}</div></details></div>`).join("")}</div>`;
+    if (F.who === "all") h += `<h3 class="section">Open handoffs (AI ↔ AI) · ${ho.length}</h3><div class="list">${ho.map(handoffRow).join("")}</div>`;
   } else if (tab === "clients") {
     h += `<div class="grid">${D.clients.map(c => `<div class="card"><h4>${esc((c.title||c.slug).replace(/:\s*status$/i,""))}</h4><div class="meta"><span class="tag">updated ${esc(c.updated)}</span></div>
       <div class="md">${md(c.snapshot.split("\n").slice(0,5).join("\n"), c.path)}</div>
@@ -202,7 +252,7 @@ function render() {
   } else if (tab === "brief") {
     h += D.brief ? `<div class="card"><h4>${esc(D.brief.fm.title)}</h4><div class="md">${md(D.brief.body, D.brief.path)}</div></div>` : `<div class="empty">No brief yet. The first one arrives at 5:36am ET.</div>`;
   } else if (tab === "activity") {
-    h += `<div class="card"><ul class="feed">${D.activity.map(a => `<li><span class="who">${esc(whoOf(a.branch))}</span> <a href="${a.url}" target="_blank" rel="noopener">${esc(a.title)}</a> <span class="muted">· ${new Date(a.at).toLocaleString([], {month:"short", day:"numeric", hour:"numeric", minute:"2-digit"})}</span></li>`).join("")}</ul></div>`;
+    h += `<div class="card"><ul class="feed">${D.activity.map(a => `<li><span class="who">${esc(nm(whoOf(a.branch)))}</span> <a href="${a.url}" target="_blank" rel="noopener">${esc(a.title)}</a> <span class="muted">· ${new Date(a.at).toLocaleString([], {month:"short", day:"numeric", hour:"numeric", minute:"2-digit"})}</span></li>`).join("")}</ul></div>`;
   }
   $("#view").innerHTML = h;
 }
@@ -216,6 +266,7 @@ async function load() {
 
 document.addEventListener("click", async (e) => {
   const t = e.target.closest("[data-t]"); if (t) { tab = t.dataset.t; render(); return; }
+  const x = e.target.closest("[data-x]"); if (x) { const r = x.closest(".row"); const open = r.classList.toggle("open"); r.querySelector(".dxl").textContent = open ? "Hide full task" : "Show full task: context, history, links"; return; }
   const b = e.target.closest("[data-a]"); if (!b) return;
   const card = b.closest(".card"); const path = card.dataset.path; const action = b.dataset.a;
   const needNote = action !== "done";
@@ -223,7 +274,7 @@ document.addEventListener("click", async (e) => {
   if (!ta) {
     ta = document.createElement("textarea");
     ta.placeholder = action === "to_agent" ? `What should ${myAgent()} do?` : action === "drop" ? "Why drop it?" : action === "note" ? "Your note or decision" : "Optional note (decision, link, what you did)";
-    card.append(ta); ta.focus(); ta.dataset.for = action; return;
+    card.querySelector(".dx").before(ta); ta.focus(); ta.dataset.for = action; return;
   }
   if (ta.dataset.for !== action) { ta.dataset.for = action; ta.focus(); return; }
   if (needNote && !ta.value.trim()) { toast("Please add a note first."); ta.focus(); return; }
@@ -246,6 +297,7 @@ $("#go").onclick = async () => {
 $("#pw").addEventListener("keydown", e => { if (e.key === "Enter") $("#go").click(); });
 $("#out").onclick = async () => { await sb.auth.signOut(); showLogin(); };
 $("#refresh").onclick = load;
+document.addEventListener("change", (e) => { const f = e.target.closest("[data-f]"); if (!f) return; F[f.dataset.f] = f.value; saveF(); render(); });
 async function start() { $("#login").hidden = true; $("#app").hidden = false; await load(); }
 sb.auth.getSession().then(({ data }) => data.session ? start() : showLogin());
 </script>
