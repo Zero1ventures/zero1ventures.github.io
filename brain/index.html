@@ -107,7 +107,7 @@
 
 <div id="app" hidden>
   <header>
-    <h1 class="brand"><span class="logo-mark" aria-hidden="true">Z¹</span>Brain</h1><span class="pill" id="meP"></span><span class="sp"></span><img id="hdrImg" src="header.png" alt="" onerror="this.remove()"><span class="sp"></span>
+    <h1 class="brand"><span class="logo-mark" aria-hidden="true">Z¹</span>Brain</h1><span class="pill" id="meP"></span><span class="sp"></span><img id="hdrImg" src="header.png" alt="" onerror="if(!this.dataset.f){this.dataset.f=1;this.src='robot.svg'}else{this.remove()}"><span class="sp"></span>
     <span class="pill" id="upd"></span>
     <button class="btn" id="refresh">Refresh</button>
     <button class="btn" id="out">Sign out</button>
