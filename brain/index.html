@@ -16,6 +16,8 @@
   header h1{font-size:18px;margin:0;font-weight:700;letter-spacing:.2px}
   header .sp{flex:1}
   .pill{font-size:12px;padding:3px 9px;border-radius:999px;background:var(--panel2);color:var(--muted);border:1px solid var(--line)}
+  .tabs .help{margin-left:auto;align-self:center;white-space:nowrap;color:var(--muted);text-decoration:none;font-size:14px;padding:7px 12px;border:1px solid var(--line);border-radius:8px}
+  .tabs .help:hover{color:var(--text);border-color:var(--accent)}
   .brand{display:flex;align-items:center;gap:10px}
   .logo-mark{width:32px;height:32px;border-radius:8px;background:#2563FF;color:#fff;display:grid;place-items:center;font-weight:700;font-size:15px;letter-spacing:-.02em;flex:none}
   .tabs{display:flex;gap:6px;padding:10px 20px;border-bottom:1px solid var(--line);overflow-x:auto}
@@ -243,7 +245,7 @@ function render() {
   const agentTasks = id => sortT(tasks.filter(t => assignees(t).includes(id)));
   const stalls = tasks.filter(isStall);
   const tabs = [["me", `Waiting on me`, mine.length], ["team", "Team board", null], ["clients", "Clients", D.clients.length], ["brief", "Brief", null], ["activity", "Activity", null]];
-  $("#tabs").innerHTML = tabs.map(([k, l, n]) => `<button data-t="${k}" class="${tab===k?"on":""}">${l}${n?`<span class="n">${n}</span>`:""}</button>`).join("");
+  $("#tabs").innerHTML = tabs.map(([k, l, n]) => `<button data-t="${k}" class="${tab===k?"on":""}">${l}${n?`<span class="n">${n}</span>`:""}</button>`).join("") + `<a class="help" href="https://github.com/Zero1ventures/zero1-brain/blob/main/MANUAL.md#4b-the-dashboard-the-easy-way-in" target="_blank" rel="noopener">? How to use ↗</a>`;
   $("#meP").textContent = "Signed in as " + nm(me);
   $("#upd").textContent = "Updated " + new Date(D.generated).toLocaleTimeString([], {hour:"numeric", minute:"2-digit"});
   let h = "";
