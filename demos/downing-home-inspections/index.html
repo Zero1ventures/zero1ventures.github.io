@@ -37,9 +37,9 @@
 </div></header>
 <main>
 
-<section class="hero"><div class="wrap">
-  <div>
-    
+<section class="hero hero-photo"><div class="hero-bg" style="background-image:url('https://images.unsplash.com/photo-1555636222-cae831e670b3?auto=format&fit=crop&w=1800&q=60')" role="img" aria-label="Florida street with houses and palm trees"></div><div class="wrap">
+  <div class="hero-neil"><img src="assets/img/neil-hero.webp" width="400" height="400" alt="Neil Downing, owner and licensed home inspector"></div>
+  <div class="hero-copy">
     <h1>Know the house <span>before you sign.</span></h1>
     <p class="lead">Home, wind mitigation and 4-point inspections from a Florida-licensed inspector with 10+ years on the job. You'll talk to Neil, not a call center, and get your report within 24 hours.</p>
     <div class="cta-row"><a class="btn btn-primary" href="quote/">Get a quote</a><a class="btn btn-ghost" href="tel:+17272434158">Call 727-243-4158</a></div>
@@ -49,11 +49,26 @@
       <div class="askchips"><button type="button" data-ask="Do I need a 4-point inspection?">Do I need a 4-point?</button><button type="button" data-ask="How much is a home inspection?">How much is an inspection?</button><button type="button" data-ask="Do you cover my area?">Do you cover my area?</button></div>
       <p class="askfine">Instant answers from our AI assistant. Want Neil to call you? Just ask.</p>
     </form>
+  </div>
+</div></section>
+
+<section class="trust"><div class="wrap">
+  <div><b>Florida licensed</b>License HI9387, since 2015</div>
+  <div><b>Fully insured</b>Including WDO and sewer camera work</div>
+  <div><b>Trusted by local agents</b>BNI member, Central Florida</div>
+  <div><b>Rated 5 stars</b>On Google reviews</div>
+</div></section>
+
+<section class="section"><div class="wrap price-split">
+  <div>
+    <h2>Clear prices, clear reports</h2>
+    <p class="lead">Starting prices for every inspection Neil offers. He confirms your exact price by call or text before the inspection.</p>
     <ul class="checks">
       <li>Clear photo reports within 24 hours</li>
       <li>Insurance-ready wind mitigation and 4-point forms</li>
       <li>Add-ons done in the same visit, at add-on rates</li>
     </ul>
+    <div class="cta-row"><a class="btn btn-primary" href="quote/">Get a quote</a></div>
   </div>
   <div class="qcard">
   <h2>Starting prices</h2>
@@ -63,14 +78,7 @@
 </div>
 </div></section>
 
-<section class="trust"><div class="wrap">
-  <a class="meet" href="about/"><img src="assets/img/neil-face.webp" width="56" height="56" alt="Neil Downing"><span><b>Neil Downing</b>FL license HI9387, since 2015</span></a>
-  <div><b>Fully insured</b>Including WDO and sewer camera work</div>
-  <div><b>Trusted by local agents</b>BNI member, Central Florida</div>
-  <div><b>Rated 5 stars</b>On Google reviews</div>
-</div></section>
-
-<section class="section"><div class="wrap">
+<section class="section alt"><div class="wrap">
   <h2>Which inspections do you need?</h2>
   <p class="lead">Most people need more than one. Booking them together means one visit and add-on pricing.</p>
   <div class="paths">
@@ -129,6 +137,7 @@
 document.querySelector('.menu-btn').addEventListener('click',function(){var n=document.getElementById('nav');var o=n.classList.toggle('open');this.setAttribute('aria-expanded',o)});
 function dhiAsk(q){if(window.Zorah&&window.Zorah.open)window.Zorah.open(q||'');else location.href='mailto:neil.downing@outlook.com'+(q?'?subject='+encodeURIComponent(q):'')}
 document.addEventListener('click',function(e){var b=e.target.closest('[data-ask]');if(!b)return;e.preventDefault();dhiAsk(b.getAttribute('data-ask'))});
+if('IntersectionObserver' in window&&!matchMedia('(prefers-reduced-motion: reduce)').matches){document.documentElement.classList.add('rv');var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}})},{rootMargin:'0px 0px -8% 0px'});document.querySelectorAll('main .section .wrap').forEach(function(el){io.observe(el)})}
 var af=document.getElementById('askbox');if(af)af.addEventListener('submit',function(e){e.preventDefault();var i=af.querySelector('input');dhiAsk(i.value.trim());i.value=''});
 </script>
 <script src="https://www.zero1co.com/zorah/widget.v1.js?v=20261211c" defer

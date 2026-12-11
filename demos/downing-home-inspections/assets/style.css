@@ -295,3 +295,22 @@ input:focus,select:focus,textarea:focus{outline:2px solid var(--accent);outline-
 .path h3{margin-top:0}
 @media (max-width:640px){.askchips button:nth-child(n+2){display:none}}
 @media (max-width:880px){.trust .meet{grid-column:1/-1}}
+
+/* 2026-12-11 hero with photo and Neil badge (from Brian's mockup) */
+.hero-photo{position:relative;isolation:isolate;overflow:hidden;background:#EDF2F5}
+.hero-photo .hero-bg{position:absolute;inset:-24px;z-index:-2;background:#DCE6EC center/cover no-repeat;filter:blur(3px) saturate(.9);transform:scale(1.04)}
+.hero-photo::after{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(90deg,rgba(247,245,241,.35) 0%,rgba(247,245,241,.78) 42%,rgba(247,245,241,.93) 62%,rgba(247,245,241,.96) 100%)}
+.hero-photo .wrap{grid-template-columns:.9fr 1.1fr;gap:40px}
+.hero-neil img{width:100%;max-width:400px;height:auto;display:block;margin:0 auto;filter:drop-shadow(0 18px 30px rgba(18,50,79,.25))}
+.hero-copy .askbox{background:rgba(255,255,255,.92)}
+@media (max-width:880px){
+  .hero-photo .wrap{grid-template-columns:1fr;gap:16px}
+  .hero-neil img{max-width:200px}
+  .hero-photo::after{background:linear-gradient(180deg,rgba(247,245,241,.45) 0%,rgba(247,245,241,.9) 38%,rgba(247,245,241,.96) 100%)}
+}
+.price-split{display:grid;grid-template-columns:1fr 1fr;gap:48px;align-items:center}
+.price-split .checks{margin:18px 0 22px}
+@media (max-width:880px){.price-split{grid-template-columns:1fr;gap:28px}}
+/* Fade-in on scroll (only when JS adds .rv and motion is allowed) */
+.rv main .section .wrap{opacity:0;transform:translateY(18px);transition:opacity .6s ease,transform .6s ease}
+.rv main .section .wrap.in{opacity:1;transform:none}

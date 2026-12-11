@@ -110,6 +110,7 @@
 document.querySelector('.menu-btn').addEventListener('click',function(){var n=document.getElementById('nav');var o=n.classList.toggle('open');this.setAttribute('aria-expanded',o)});
 function dhiAsk(q){if(window.Zorah&&window.Zorah.open)window.Zorah.open(q||'');else location.href='mailto:neil.downing@outlook.com'+(q?'?subject='+encodeURIComponent(q):'')}
 document.addEventListener('click',function(e){var b=e.target.closest('[data-ask]');if(!b)return;e.preventDefault();dhiAsk(b.getAttribute('data-ask'))});
+if('IntersectionObserver' in window&&!matchMedia('(prefers-reduced-motion: reduce)').matches){document.documentElement.classList.add('rv');var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}})},{rootMargin:'0px 0px -8% 0px'});document.querySelectorAll('main .section .wrap').forEach(function(el){io.observe(el)})}
 var af=document.getElementById('askbox');if(af)af.addEventListener('submit',function(e){e.preventDefault();var i=af.querySelector('input');dhiAsk(i.value.trim());i.value=''});
 </script>
 <script src="https://www.zero1co.com/zorah/widget.v1.js?v=20261211c" defer
