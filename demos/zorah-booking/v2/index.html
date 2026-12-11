@@ -1,0 +1,369 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>Bayline Heating &amp; Air (Demo) · Zorah booking by Zero1 Labs</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="preconnect" href="https://images.unsplash.com">
+<style>
+  :root{--navy:#0F3B5F;--navy-2:#0B2D49;--ink:#0F2233;--muted:#55606E;--orange:#D9661F;--orange-2:#C2561A;--sand:#F5F1EA;--line:#E6E0D6;--z-blue:#2563FF;--z-night:#0D121B}
+  *{box-sizing:border-box;margin:0;padding:0}
+  html{scroll-behavior:smooth}
+  body{font:16px/1.6 "Plus Jakarta Sans",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;color:var(--ink);background:#fff;-webkit-font-smoothing:antialiased}
+  img{display:block;max-width:100%}
+  a{color:inherit}
+  .wrap{max-width:1180px;margin:0 auto;padding:0 clamp(20px,5vw,40px)}
+  .btn{display:inline-flex;align-items:center;gap:8px;background:var(--orange);color:#fff;border:0;border-radius:10px;padding:14px 22px;font:700 16px/1 inherit;font-family:inherit;cursor:pointer;text-decoration:none;white-space:nowrap;transition:background .15s,transform .15s}
+  .btn:hover{background:var(--orange-2);transform:translateY(-1px)}
+  .btn.ghost{background:rgba(255,255,255,.12);border:1.5px solid rgba(255,255,255,.55);backdrop-filter:blur(6px)}
+  .btn.ghost:hover{background:rgba(255,255,255,.22)}
+  .btn.sm{padding:10px 16px;font-size:15px}
+
+  /* Demo ribbon (Zero1 voice) */
+  .ribbon{background:var(--z-night);color:#E8ECF2;font-size:14px}
+  .ribbon .wrap{display:flex;align-items:center;justify-content:center;gap:10px 18px;flex-wrap:wrap;padding-top:9px;padding-bottom:9px;text-align:center}
+  .ribbon b{color:#fff}
+  .ribbon .tag{background:var(--z-blue);color:#fff;font-weight:700;font-size:12px;letter-spacing:.04em;text-transform:uppercase;padding:3px 8px;border-radius:6px}
+  .ribbon a{color:#8FB0FF;font-weight:600}
+
+  /* Header */
+  header{position:sticky;top:0;z-index:20;background:rgba(255,255,255,.94);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+  header .wrap{display:flex;align-items:center;justify-content:space-between;height:70px}
+  .logo{display:flex;align-items:center;gap:10px;font-weight:800;font-size:19px;color:var(--navy);letter-spacing:-.01em;text-decoration:none}
+  .logo .mark{width:36px;height:36px;border-radius:10px;background:var(--navy);display:grid;place-items:center}
+  .logo span span{color:var(--orange)}
+  header nav{display:flex;align-items:center;gap:26px;font-size:15px;font-weight:500}
+  header nav a{text-decoration:none;color:var(--ink)}
+  header nav a:hover{color:var(--orange)}
+
+  /* Hero */
+  .hero{position:relative;color:#fff;isolation:isolate;overflow:hidden}
+  .hero .bg{position:absolute;inset:0;z-index:-2;background:#16486F center/cover no-repeat}
+  .hero::after{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(90deg,rgba(11,45,73,.94) 0%,rgba(11,45,73,.82) 42%,rgba(11,45,73,.25) 100%)}
+  .hero .wrap{padding-top:clamp(72px,10vw,128px);padding-bottom:clamp(72px,10vw,120px)}
+  .eyebrow{display:inline-flex;align-items:center;gap:8px;background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.25);border-radius:999px;padding:6px 14px;font-size:14px;font-weight:600}
+  .eyebrow i{width:8px;height:8px;border-radius:50%;background:#34D399;box-shadow:0 0 0 4px rgba(52,211,153,.25)}
+  .hero h1{font-size:clamp(36px,5.4vw,62px);line-height:1.05;letter-spacing:-.03em;font-weight:800;max-width:13ch;margin:22px 0 18px}
+  .hero p{font-size:clamp(17px,1.6vw,20px);max-width:33em;opacity:.92}
+  .hero .actions{display:flex;flex-wrap:wrap;gap:12px;margin-top:32px}
+  .trust{display:flex;flex-wrap:wrap;gap:10px 26px;margin-top:40px;font-size:15px;font-weight:600}
+  .trust span{display:flex;align-items:center;gap:8px}
+  .trust svg{flex:none}
+
+  section{padding:clamp(64px,8vw,100px) 0}
+  .kicker{font-size:13px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--orange)}
+  h2{font-size:clamp(28px,3.4vw,40px);line-height:1.12;letter-spacing:-.025em;color:var(--navy);margin:10px 0 14px;font-weight:800}
+  .lede{color:var(--muted);max-width:38em;font-size:18px}
+
+  /* Services */
+  .services{display:grid;grid-template-columns:repeat(3,1fr);gap:24px;margin-top:44px}
+  .svc{border:1px solid var(--line);border-radius:18px;overflow:hidden;display:flex;flex-direction:column;background:#fff;transition:box-shadow .2s,transform .2s}
+  .svc:hover{box-shadow:0 18px 40px -18px rgba(15,59,95,.35);transform:translateY(-3px)}
+  .svc .ph{aspect-ratio:16/10;background:#DCE5EE center/cover no-repeat}
+  .svc .body{padding:22px 22px 24px;display:flex;flex-direction:column;gap:8px;flex:1}
+  .svc h3{font-size:20px;letter-spacing:-.01em}
+  .price{display:inline-block;align-self:flex-start;background:#FCEBDD;color:#9A3F0E;font-weight:700;font-size:14px;padding:4px 10px;border-radius:999px}
+  .svc p{color:var(--muted);font-size:15.5px}
+  .svc .btn{margin-top:auto;align-self:flex-start}
+  .svc .body .btn{margin-top:14px}
+
+  /* Steps */
+  .steps-band{background:var(--sand)}
+  .steps{display:grid;grid-template-columns:1.05fr .95fr;gap:clamp(32px,6vw,80px);align-items:center}
+  .steps ol{list-style:none;display:grid;gap:22px;margin-top:30px;counter-reset:s}
+  .steps li{display:flex;gap:16px}
+  .steps li::before{counter-increment:s;content:counter(s);flex:none;width:38px;height:38px;border-radius:50%;background:var(--navy);color:#fff;display:grid;place-items:center;font-weight:800}
+  .steps li b{display:block;font-size:17px}
+  .steps li span{color:var(--muted)}
+  .mock{background:#fff;border-radius:22px;box-shadow:0 30px 60px -24px rgba(15,59,95,.45);overflow:hidden;max-width:380px;justify-self:center;width:100%}
+  .mock .top{background:var(--navy);color:#fff;padding:14px 16px;display:flex;align-items:center;gap:10px;font-weight:700}
+  .mock .top small{display:block;font-weight:500;opacity:.75;font-size:12px}
+  .mock .top .ai{margin-left:auto;font-size:11px;background:rgba(255,255,255,.16);padding:3px 7px;border-radius:6px}
+  .mock .log{background:var(--sand);padding:16px;display:flex;flex-direction:column;gap:10px;font-size:14.5px;line-height:1.45}
+  .m{max-width:85%;padding:9px 13px;border-radius:16px}
+  .m.u{align-self:flex-end;background:var(--orange);color:#fff;border-bottom-right-radius:5px}
+  .m.z{align-self:flex-start;background:#fff;border:1px solid var(--line);border-bottom-left-radius:5px}
+  .chips{display:flex;flex-wrap:wrap;gap:6px}
+  .chips span{border:1.5px solid var(--orange);color:var(--orange-2);font-weight:700;font-size:13px;padding:5px 11px;border-radius:999px;background:#fff}
+  .chips span.on{background:var(--orange);color:#fff}
+  .card{background:#fff;border:1px solid var(--line);border-radius:14px;padding:13px;font-size:13.5px}
+  .card b{display:block;font-size:14.5px;margin-bottom:3px}
+  .card div{color:var(--muted)}
+  .card .ok{margin-top:10px;background:#12805C;color:#fff;text-align:center;border-radius:10px;padding:9px;font-weight:700}
+
+  /* Area */
+  .area{display:grid;grid-template-columns:1fr 1fr;gap:clamp(32px,6vw,72px);align-items:center}
+  .area .photo{border-radius:22px;aspect-ratio:4/3;background:#DCE5EE center/cover no-repeat;box-shadow:0 24px 50px -26px rgba(15,59,95,.5)}
+  .facts{display:grid;gap:18px;margin-top:28px}
+  .facts div{display:flex;gap:14px}
+  .facts .ic{flex:none;width:42px;height:42px;border-radius:12px;background:#E8EFF6;color:var(--navy);display:grid;place-items:center}
+  .facts b{display:block;color:var(--navy)}
+  .facts span{color:var(--muted);font-size:15.5px}
+  .facts .warn .ic{background:#FDECEC;color:#B42318}
+
+  /* Owner-facing demo guide (Zero1 voice) */
+  .guide{background:var(--z-night);color:#E8ECF2}
+  .guide .kicker{color:#8FB0FF}
+  .guide h2{color:#fff}
+  .guide .lede{color:#9AA4B5}
+  .try{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin-top:36px}
+  .try button{text-align:left;font:inherit;color:#E8ECF2;background:#141B27;border:1px solid #243045;border-radius:14px;padding:18px;cursor:pointer;display:flex;flex-direction:column;gap:8px;transition:border-color .2s,background .2s,transform .2s}
+  .try button:hover{border-color:var(--z-blue);background:#18233A;transform:translateY(-2px)}
+  .try .q{font-weight:700;color:#fff}
+  .try .what{font-size:14px;color:#9AA4B5}
+  .try .go{font-size:13px;font-weight:700;color:#8FB0FF;margin-top:auto}
+  .two{display:grid;grid-template-columns:1fr 1fr;gap:20px;margin-top:48px}
+  .two > div{background:#141B27;border:1px solid #243045;border-radius:18px;padding:28px}
+  .two h3{font-size:19px;color:#fff;margin-bottom:14px}
+  .two ul{list-style:none;display:grid;gap:12px}
+  .two li{display:flex;gap:12px;color:#C3CAD6;font-size:15.5px}
+  .two li::before{content:"";flex:none;width:20px;height:20px;margin-top:2px;border-radius:50%;background:rgba(37,99,255,.18) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%238FB0FF' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M20 6 9 17l-5-5'/%3E%3C/svg%3E") center/12px no-repeat}
+  .cta{margin-top:48px;border-radius:22px;padding:clamp(28px,4vw,44px);background:linear-gradient(120deg,#1D4ED8,#2563FF 55%,#3B82F6);display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:20px}
+  .cta h3{font-size:clamp(22px,2.4vw,28px);color:#fff;letter-spacing:-.02em}
+  .cta p{color:#DCE6FF;margin-top:4px}
+  .cta .btn{background:#fff;color:var(--z-night)}
+  .cta .btn:hover{background:#E8EEFF}
+  .fine{margin-top:22px;font-size:13.5px;color:#7D8796}
+
+  footer{background:var(--navy-2);color:#B9C7D6;font-size:14px}
+  footer .wrap{display:flex;flex-wrap:wrap;gap:10px 24px;justify-content:space-between;padding-top:26px;padding-bottom:26px}
+  footer a{color:#fff}
+
+  .reveal{opacity:1}
+  .js .reveal{opacity:0;transform:translateY(18px);transition:opacity .6s ease,transform .6s ease}
+  .js .reveal.in{opacity:1;transform:none}
+  @media (prefers-reduced-motion:reduce){.js .reveal{opacity:1;transform:none;transition:none}html{scroll-behavior:auto}}
+
+  @media (max-width:960px){
+    .services{grid-template-columns:1fr 1fr}
+    .try{grid-template-columns:1fr 1fr}
+  }
+  @media (max-width:760px){
+    header nav a:not(.btn){display:none}
+    .logo{font-size:16px;gap:8px}.logo .mark{width:32px;height:32px}
+    header .btn.sm{padding:9px 13px;font-size:14px}
+    .hero::after{background:linear-gradient(180deg,rgba(11,45,73,.80) 0%,rgba(11,45,73,.92) 100%)}
+    .services,.steps,.area,.two{grid-template-columns:1fr}
+    .area .photo{order:-1}
+  }
+  @media (max-width:520px){.try{grid-template-columns:1fr}.ribbon .wrap{font-size:13px}}
+</style>
+<script>document.documentElement.classList.add('js')</script>
+</head>
+<body>
+
+<div class="ribbon">
+  <div class="wrap">
+    <span class="tag">Live demo</span>
+    <span><b>Bayline is a made-up company. The AI assistant is real:</b> try booking a visit.</span>
+    <a href="#demo-guide">How this demo works ↓</a>
+  </div>
+</div>
+
+<header>
+  <div class="wrap">
+    <a class="logo" href="#">
+      <span class="mark" aria-hidden="true"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2v20M4.9 6.5l14.2 11M19.1 6.5 4.9 17.5"/><path d="m9 3 3 2 3-2M9 21l3-2 3 2"/></svg></span>
+      <span>Bayline <span>Heating &amp; Air</span></span>
+    </a>
+    <nav>
+      <a href="#services">Services</a>
+      <a href="#how">How booking works</a>
+      <a href="#area">Service area</a>
+      <a href="#" class="btn sm" data-ask="I'd like to book a visit.">Book online</a>
+    </nav>
+  </div>
+</header>
+
+<div class="hero">
+  <div class="bg" style="background-image:url('https://images.unsplash.com/photo-1761418022097-621b807bea0f?auto=format&fit=crop&w=1800&q=70')"></div>
+  <div class="wrap">
+    <span class="eyebrow"><i></i>Online booking open 24/7</span>
+    <h1>Cool home. Booked in under a minute.</h1>
+    <p>AC tune-ups, repairs and new system estimates across Tampa and St. Petersburg. Ask our assistant anything, see real open times, and pick the one that works for you.</p>
+    <div class="actions">
+      <button class="btn" type="button" data-ask="I'd like to book a visit.">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/></svg>
+        Book a visit
+      </button>
+      <button class="btn ghost" type="button" data-ask="">Ask a question</button>
+    </div>
+    <div class="trust">
+      <span><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#34D399" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>Upfront prices</span>
+      <span><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#34D399" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>Real-time openings</span>
+      <span><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#34D399" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>One-hour arrival windows</span>
+    </div>
+  </div>
+</div>
+
+<section id="services">
+  <div class="wrap">
+    <span class="kicker reveal">Services</span>
+    <h2 class="reveal">What we can book for you today</h2>
+    <p class="lede reveal">Every price is shown up front. Pick a service and our assistant will find the next open times.</p>
+    <div class="services">
+      <article class="svc reveal">
+        <div class="ph" style="background-image:url('https://images.unsplash.com/photo-1700124113583-81aa99ea2aa2?auto=format&fit=crop&w=900&q=70')" role="img" aria-label="Outdoor air conditioning unit beside a building"></div>
+        <div class="body">
+          <h3>AC tune-up</h3>
+          <span class="price">$89 per system</span>
+          <p>Coil cleaning, refrigerant check, drain line flush and a full safety inspection. About an hour.</p>
+          <button class="btn sm" type="button" data-ask="I'd like to book an AC tune-up.">Book a tune-up</button>
+        </div>
+      </article>
+      <article class="svc reveal">
+        <div class="ph" style="background-image:url('https://images.unsplash.com/photo-1770625467384-304e461ef1be?auto=format&fit=crop&w=900&q=70')" role="img" aria-label="Hand adjusting a digital thermostat"></div>
+        <div class="body">
+          <h3>Repair visit</h3>
+          <span class="price">$79 diagnostic, credited to the repair</span>
+          <p>No cooling, strange noises, leaks or a thermostat acting up. We find the cause and quote before any work.</p>
+          <button class="btn sm" type="button" data-ask="My AC isn't cooling. Can someone come out?">Book a repair</button>
+        </div>
+      </article>
+      <article class="svc reveal">
+        <div class="ph" style="background-image:url('https://images.unsplash.com/photo-1776860155275-eee24bfb1dee?auto=format&fit=crop&w=900&q=70')" role="img" aria-label="Modern house exterior with a heat pump unit"></div>
+        <div class="body">
+          <h3>New system estimate</h3>
+          <span class="price">Free</span>
+          <p>An in-home visit to size and quote a replacement system, with financing options explained.</p>
+          <button class="btn sm" type="button" data-ask="I'd like a free estimate for a new AC system.">Book an estimate</button>
+        </div>
+      </article>
+    </div>
+  </div>
+</section>
+
+<section id="how" class="steps-band">
+  <div class="wrap steps">
+    <div>
+      <span class="kicker reveal">How booking works</span>
+      <h2 class="reveal">No phone tag. No forms. Three taps.</h2>
+      <ol>
+        <li class="reveal"><span><b>Tell us what's going on</b><span>Type it like you'd text a friend: "AC's blowing warm air, can someone come Tuesday?"</span></span></li>
+        <li class="reveal"><span><b>Pick a time that's actually open</b><span>The assistant checks our live calendar and only offers real openings.</span></span></li>
+        <li class="reveal"><span><b>Tap Confirm</b><span>Check the details and confirm. You get a reference number right away.</span></span></li>
+      </ol>
+      <div style="margin-top:32px" class="reveal"><button class="btn" type="button" data-ask="Can I get an AC tune-up next Tuesday morning?">Try it now</button></div>
+    </div>
+    <div class="mock reveal" aria-hidden="true">
+      <div class="top"><span>Bayline Assistant<small>Usually replies instantly</small></span><span class="ai">AI</span></div>
+      <div class="log">
+        <div class="m u">My AC's blowing warm air. Can someone come Tuesday?</div>
+        <div class="m z">Sorry about that! A repair visit is $79, credited toward the repair. Here's what's open Tuesday:</div>
+        <div class="chips"><span>8:00 AM</span><span class="on">9:00 AM</span><span>1:00 PM</span></div>
+        <div class="card"><b>Repair visit</b><div>Tue · 9:00 AM · 1-hour arrival window</div><div class="ok">Booked ✓ · Ref 74BFAC</div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="area">
+  <div class="wrap area">
+    <div>
+      <span class="kicker reveal">Service area and hours</span>
+      <h2 class="reveal">Serving Tampa and St. Pete</h2>
+      <div class="facts">
+        <div class="reveal"><span class="ic"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 10c0 6-8 12-8 12S4 16 4 10a8 8 0 0 1 16 0z"/><circle cx="12" cy="10" r="3"/></svg></span><span><b>Where we work</b><span>Tampa and St. Petersburg. Not sure? Ask the assistant with your ZIP code.</span></span></div>
+        <div class="reveal"><span class="ic"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/></svg></span><span><b>Hours</b><span>Mon–Fri 8 AM–5 PM, Sat 9 AM–1 PM. Online booking never closes.</span></span></div>
+        <div class="reveal warn"><span class="ic"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M10.3 3.9 1.8 18a2 2 0 0 0 1.7 3h17a2 2 0 0 0 1.7-3L13.7 3.9a2 2 0 0 0-3.4 0z"/><path d="M12 9v4M12 17h.01"/></svg></span><span><b>Emergencies</b><span>Smell gas or see smoke? Leave the house and call 911 or your gas utility first.</span></span></div>
+      </div>
+    </div>
+    <div class="photo reveal" style="background-image:url('https://images.unsplash.com/photo-1555636222-cae831e670b3?auto=format&fit=crop&w=1100&q=70')" role="img" aria-label="Suburban street with houses and palm trees"></div>
+  </div>
+</section>
+
+<section id="demo-guide" class="guide">
+  <div class="wrap">
+    <span class="kicker reveal">For business owners · A Zero1 Labs demo</span>
+    <h2 class="reveal">This could be your website.</h2>
+    <p class="lede reveal">Bayline is made up, but the assistant is the real Zorah, booking into a real calendar. Tap a scenario to see how it handles your customers.</p>
+
+    <div class="try">
+      <button type="button" class="reveal" data-ask="Can I get an AC tune-up next Tuesday morning?"><span class="q">"Tune-up Tuesday morning?"</span><span class="what">Finds real open times and books with a confirm card.</span><span class="go">Try it →</span></button>
+      <button type="button" class="reveal" data-ask="My AC is blowing warm air. What would a repair cost?"><span class="q">"My AC is blowing warm air"</span><span class="what">Explains pricing from your own policies, then offers a visit.</span><span class="go">Try it →</span></button>
+      <button type="button" class="reveal" data-ask="Do you service Orlando? My ZIP is 32801."><span class="q">"Do you service Orlando?"</span><span class="what">Knows your service area and politely turns away the rest.</span><span class="go">Try it →</span></button>
+      <button type="button" class="reveal" data-ask="How often should I change my AC filter?"><span class="q">"How often should I change my filter?"</span><span class="what">Gives helpful general tips without making promises.</span><span class="go">Try it →</span></button>
+    </div>
+
+    <div class="two">
+      <div class="reveal">
+        <h3>What your customers get</h3>
+        <ul>
+          <li>Answers in seconds, day or night, in their own language</li>
+          <li>Only real open times, never double-booked</li>
+          <li>A clear summary to confirm before anything is booked</li>
+          <li>A hand-off to your team when a person is needed</li>
+        </ul>
+      </div>
+      <div class="reveal">
+        <h3>What you get</h3>
+        <ul>
+          <li>Bookings land in your Google Calendar with the customer's name, phone and address</li>
+          <li>An email alert when a customer asks you to call them back</li>
+          <li>Answers drawn only from your own services, prices and policies</li>
+          <li>A transcript of every chat, so you can see what customers ask</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="cta reveal">
+      <div>
+        <h3>Want this on your website?</h3>
+        <p>Zero1 Labs sets it up with your services, prices and calendar.</p>
+      </div>
+      <a class="btn" href="https://www.zero1co.com/#contact">Book a free call</a>
+    </div>
+    <p class="fine">Demo notes: bookings here are test data, nobody will show up, and they're cleared automatically after 2 hours. Please use made-up details. Photos from Unsplash.</p>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <span>Bayline Heating &amp; Air is a fictional business used to demo Zorah.</span>
+    <span>Built by <a href="https://www.zero1co.com/">Zero1 Labs</a></span>
+  </div>
+</footer>
+
+<script>
+  // Buttons with data-ask open the assistant and send that question (empty = just open)
+  document.querySelectorAll('[data-ask]').forEach(function (el) {
+    el.addEventListener('click', function (e) {
+      e.preventDefault();
+      if (window.Zorah && typeof window.Zorah.open === 'function') window.Zorah.open(el.dataset.ask || undefined);
+    });
+  });
+  // Fade sections in as they scroll into view
+  if ('IntersectionObserver' in window) {
+    var io = new IntersectionObserver(function (entries) {
+      entries.forEach(function (en) { if (en.isIntersecting) { en.target.classList.add('in'); io.unobserve(en.target); } });
+    }, { rootMargin: '0px 0px -6% 0px' });
+    document.querySelectorAll('.reveal').forEach(function (el) { io.observe(el); });
+  } else {
+    document.querySelectorAll('.reveal').forEach(function (el) { el.classList.add('in'); });
+  }
+</script>
+
+<script id="zw" src="/zorah/widget.v2.js?v=20261211v2a" defer
+  data-key="zpw_bayline_8cf2aae36824aba337ae83eb"
+  data-title="Bayline Assistant"
+  data-badge="AI"
+  data-greeting="Hi! I can answer questions about Bayline's services and book a visit for you. What do you need help with?"
+  data-label="Book or ask"
+  data-teaser="Need a tune-up or repair? I can book it for you."
+  data-teaser-delay="6"
+  data-suggestions="Book an AC tune-up|My AC isn't cooling|What areas do you serve?"
+  data-color="#0F3B5F"
+  data-accent="#D9661F"
+  data-ink="#0F2233"
+  data-font="'Plus Jakarta Sans'"
+  data-heading-font="'Plus Jakarta Sans'"
+  data-support-email="contact@zero1co.com"
+  data-privacy-url="https://www.zero1co.com/privacy.html#website-assistant"
+  data-consent="Hi, I'm Bayline's AI assistant. Bayline is a made-up company for this demo, so please use made-up details. I can make mistakes. Chats are kept for 30 days and may be reviewed."></script>
+<script>/* v2 preview: ?theme=dark|auto and ?header=solid */(function(){var z=document.getElementById("zw"),q=new URLSearchParams(location.search);["theme","header"].forEach(function(k){if(q.get(k))z.setAttribute("data-"+k,q.get(k));});})();</script>
+</body>
+</html>
