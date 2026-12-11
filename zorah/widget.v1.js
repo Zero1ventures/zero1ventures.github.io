@@ -130,8 +130,8 @@
     // Avatar badge: sits in the launcher's leading end, head breaking above the button.
     ".launch.av{padding-" + (side === "right" ? "left" : "right") + ":74px}",
     ".bdg{position:absolute;" + (side === "right" ? "left" : "right") + ":-14px;bottom:-6px;width:80px;height:auto;filter:drop-shadow(0 4px 8px rgba(0,0,0,.25));pointer-events:none}",
-    // Teaser beside the launcher (desktop, avatar mode): tail points at the badge.
-    ".teaser.beside:after{bottom:auto;top:50%;" + side + ":-7px;transform:translateY(-50%) rotate(45deg)}",
+    // Avatar mode: the teaser sits at about 2 o'clock from the badge's head, tail pointing down at it.
+    ".teaser.clock{white-space:nowrap;max-width:none}.teaser.clock:after{left:var(--tail,14px);right:auto}",
     ":host([data-away]) .launch,:host([data-away]) .teaser{display:none!important}",
     ".teaser{position:fixed;bottom:88px;" + side + ":20px;max-width:260px;background:#fff;color:#1f2937;border-radius:12px;padding:12px 34px 12px 14px;box-shadow:0 10px 30px rgba(0,0,0,.18);font-size:14px;line-height:1.4;cursor:pointer;z-index:2147483000}",
     ".teaser:after{content:'';position:absolute;bottom:-7px;" + side + ":26px;width:14px;height:14px;background:#fff;transform:rotate(45deg)}",
@@ -500,20 +500,24 @@
     teaser.addEventListener("keydown", function (e) { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); open(); } });
     teaser.querySelector(".tx").addEventListener("click", function (e) { e.stopPropagation(); hideTeaser(true); });
     var tt = teaser.querySelector(".tt");
-    // Desktop with an avatar badge: the bubble sits beside the launcher, by the badge.
+    // With an avatar badge, the bubble sits at about 2 o'clock from Neil's head (measured, so it follows
+    // data-mobile-offset and the label width), kept on screen, with its tail pointing back at the head.
     function placeTeaser() {
-      var beside = CFG.launcherAvatar && window.innerWidth > 480;
-      teaser.classList.toggle("beside", !!beside);
-      var r = launch.getBoundingClientRect();   // measured, so it follows data-mobile-offset and the label width
-      teaser.style[side] = beside ? ((side === "right" ? window.innerWidth - r.left : r.right) + 26) + "px" : "";
-      teaser.style.bottom = beside ? (window.innerHeight - r.bottom + 14) + "px" : "";
+      if (!CFG.launcherAvatar) return;
+      teaser.classList.add("clock");
+      var r = launch.getBoundingClientRect(), b = launch.querySelector(".bdg").getBoundingClientRect();
+      teaser.style.left = "0px"; teaser.style.right = "auto";   // measure at full width before placing
+      var headX = b.left + b.width / 2, w = teaser.offsetWidth;
+      var left = Math.max(8, Math.min(headX + 22, window.innerWidth - w - 8));
+      teaser.style.left = left + "px"; teaser.style.right = "auto";
+      teaser.style.bottom = (window.innerHeight - b.top + 4) + "px";
+      teaser.style.setProperty("--tail", Math.max(10, Math.min(w - 24, headX + 8 - left)) + "px");
     }
     function showTeaser() {
       if (panel.classList.contains("open") || store.get("teased") === "1") return;
       if (host.hasAttribute("data-away")) { setTimeout(showTeaser, 1000); return; }   // wait until the launcher is back
       if (CFG.teaserIntro) tt.textContent = CFG.teaserIntro;
-      placeTeaser();
-      teaser.hidden = false; launch.classList.add("nudge", "teasing");
+      teaser.hidden = false; placeTeaser(); launch.classList.add("nudge", "teasing");
       if (CFG.teaserIntro) setTimeout(function () { tt.textContent = CFG.teaser; placeTeaser(); }, CFG.teaserIntroMs);
     }
     window.addEventListener("resize", function () { if (!teaser.hidden) placeTeaser(); });
