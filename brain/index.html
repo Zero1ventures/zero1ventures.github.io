@@ -46,7 +46,7 @@
   textarea{width:100%;min-height:60px;margin-top:10px;background:var(--bg);color:var(--text);border:1px solid var(--line);border-radius:8px;padding:8px;font:inherit;font-size:14px}
   .empty{color:var(--muted);font-size:14px;padding:10px 0}
   .stat{display:flex;gap:12px;flex-wrap:wrap;margin-bottom:18px}
-  .stat .card{flex:1;min-width:150px;text-align:center;padding:12px}
+  .stat .card{flex:1;min-width:120px;text-align:center;padding:12px}
   .stat b{display:block;font-size:26px}
   .stat span{color:var(--muted);font-size:13px}
   .feed li{padding:8px 0;border-bottom:1px solid var(--line);list-style:none;font-size:14px}
@@ -213,6 +213,24 @@ function filterBar(showWho, whoOpts) {
     <select data-f="prio">${opt("all","Priority: all",F.prio)}${opt("high","High",F.prio)}${opt("normal","Normal",F.prio)}${opt("low","Low",F.prio)}</select></div>`;
 }
 
+function statBar() {
+  const T = D.tasks, has = (t, id) => assignees(t).includes(id);
+  const agentIds = D.agents.map(a => a.id);
+  const n = {
+    high: T.filter(t => t.fm.priority === "high").length,
+    normal: T.filter(t => (t.fm.priority || "normal") === "normal").length,
+    skyler: T.filter(t => has(t, "skyler")).length,
+    brian: T.filter(t => has(t, "brian")).length,
+    agents: T.filter(t => assignees(t).some(a => agentIds.includes(a))).length,
+  };
+  return `<div class="stat">
+    <div class="card"><b style="color:var(--high)">${n.high}</b><span>Open high priority</span></div>
+    <div class="card"><b style="color:var(--normal)">${n.normal}</b><span>Open normal priority</span></div>
+    <div class="card"><b>${n.skyler}</b><span>Waiting on Skyler</span></div>
+    <div class="card"><b>${n.brian}</b><span>Waiting on Brian</span></div>
+    <div class="card"><b>${n.agents}</b><span>With agents</span></div></div>`;
+}
+
 function render() {
   const me = D.me, other = me === "skyler" ? "brian" : "skyler";
   const tasks = D.tasks;
@@ -229,16 +247,13 @@ function render() {
   if (stalls.length) h += `<div class="alert">⚠️ ${stalls.map(s=>esc(s.fm.title)).join(" · ")}</div>`;
   if (tab === "me") {
     const hi = mine.filter(t=>t.fm.priority==="high").length;
-    h += `<div class="stat">
-      <div class="card"><b>${mine.length}</b><span>waiting on you</span></div>
-      <div class="card"><b style="color:var(--high)">${hi}</b><span>high priority</span></div>
-      <div class="card"><b>${theirs.length}</b><span>waiting on ${nm(other)}</span></div>
-      <div class="card"><b>${agentIds.reduce((s,id)=>s+agentTasks(id).length,0)}</b><span>with agents</span></div></div>`;
+    h += statBar();
     const mineF = mine.filter(passP);
     h += filterBar(false);
     h += mineF.length ? `<div class="list">${mineF.map(t => taskCard(t, true)).join("")}</div>` : `<div class="empty">${mine.length ? "No tasks match this filter." : "Nothing waiting on you. 🎉"}</div>`;
   } else if (tab === "team") {
     const groups = [[me, "You ("+nm(me)+")", mine, true], [other, nm(other), theirs, false], ...agentIds.filter(id=>id!=="brief").map(id => [id, "Agent: "+id, agentTasks(id), false])];
+    h += statBar();
     h += filterBar(true, groups.map(g => g[0]));
     const sec = (title, list, act) => { const l = list.filter(passP); return `<h3 class="section">${title} · ${l.length}</h3>${l.length ? `<div class="list">${l.map(t=>taskCard(t, act)).join("")}</div>` : '<div class="empty">Nothing open.</div>'}`; };
     h += groups.filter(g => F.who === "all" || F.who === g[0]).map(g => sec(g[1], g[2], g[3])).join("");
