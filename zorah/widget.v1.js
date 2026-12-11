@@ -42,6 +42,8 @@
   var ds = (script && script.dataset) || {};
   var KEY = (ds.key || "").trim();
   if (!KEY) { console.warn("[Zorah] missing data-key"); return; }
+  // The HeyCrew website uses the compact help launcher; other embeds keep their existing appearance.
+  var heyCrewSite = (location.hostname === "heycrewapp.com" || location.hostname === "www.heycrewapp.com") && KEY === "zpw_heycrew_24d9d8a90e0b9ff55e389534";
 
   var hex = function (v, d) { return /^#[0-9a-f]{3,8}$/i.test(v || "") ? v : d; };
   var font = function (v) { return (v || "").replace(/[^\w\s,'"-]/g, "").trim(); };
@@ -59,7 +61,8 @@
     privacyUrl: ds.privacyUrl || "",
     consent: ds.consent || "Hi, I'm an AI assistant, so I can make mistakes. Chats are saved and may be reviewed to improve answers. Please don't share passwords or payment details.",
     label: (ds.label || "").slice(0, 40),            // launcher text; empty = icon only
-    teaser: (ds.teaser || "").slice(0, 120),         // one-time prompt above the launcher
+    teaser: (heyCrewSite && ds.teaser ? "Have a question?" : (ds.teaser || "")).slice(0, 120), // one-time prompt above the launcher
+    compactTeaser: heyCrewSite || ds.compactTeaser === "on", // compact branded launcher and prompt
     teaserDelay: Math.max(0, Math.min(60, Number(ds.teaserDelay) || 5)) * 1000,
     suggestions: (ds.suggestions || "").split("|").map(function (x) { return x.trim(); }).filter(Boolean).slice(0, 4),
     fontBody: font(ds.font),
@@ -114,6 +117,8 @@
     "@media (max-width:480px){.panel{inset:0;width:100%;height:100%;max-width:none;max-height:none;border-radius:0;bottom:0}.launch.hide,.teaser.hide{display:none}.launch{bottom:16px;" + side + ":16px}.teaser{bottom:82px;" + side + ":16px}}",
     CFG.mobileOffset ? "@media (max-width:" + CFG.mobileWidth + "px){.launch{bottom:" + (16 + CFG.mobileOffset) + "px}.teaser{bottom:" + (82 + CFG.mobileOffset) + "px}.panel{bottom:" + (88 + CFG.mobileOffset) + "px;max-height:calc(100vh - " + (110 + CFG.mobileOffset) + "px)}}" : "",
     CFG.mobileOffset ? "@media (max-width:480px){.panel{bottom:0;max-height:none}}" : "",
+    CFG.compactTeaser ? ".launch{bottom:26px;" + side + ":14px;height:46px;min-width:46px;border-radius:23px;padding:0 14px;gap:7px}.launch.icon{width:46px;padding:0}.launch svg{width:20px;height:20px}.teaser{bottom:84px;" + side + ":14px;padding:8px 34px 8px 12px;font-size:13px;line-height:1.4;white-space:nowrap;box-shadow:0 6px 18px rgba(0,0,0,.14)}.teaser:after{bottom:-5px;width:10px;height:10px}.teaser .tx{top:0;right:0;min-width:36px;min-height:36px}.wave{display:inline-block;transform-origin:70% 70%}@media(prefers-reduced-motion:no-preference){.wave{animation:zwave .65s ease-in-out 2}}@keyframes zwave{0%,100%{transform:rotate(0)}25%{transform:rotate(18deg)}75%{transform:rotate(-12deg)}}@media(max-width:480px){.launch{" + side + ":10px;bottom:22px}.teaser{" + side + ":10px;bottom:78px}}" : "",
+    CFG.compactTeaser && CFG.mobileOffset ? "@media(max-width:" + CFG.mobileWidth + "px){.launch{bottom:" + (22 + CFG.mobileOffset) + "px}.teaser{bottom:" + (78 + CFG.mobileOffset) + "px}}" : "",
     ".head{background:var(--brand);color:var(--on-brand);padding:14px 16px;display:flex;align-items:flex-start;justify-content:space-between;gap:8px}",
     ".head b{display:block;font:700 17px/1.2 " + HEAD + "}.head span{display:block;margin-top:2px;font-size:12.5px;opacity:.85}",
     ".head.solo{align-items:center}",
@@ -178,7 +183,7 @@
   var ICON = "<svg width='24' height='24' viewBox='0 0 24 24' fill='none' stroke='currentColor' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round' aria-hidden='true'><path d='M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z'/></svg>";
   root.innerHTML =
     "<style>" + css + "</style>" +
-    (CFG.teaser ? "<div class='teaser' role='button' tabindex='0' hidden>" + esc(CFG.teaser) + "<button class='tx' type='button' aria-label='Dismiss'>&times;</button></div>" : "") +
+    (CFG.teaser ? "<div class='teaser' role='button' tabindex='0' hidden>" + (CFG.compactTeaser ? "<span class='wave' aria-hidden='true'>👋</span> " : "") + esc(CFG.teaser) + "<button class='tx' type='button' aria-label='Dismiss'>&times;</button></div>" : "") +
     "<button class='launch" + (CFG.label ? "" : " icon") + "' type='button' aria-label='" + esc(CFG.label || "Open chat") + "' aria-expanded='false'>" + ICON +
       (CFG.label ? "<span>" + esc(CFG.label) + "</span>" : "") + "</button>" +
     "<section class='panel' role='dialog' aria-label='" + esc(CFG.title) + " chat'>" +
@@ -463,12 +468,12 @@
   }
   if (teaser) {
     teaser.addEventListener("click", function (e) { if (e.target.closest(".tx")) return; open(); });
-    teaser.addEventListener("keydown", function (e) { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); open(); } });
+    teaser.addEventListener("keydown", function (e) { if ((!CFG.compactTeaser || !e.target.closest(".tx")) && (e.key === "Enter" || e.key === " ")) { e.preventDefault(); open(); } });
     teaser.querySelector(".tx").addEventListener("click", function (e) { e.stopPropagation(); hideTeaser(true); });
     if (store.get("teased") !== "1" && store.get("consent") !== "1") {
       setTimeout(function () {
         if (panel.classList.contains("open") || store.get("teased") === "1") return;
-        teaser.hidden = false; launch.classList.add("nudge");
+        teaser.hidden = false; if (!CFG.compactTeaser) launch.classList.add("nudge");
       }, CFG.teaserDelay);
     }
   }
@@ -478,3 +483,4 @@
 
   window.Zorah = { _loaded: true, open: open, close: close };
 })();
+
