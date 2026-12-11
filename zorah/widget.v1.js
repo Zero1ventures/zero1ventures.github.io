@@ -57,7 +57,7 @@
     mobileWidth: Math.max(320, Math.min(1400, parseInt(ds.mobileWidth, 10) || 880)),
     supportEmail: ds.supportEmail || "",
     privacyUrl: ds.privacyUrl || "",
-    consent: ds.consent || "You're chatting with an AI assistant. It answers from our help articles, can't see or change your account, and can make mistakes. Chats are recorded and may be reviewed to improve answers. Please don't share passwords, codes, payment details or other personal information.",
+    consent: ds.consent || "Hi, I'm an AI assistant, so I can make mistakes. Chats are saved and may be reviewed to improve answers. Please don't share passwords or payment details.",
     label: (ds.label || "").slice(0, 40),            // launcher text; empty = icon only
     teaser: (ds.teaser || "").slice(0, 120),         // one-time prompt above the launcher
     teaserDelay: Math.max(0, Math.min(60, Number(ds.teaserDelay) || 5)) * 1000,
