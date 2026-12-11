@@ -81,12 +81,12 @@ function dhiAsk(q){if(window.Zorah&&window.Zorah.open)window.Zorah.open(q||'');e
 document.addEventListener('click',function(e){var b=e.target.closest('[data-ask]');if(!b)return;e.preventDefault();dhiAsk(b.getAttribute('data-ask'))});
 var af=document.getElementById('askbox');if(af)af.addEventListener('submit',function(e){e.preventDefault();var i=af.querySelector('input');dhiAsk(i.value.trim());i.value=''});
 </script>
-<script src="https://www.zero1co.com/zorah/widget.v1.js?v=20261211a" defer
+<script src="https://www.zero1co.com/zorah/widget.v1.js?v=20261211b" defer
   data-key="zpw_dhi_mpHm9PKDYb6rRoqheD_3kQU0pa9rjVzg" data-title="Downing Home Inspections" data-badge="AI"
   data-avatar="https://www.zero1co.com/demos/downing-home-inspections/assets/img/dhi-logo.png"
-  data-perch="https://www.zero1co.com/demos/downing-home-inspections/assets/img/neil-perch.webp" data-perch-bubble="Neil's AI here!"
+  data-launcher-avatar="https://www.zero1co.com/demos/downing-home-inspections/assets/img/neil-ai-chat.webp" data-hide-while="#askbox"
   data-greeting="Hi! I can answer questions about inspections, insurance forms, starting prices and buying a home in Central Florida. Want Neil to call you? Just ask."
-  data-label="Ask Neil AI" data-teaser="Need a quick answer?" data-teaser-delay="8"
+  data-label="Ask Neil AI" data-teaser="Need a quick answer?" data-teaser-delay="1.5" data-teaser-intro="Neil here!" data-teaser-intro-seconds="4"
   data-suggestions="Do I need a 4-point inspection?|What does wind mitigation check?|Do you cover Osceola County?|Can Neil call me?"
   data-color="#12324F" data-accent="#0077B6" data-launcher-color="#0077B6" data-ink="#14202B" data-canvas="#F7F5F1"
   data-font="'Source Sans 3'" data-heading-font="'Archivo'" data-mobile-offset="56"

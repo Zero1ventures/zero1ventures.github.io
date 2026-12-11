@@ -285,3 +285,13 @@ input:focus,select:focus,textarea:focus{outline:2px solid var(--accent);outline-
 .askchips button{font:inherit;font-size:.9rem;font-weight:600;color:var(--accent-2);background:#EEF6FB;border:1px solid #CFE6F4;border-radius:999px;padding:6px 12px;cursor:pointer}
 .askchips button:hover{background:#DDEFFA}
 .askfine{margin:10px 0 0;font-size:.85rem;color:var(--muted)}
+
+/* 2026-12-11 design review fixes */
+.trust .meet{display:flex;align-items:center;gap:12px;color:#E7EDF2;text-decoration:none;font-size:.95rem}
+.trust .meet img{width:56px;height:56px;border-radius:50%;object-fit:cover;border:2px solid #fff;flex:none}
+.trust .meet:hover b{text-decoration:underline}
+.ptable td a{color:inherit;text-decoration:none;border-bottom:1px solid var(--line)}
+.ptable td a:hover{color:var(--brand);border-color:currentColor}
+.path h3{margin-top:0}
+@media (max-width:640px){.askchips button:nth-child(n+2){display:none}}
+@media (max-width:880px){.trust .meet{grid-column:1/-1}}

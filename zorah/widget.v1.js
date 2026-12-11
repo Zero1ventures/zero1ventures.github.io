@@ -19,6 +19,10 @@
  *           data-teaser-delay="5"                   (seconds)
  *           data-perch="https://.../owner-cutout.png" (optional: person or mascot sitting on top of the launcher; transparent PNG/WebP)
  *           data-perch-bubble="Neil here!"           (optional speech bubble beside the perched image)
+ *           data-launcher-avatar="https://.../badge.webp" (optional round photo badge inside the launcher, in place of the chat icon)
+ *           data-teaser-intro="Neil here!"           (optional first teaser line, shown for data-teaser-intro-seconds, then the teaser text)
+ *           data-teaser-intro-seconds="4"
+ *           data-hide-while="#askbox"                (optional: on small screens, hide the launcher while this page element is on screen)
  *           data-suggestions="Q1|Q2|Q3"             (up to 4 starter questions)
  *           data-avatar="https://.../icon.png"      (header icon)
  *           data-badge="AI"                         (small label after the title)
@@ -69,6 +73,10 @@
     avatar: /^https:\/\/[^\s"'<>]+$/i.test(ds.avatar || "") ? ds.avatar : "",   // header icon (https URL)
     perch: /^https:\/\/[^\s"'<>]+$/i.test(ds.perch || "") ? ds.perch : "",       // image sitting on the launcher (https URL)
     perchBubble: (ds.perchBubble || "").slice(0, 30),                             // speech bubble beside it
+    launcherAvatar: /^https:\/\/[^\s"'<>]+$/i.test(ds.launcherAvatar || "") ? ds.launcherAvatar : "",  // round badge inside the launcher
+    teaserIntro: (ds.teaserIntro || "").slice(0, 40),                             // first teaser line
+    teaserIntroMs: Math.max(1, Math.min(20, Number(ds.teaserIntroSeconds) || 4)) * 1000,
+    hideWhile: (ds.hideWhile || "").slice(0, 80),                                 // CSS selector of an in-page ask box
     badge: (ds.badge || "").slice(0, 20),                                         // small label after the title, e.g. "AI"
     feedback: ds.feedback !== "off"                                               // thumbs up/down under answers
   };
@@ -119,6 +127,12 @@
     ".pb:after{content:'';position:absolute;top:50%;" + side + ":-5px;width:10px;height:10px;background:#fff;transform:translateY(-50%) rotate(45deg)}",
     "@media (prefers-reduced-motion:no-preference){.pb{animation:zpop .35s ease 1.2s both}}",
     "@keyframes zpop{from{opacity:0;transform:scale(.6)}to{opacity:1;transform:scale(1)}}",
+    // Avatar badge: sits in the launcher's leading end, head breaking above the button.
+    ".launch.av{padding-" + (side === "right" ? "left" : "right") + ":74px}",
+    ".bdg{position:absolute;" + (side === "right" ? "left" : "right") + ":-14px;bottom:-6px;width:80px;height:auto;filter:drop-shadow(0 4px 8px rgba(0,0,0,.25));pointer-events:none}",
+    // Teaser beside the launcher (desktop, avatar mode): tail points at the badge.
+    ".teaser.beside:after{bottom:auto;top:50%;" + side + ":-7px;transform:translateY(-50%) rotate(45deg)}",
+    ":host([data-away]) .launch,:host([data-away]) .teaser{display:none!important}",
     ".teaser{position:fixed;bottom:88px;" + side + ":20px;max-width:260px;background:#fff;color:#1f2937;border-radius:12px;padding:12px 34px 12px 14px;box-shadow:0 10px 30px rgba(0,0,0,.18);font-size:14px;line-height:1.4;cursor:pointer;z-index:2147483000}",
     ".teaser:after{content:'';position:absolute;bottom:-7px;" + side + ":26px;width:14px;height:14px;background:#fff;transform:rotate(45deg)}",
     ".teaser .tx{position:absolute;top:4px;right:4px;background:transparent;border:0;color:#6b7280;font-size:18px;line-height:1;padding:4px 6px;cursor:pointer;border-radius:6px}",
@@ -194,10 +208,11 @@
   var ICON = "<svg width='24' height='24' viewBox='0 0 24 24' fill='none' stroke='currentColor' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round' aria-hidden='true'><path d='M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z'/></svg>";
   root.innerHTML =
     "<style>" + css + "</style>" +
-    (CFG.teaser ? "<div class='teaser' role='button' tabindex='0' hidden>" + esc(CFG.teaser) + "<button class='tx' type='button' aria-label='Dismiss'>&times;</button></div>" : "") +
-    "<button class='launch" + (CFG.label ? "" : " icon") + "' type='button' aria-label='" + esc(CFG.label || "Open chat") + "' aria-expanded='false'>" +
+    (CFG.teaser ? "<div class='teaser' role='button' tabindex='0' hidden><span class='tt'>" + esc(CFG.teaser) + "</span><button class='tx' type='button' aria-label='Dismiss'>&times;</button></div>" : "") +
+    "<button class='launch" + (CFG.label ? "" : " icon") + (CFG.launcherAvatar ? " av" : "") + "' type='button' aria-label='" + esc(CFG.label || "Open chat") + "' aria-expanded='false'>" +
+      (CFG.launcherAvatar ? "<img class='bdg' src='" + esc(CFG.launcherAvatar) + "' alt=''>" : "") +
       (CFG.perch ? "<span class='perch' aria-hidden='true'><img src='" + esc(CFG.perch) + "' alt=''>" +
-        (CFG.perchBubble ? "<span class='pb'>" + esc(CFG.perchBubble) + "</span>" : "") + "</span>" : "") + ICON +
+        (CFG.perchBubble ? "<span class='pb'>" + esc(CFG.perchBubble) + "</span>" : "") + "</span>" : "") + (CFG.launcherAvatar ? "" : ICON) +
       (CFG.label ? "<span>" + esc(CFG.label) + "</span>" : "") + "</button>" +
     "<section class='panel' role='dialog' aria-label='" + esc(CFG.title) + " chat'>" +
       "<div class='head" + (CFG.subtitle ? "" : " solo") + "'><div class='who'>" +
@@ -484,15 +499,38 @@
     teaser.addEventListener("click", function (e) { if (e.target.closest(".tx")) return; open(); });
     teaser.addEventListener("keydown", function (e) { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); open(); } });
     teaser.querySelector(".tx").addEventListener("click", function (e) { e.stopPropagation(); hideTeaser(true); });
-    if (store.get("teased") !== "1" && store.get("consent") !== "1") {
-      setTimeout(function () {
-        if (panel.classList.contains("open") || store.get("teased") === "1") return;
-        teaser.hidden = false; launch.classList.add("nudge", "teasing");
-      }, CFG.teaserDelay);
+    var tt = teaser.querySelector(".tt");
+    // Desktop with an avatar badge: the bubble sits beside the launcher, by the badge.
+    function placeTeaser() {
+      var beside = CFG.launcherAvatar && window.innerWidth > 480;
+      teaser.classList.toggle("beside", !!beside);
+      var r = launch.getBoundingClientRect();   // measured, so it follows data-mobile-offset and the label width
+      teaser.style[side] = beside ? ((side === "right" ? window.innerWidth - r.left : r.right) + 26) + "px" : "";
+      teaser.style.bottom = beside ? (window.innerHeight - r.bottom + 14) + "px" : "";
     }
+    function showTeaser() {
+      if (panel.classList.contains("open") || store.get("teased") === "1") return;
+      if (host.hasAttribute("data-away")) { setTimeout(showTeaser, 1000); return; }   // wait until the launcher is back
+      if (CFG.teaserIntro) tt.textContent = CFG.teaserIntro;
+      placeTeaser();
+      teaser.hidden = false; launch.classList.add("nudge", "teasing");
+      if (CFG.teaserIntro) setTimeout(function () { tt.textContent = CFG.teaser; placeTeaser(); }, CFG.teaserIntroMs);
+    }
+    window.addEventListener("resize", function () { if (!teaser.hidden) placeTeaser(); });
+    if (store.get("teased") !== "1" && store.get("consent") !== "1") setTimeout(showTeaser, CFG.teaserDelay);
   }
 
-  function mount() { document.body.appendChild(host); }
+  // Hide the launcher on small screens while the page's own ask box is visible, so the two don't overlap.
+  function watchAway() {
+    var el = CFG.hideWhile && document.querySelector(CFG.hideWhile);
+    if (!el || !window.IntersectionObserver) return;
+    var small = window.matchMedia("(max-width:" + CFG.mobileWidth + "px)");
+    var seen = false;
+    function apply() { (small.matches && seen && !panel.classList.contains("open")) ? host.setAttribute("data-away", "") : host.removeAttribute("data-away"); }
+    new IntersectionObserver(function (es) { seen = es[0].isIntersecting; apply(); }, { threshold: 0.15 }).observe(el);
+    if (small.addEventListener) small.addEventListener("change", apply);
+  }
+  function mount() { document.body.appendChild(host); watchAway(); }
   document.body ? mount() : document.addEventListener("DOMContentLoaded", mount);
 
   window.Zorah = { _loaded: true, open: open, close: close };
