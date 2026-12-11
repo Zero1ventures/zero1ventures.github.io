@@ -86,6 +86,7 @@
     else if (to === "book" || to === "quote") {
       state.mode = to === "book" ? "booking" : "quote";
       $$(".book-only", wiz).forEach((el) => (el.hidden = state.mode !== "booking"));
+      $$(".quote-only", wiz).forEach((el) => (el.hidden = state.mode !== "quote"));
       $("#submit-btn").textContent = state.mode === "booking" ? "Request this inspection" : "Send me a quote";
       show(3);
     }
@@ -159,7 +160,7 @@
     if (pd && !validPhone(pd)) { err.textContent = "Enter a full 10-digit phone number, like (407) 555-0123."; f.phone.focus(); return; }
     if (email && !/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(email)) { err.textContent = "Check the email address."; f.email.focus(); return; }
     const phone = pd ? fmtPhone(pd) : "";
-    if (state.mode === "booking" && f.pdate.value) {
+    if (f.pdate.value) {
       if (f.pdate.value < today) { err.textContent = "Pick today or a future date."; f.pdate.focus(); return; }
       if (f.pdate.value > maxDay) { err.textContent = "Pick a date within the next 6 months, or call Neil for later dates."; f.pdate.focus(); return; }
     }
@@ -172,8 +173,9 @@
       address: p.address, sqft: Number(p.sqft) || null, year_built: Number(p.year) || null, home_type: p.type,
       estimate_total: state.est.total, estimate_lines: state.est.lines,
       name, phone, email, role: f.role.value,
-      preferred_date: state.mode === "booking" ? f.pdate.value || null : null,
-      time_window: state.mode === "booking" ? f.window.value : null,
+      // The date and time window are sent on both paths: optional with a quote, expected with a booking request.
+      preferred_date: f.pdate.value || null,
+      time_window: f.pdate.value || state.mode === "booking" ? f.window.value : null,
       agent_name: f.agent.value.trim() || null,
       notes: redact(f.notes.value.trim()),
       consent_text: $("#consent-text").textContent.trim(),
