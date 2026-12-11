@@ -139,6 +139,8 @@ async function api(method="GET", body) {
   return j;
 }
 
+const AGENT = { skyler: "ops", brian: "chatgpt" };
+const myAgent = () => AGENT[D?.me] || "ops";
 const prioRank = { high: 0, normal: 1, low: 2 };
 const assignees = t => (t.fm.assignee||"").split(",").map(s=>s.trim()).filter(Boolean);
 const isStall = t => /-stall-/.test(t.path);
@@ -157,7 +159,7 @@ function taskCard(t, actionable) {
     </div>
     ${actionable ? `<div class="actions">
       <button class="btn ok" data-a="done">✓ Done</button>
-      <button class="btn" data-a="to_ops">→ Hand to ops</button>
+      <button class="btn" data-a="to_agent">→ Hand to ${myAgent()}</button>
       <button class="btn" data-a="note">✎ Add note</button>
       <button class="btn" data-a="drop">✕ Drop</button></div>` : "<div></div>"}
     <details><summary>Details</summary><div class="md">${md(t.body, t.path)}</div>
@@ -220,7 +222,7 @@ document.addEventListener("click", async (e) => {
   let ta = card.querySelector("textarea");
   if (!ta) {
     ta = document.createElement("textarea");
-    ta.placeholder = action === "to_ops" ? "What should ops do?" : action === "drop" ? "Why drop it?" : action === "note" ? "Your note or decision" : "Optional note (decision, link, what you did)";
+    ta.placeholder = action === "to_agent" ? `What should ${myAgent()} do?` : action === "drop" ? "Why drop it?" : action === "note" ? "Your note or decision" : "Optional note (decision, link, what you did)";
     card.append(ta); ta.focus(); ta.dataset.for = action; return;
   }
   if (ta.dataset.for !== action) { ta.dataset.for = action; ta.focus(); return; }
