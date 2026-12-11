@@ -32,6 +32,7 @@
 .item small{color:var(--muted)}
 .badge{font-size:.75rem;font-weight:700;text-transform:uppercase;letter-spacing:.05em;padding:2px 7px;border-radius:4px;background:#EEE9DF;color:var(--navy-2);justify-self:end}
 .badge.hot{background:#FDE7D6;color:#A3480F}
+.badge.src-chat{background:#E3F2FB;color:#0B5F8F}.badge.src-form{background:#E8F1E6;color:#2E6A2A}
 .badges{display:flex;gap:6px;justify-self:end}
 .st-new{background:#D6EEFB;color:var(--accent-2)}
 .st-contacted{background:#FFF1C9;color:#7A5A00}
@@ -74,7 +75,7 @@
     </div>
     <div class="filters" id="filters">
       <button data-f="all" class="on">All</button><button data-f="hot">Hot</button><button data-f="booking">Booking requests</button>
-      <button data-f="quote">Quote only</button><button data-f="callback">Chat callbacks</button><button data-f="agent">From agents</button><button data-f="insurance">Insurance</button><button data-f="completed">Completed</button>
+      <button data-f="quote">Quote only</button><button data-f="src-chat">From chat</button><button data-f="src-form">From quote form</button><button data-f="agent">From agents</button><button data-f="insurance">Insurance</button><button data-f="completed">Completed</button>
     </div>
     <div class="split"><div class="list" id="list"></div><div class="detail" id="detail"><p class="empty">Select a lead.</p></div></div>
   </div>
@@ -131,15 +132,21 @@
     $("#t-closed").textContent = sum(leads.filter(l => l.status === "completed"));
     const f = leads.filter(l => filter === "all" || (filter === "hot" && isHot(l)) || l.lead_type === filter ||
       (filter === "agent" && l.role === "agent") || (filter === "insurance" && l.reason === "insurance") ||
-      (filter === "completed" && l.status === "completed"))
+      (filter === "completed" && l.status === "completed") || filter === "src-" + src(l).key)
       .sort((a,b) => score(b) - score(a) || new Date(b.created_at) - new Date(a.created_at));
     $("#list").innerHTML = f.length ? f.map(l => `<div class="item is-${esc(l.status)}${l.id===selId?" sel":""}" data-id="${l.id}">
-      <b>${esc(l.name)}</b><span class="badges">${isHot(l)?'<span class="badge hot">hot</span>':""}<span class="badge st-${esc(l.status)}">${esc(l.status)}</span></span>
+      <b>${esc(l.name)}</b><span class="badges"><span class="badge src-${src(l).key}">${src(l).label}</span>${isHot(l)?'<span class="badge hot">hot</span>':""}<span class="badge st-${esc(l.status)}">${esc(l.status)}</span></span>
       ${l.lead_type === "callback" ? `<small>Callback request (chat)</small><small>${esc((l.notes||"").split("\n")[0])}</small>`
         : `<small>${esc((l.services||[]).map(s=>NAMES[s]||s).join(", "))}</small><small>${money(l.estimate_total)}</small>`}
       <small>${esc(l.address||"")}</small><small>${new Date(l.created_at).toLocaleDateString()}</small></div>`).join("")
       : '<p class="empty">No leads here yet.</p>';
     if (selId) detail(leads.find(l => l.id === selId));
+  }
+  // Where the lead came from, in plain words: the AI chat or a website form.
+  function src(l){
+    if (l.source_page === "chat" || l.lead_type === "callback") return { key: "chat", label: "Chat" };
+    if (/\/quote\/?$/.test(l.source_page || "")) return { key: "form", label: "Quote form" };
+    return { key: "form", label: "Website form" };
   }
   function detail(l){
     if (!l) return;
@@ -154,11 +161,11 @@
         ${l.lead_type === "callback" ? "" : `<dt>Preferred</dt><dd>${esc(l.preferred_date||"—")} ${esc(l.time_window||"")}</dd>
         <dt>Role</dt><dd>${esc(l.role||"—")}${l.agent_name?` · agent: ${esc(l.agent_name)}`:""}</dd>`}
         <dt>Address</dt><dd>${esc(l.address||"—")}</dd>
-        ${l.lead_type === "callback" ? "" : `<dt>Property</dt><dd>${esc(l.sqft||"?")} sq ft · built ${esc(l.year_built||"?")} · ${esc(l.home_type||"")}</dd>
+        ${l.lead_type === "callback" ? "" : `<dt>Property</dt><dd>${esc(l.sqft||(l.details||{}).sqft||"?")} sq ft · built ${esc(l.year_built||(l.details||{}).year_built||"?")} · ${esc(l.home_type||(l.details||{}).home_type||"")}</dd>
         <dt>Estimate</dt><dd>${lines}<br><b>${money(l.estimate_total)}</b>${(l.estimate_lines||[]).some(x=>x.from)?" <small class=\"fine\">starting total &middot; you set the final price</small>":""}</dd>`}
         <dt>${l.lead_type === "callback" ? "About" : "Notes"}</dt><dd style="white-space:pre-line">${esc(l.notes||"—")}</dd>
         <dt>Received</dt><dd>${new Date(l.created_at).toLocaleString()}</dd>
-        <dt>Source</dt><dd>${esc(l.source_page||"")} ${l.referrer?"· from "+esc(l.referrer):""}</dd>
+        <dt>Source</dt><dd><span class="badge src-${src(l).key}">${src(l).label}</span>${l.source_page && l.source_page !== "chat" ? ` <small class="fine">${esc(l.source_page)}</small>` : ""}</dd>
         <dt>Consent</dt><dd class="fine">${new Date(l.consent_at).toLocaleString()} ${l.consent_ip ? " · IP "+esc(l.consent_ip) : l.source_page === "chat" ? " · confirmed in chat" : ""}<br>${esc(l.consent_text)}</dd>
       </dl>`;
     $("#st").addEventListener("change", async (e) => {
