@@ -314,3 +314,7 @@ input:focus,select:focus,textarea:focus{outline:2px solid var(--accent);outline-
 /* Fade-in on scroll (only when JS adds .rv and motion is allowed) */
 .rv main .section .wrap{opacity:0;transform:translateY(18px);transition:opacity .6s ease,transform .6s ease}
 .rv main .section .wrap.in{opacity:1;transform:none}
+/* 2026-12-11: smaller hero badge (half size) */
+.hero-photo .wrap{grid-template-columns:220px 1fr;gap:48px}
+.hero-neil img{max-width:200px}
+@media (max-width:880px){.hero-photo .wrap{grid-template-columns:1fr}.hero-neil img{max-width:120px;margin:0}}
