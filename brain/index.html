@@ -185,7 +185,7 @@ const MON = ["Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov","
 const fmtD = d => { const m = String(d||"").match(/^(\d{4})-(\d{2})-(\d{2})/); return m ? `${MON[+m[2]-1]} ${+m[3]}` : ""; };
 const createdOf = path => { const m = path.split("/").pop().match(/^(\d{4}-\d{2}-\d{2})/); return m ? m[1] : ""; };
 const joinNames = a => a.length > 1 ? a.slice(0,-1).join(", ") + " and " + a.at(-1) : (a[0] || "nobody");
-let F = { who: "all", prio: "all" };
+let F = { who: "all", prio: "all", act: "knowledge" };
 try { Object.assign(F, JSON.parse(localStorage.getItem("z1brain.filters") || "{}")); } catch {}
 const saveF = () => { try { localStorage.setItem("z1brain.filters", JSON.stringify(F)); } catch {} };
 const passP = t => F.prio === "all" || (t.fm.priority || "normal") === F.prio;
@@ -291,9 +291,11 @@ function render() {
     h += D.brief ? `<div class="card"><h4>${esc(D.brief.fm.title)}</h4><div class="md">${md(D.brief.body, D.brief.path)}</div></div>` : `<div class="empty">No brief yet. The first one arrives at 5:36am ET.</div>`;
   } else if (tab === "activity") {
     const when = a => new Date(a.at).toLocaleString([], {month:"short", day:"numeric", hour:"numeric", minute:"2-digit"});
-    h += `<p class="muted" style="margin:0 0 10px">Last ${D.activity.length} changes to zero1-brain, newest first. Status is where each item stands now.</p>
+    const list = F.act === "all" ? D.activity : D.activity.filter(a => a.knowledge);
+    h += `<div class="filters">Show <select data-f="act"><option value="knowledge" ${F.act!=="all"?"selected":""}>Knowledge changes (clients, company, playbooks, platform, rules)</option><option value="all" ${F.act==="all"?"selected":""}>All changes, including tasks, handoffs and briefs</option></select></div>
+    <p class="muted" style="margin:0 0 10px">${list.length} of the last ${D.activity.length} changes to zero1-brain, newest first. Status is where each item stands now.</p>
     <div class="card" style="padding:0;overflow-x:auto"><table class="act"><thead><tr><th>When</th><th>Who</th><th>Change</th><th>Status now</th></tr></thead><tbody>
-    ${D.activity.map(a => `<tr><td class="nw">${when(a)}</td><td class="nw">${esc(nm(whoOf(a.branch)))}</td>
+    ${list.map(a => `<tr><td class="nw">${when(a)}</td><td class="nw">${esc(nm(whoOf(a.branch)))}</td>
       <td><a href="${a.url}" target="_blank" rel="noopener">${esc(a.title.replace(/^(skyler|brian):/, m => nm(m.slice(0,-1)) + ":"))}</a></td>
       <td class="nw"><span class="st st-${esc(a.status?.kind||"done")}">${esc(a.status?.text||"Complete")}</span></td></tr>`).join("")}
     </tbody></table></div>`;
