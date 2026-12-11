@@ -4,8 +4,8 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex, nofollow">
-<title>Z1 Brain</title>
-<link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🧠</text></svg>">
+<title>Brain · Zero1</title>
+<link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 64 64%22><rect width=%2264%22 height=%2264%22 rx=%2214%22 fill=%22%232563FF%22/><text x=%2232%22 y=%2243%22 text-anchor=%22middle%22 font-family=%22Arial,sans-serif%22 font-weight=%22700%22 font-size=%2230%22 fill=%22white%22>Z¹</text></svg>">
 <style>
   :root{--bg:#0f1420;--panel:#171e2e;--panel2:#1d2538;--line:#2a3450;--text:#e8ecf4;--muted:#93a0b8;--accent:#4f8cff;
         --high:#ff6b6b;--normal:#f5b942;--low:#8a93a6;--wait:#b48cff;--ok:#5fd39b}
@@ -16,6 +16,8 @@
   header h1{font-size:18px;margin:0;font-weight:700;letter-spacing:.2px}
   header .sp{flex:1}
   .pill{font-size:12px;padding:3px 9px;border-radius:999px;background:var(--panel2);color:var(--muted);border:1px solid var(--line)}
+  .brand{display:flex;align-items:center;gap:10px}
+  .logo-mark{width:32px;height:32px;border-radius:8px;background:#2563FF;color:#fff;display:grid;place-items:center;font-weight:700;font-size:15px;letter-spacing:-.02em;flex:none}
   .tabs{display:flex;gap:6px;padding:10px 20px;border-bottom:1px solid var(--line);overflow-x:auto}
   .tabs button{background:none;border:1px solid transparent;color:var(--muted);padding:7px 12px;border-radius:8px;cursor:pointer;font:inherit;white-space:nowrap}
   .tabs button.on{background:var(--panel2);color:var(--text);border-color:var(--line)}
@@ -83,7 +85,7 @@
 </head>
 <body>
 <div id="login" class="card" hidden>
-  <h2 style="margin-top:0">🧠 Z1 Brain</h2>
+  <h2 style="margin-top:0" class="brand"><span class="logo-mark" aria-hidden="true">Z¹</span>Brain</h2>
   <p class="muted">Zero1 internal. Sign in with your Zero1 login.</p>
   <label>Email<input id="em" type="email" autocomplete="username"></label>
   <label>Password<input id="pw" type="password" autocomplete="current-password"></label>
@@ -93,7 +95,7 @@
 
 <div id="app" hidden>
   <header>
-    <h1>🧠 Z1 Brain</h1><span class="pill" id="meP"></span><span class="sp"></span>
+    <h1 class="brand"><span class="logo-mark" aria-hidden="true">Z¹</span>Brain</h1><span class="pill" id="meP"></span><span class="sp"></span>
     <span class="pill" id="upd"></span>
     <button class="btn" id="refresh">Refresh</button>
     <button class="btn" id="out">Sign out</button>
@@ -216,12 +218,13 @@ function filterBar(showWho, whoOpts) {
 function statBar() {
   const T = D.tasks, has = (t, id) => assignees(t).includes(id);
   const agentIds = D.agents.map(a => a.id);
+  const H = D.handoffs, hw = id => H.filter(h => h.fm.status === "waiting" && h.fm.to === id).length;
   const n = {
     high: T.filter(t => t.fm.priority === "high").length,
     normal: T.filter(t => (t.fm.priority || "normal") === "normal").length,
-    skyler: T.filter(t => has(t, "skyler")).length,
-    brian: T.filter(t => has(t, "brian")).length,
-    agents: T.filter(t => assignees(t).some(a => agentIds.includes(a))).length,
+    skyler: T.filter(t => has(t, "skyler")).length + hw("skyler"),
+    brian: T.filter(t => has(t, "brian")).length + hw("brian"),
+    agents: T.filter(t => assignees(t).some(a => agentIds.includes(a))).length + H.filter(h => h.fm.status === "open").length,
   };
   return `<div class="stat">
     <div class="card"><b style="color:var(--high)">${n.high}</b><span>Open high priority</span></div>
