@@ -56,7 +56,7 @@
       out.push(`<section class="pcounty"><h2>${esc(c.name)}</h2><div class="pgrid">${cards.join("")}</div>${pendNote}</section>`);
     }
     $("#ps-results").innerHTML = out.join("") ||
-      `<div class="pcard pending"><h3>No match yet</h3><p>We cover Orange, Osceola, Seminole, Lake and Polk counties. Try the county name, or call Neil and he'll point you to the right office.</p></div>`;
+      `<div class="pcard pending"><h3>No match yet</h3><p>We cover Orange, Osceola, Seminole, Lake, Polk and Volusia counties. Try the county name, or call Neil and he'll point you to the right office.</p></div>`;
     // People often type a street address; the directory only knows places.
     const looksLikeAddress = /\d/.test($("#ps-q").value);
     $("#ps-count").textContent = looksLikeAddress
