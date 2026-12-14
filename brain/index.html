@@ -98,6 +98,10 @@
   .full{display:none;margin:0 -16px;padding:12px 16px 16px;border-top:1px solid var(--line)}
   .row.open .full{display:block}
   .filters{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin:0 0 14px;font-size:14px;color:var(--muted)}
+  .filters input[type=search]{flex:1 1 220px;min-width:0;background:var(--panel);color:var(--text);border:1px solid var(--line);border-radius:8px;padding:7px 10px;font:inherit;font-size:14px}
+  .tid{display:inline-block;font:600 12px/1.6 ui-monospace,SFMono-Regular,Menlo,monospace;padding:0 7px;margin-right:8px;border-radius:6px;background:var(--panel2);border:1px solid var(--line);color:var(--muted);vertical-align:2px;cursor:copy}
+  .closed{display:flex;gap:10px;align-items:baseline;padding:10px 14px;border:1px solid var(--line);border-radius:10px;font-size:14px;color:var(--muted)}
+  .closed a{color:var(--text)}
   .filters select{background:var(--panel);color:var(--text);border:1px solid var(--line);border-radius:8px;padding:7px 10px;font:inherit;font-size:14px}
   .section{margin:22px 0 10px;font-size:14px;text-transform:uppercase;letter-spacing:.6px;color:var(--muted)}
   .dec{margin-top:12px;padding:12px;border:1px solid var(--line);border-radius:10px;background:var(--panel2)}
@@ -198,10 +202,20 @@ const MON = ["Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov","
 const fmtD = d => { const m = String(d||"").match(/^(\d{4})-(\d{2})-(\d{2})/); return m ? `${MON[+m[2]-1]} ${+m[3]}` : ""; };
 const createdOf = path => { const m = path.split("/").pop().match(/^(\d{4}-\d{2}-\d{2})/); return m ? m[1] : ""; };
 const joinNames = a => a.length > 1 ? a.slice(0,-1).join(", ") + " and " + a.at(-1) : (a[0] || "nobody");
-let F = { who: "all", prio: "all", act: "knowledge" };
+let F = { who: "all", prio: "all", act: "knowledge", q: "" };
 try { Object.assign(F, JSON.parse(localStorage.getItem("z1brain.filters") || "{}")); } catch {}
-const saveF = () => { try { localStorage.setItem("z1brain.filters", JSON.stringify(F)); } catch {} };
+F.q = "";
+const saveF = () => { try { localStorage.setItem("z1brain.filters", JSON.stringify({ ...F, q: "" })); } catch {} };
 const passP = t => F.prio === "all" || (t.fm.priority || "normal") === F.prio;
+// Search: a task id ("T-42", "t0042", "42") or words that all appear in the id, title, description or body.
+const normId = s => { const m = String(s).trim().match(/^t?-?0*(\d{1,6})$/i); return m ? "T-" + m[1].padStart(4, "0") : null; };
+function matchQ(t) {
+  const q = (F.q || "").trim(); if (!q) return true;
+  const id = normId(q); if (id) return (t.fm?.id || t.id) === id;
+  const hay = [t.fm?.id || t.id, t.fm?.title || t.title, t.fm?.description ?? t.description, t.body, t.path].join(" ").toLowerCase();
+  return q.toLowerCase().split(/\s+/).every(w => hay.includes(w));
+}
+const fromHash = () => { const id = normId(decodeURIComponent(location.hash.slice(1))); if (id) { F.q = id; tab = "team"; } };
 
 // Decision cards: "- **Options:** A) ... B) ..." on one line, plus decide_by / recommended / reversible / votes in frontmatter.
 function cardOf(t) {
@@ -247,7 +261,8 @@ function taskCard(t, actionable) {
   const p = t.fm.priority || "normal";
   const who = assignees(t).map(nm);
   const created = createdOf(t.path), upd = t.fm.updated;
-  const head = `<h4 data-x="1">${esc(t.fm.title || t.path)}</h4>
+  const tid = t.fm.id ? `<span class="tid" data-copy="${esc(t.fm.id)}" title="Copy link to ${esc(t.fm.id)}">${esc(t.fm.id)}</span>` : "";
+  const head = `<h4 data-x="1">${tid}${esc(t.fm.title || t.path)}</h4>
     <div class="desc">${esc(t.fm.description||"")}</div>
     <div class="facts">
       <span>⚑ Priority <b class="p-${p}">${p[0].toUpperCase()+p.slice(1)}</b></span>
@@ -277,7 +292,7 @@ function handoffRow(x) {
 
 function filterBar(showWho, whoOpts) {
   const opt = (v, l, cur) => `<option value="${v}" ${cur===v?"selected":""}>${l}</option>`;
-  return `<div class="filters">Filter
+  return `<div class="filters"><input type="search" data-q placeholder="Search tasks: T-0042 or words" value="${esc(F.q||"")}" aria-label="Search tasks">Filter
     ${showWho ? `<select data-f="who">${opt("all","Assignee: everyone",F.who)}${whoOpts.map(w=>opt(w, nm(w), F.who)).join("")}</select>` : ""}
     <select data-f="prio">${opt("all","Priority: all",F.prio)}${opt("high","High",F.prio)}${opt("normal","Normal",F.prio)}${opt("low","Low",F.prio)}</select></div>`;
 }
@@ -301,6 +316,14 @@ function statBar() {
     <div class="card"><b>${n.agents}</b><span>With agents</span></div></div>`;
 }
 
+function searchResults(tasks, me) {
+  const open = sortT(tasks.filter(t => passP(t) && matchQ(t)));
+  const closed = (D.closed || []).filter(matchQ).slice(0, 30);
+  let h = `<h3 class="section">Open · ${open.length}</h3>` + (open.length ? `<div class="list">${open.map(t => taskCard(t, assignees(t).includes(me))).join("")}</div>` : '<div class="empty">No open task matches.</div>');
+  if (closed.length) h += `<h3 class="section">Closed · ${closed.length}</h3><div class="list">${closed.map(c => `<div class="closed"><span class="tid">${esc(c.id||"")}</span><a href="${REPO_URL+c.path}" target="_blank" rel="noopener">${esc(c.title)}</a><span>${esc(c.status)} · ${fmtD(c.updated)}</span></div>`).join("")}</div>`;
+  return h;
+}
+
 function render() {
   const me = D.me, other = me === "skyler" ? "brian" : "skyler";
   const tasks = D.tasks;
@@ -318,15 +341,17 @@ function render() {
   if (tab === "me") {
     const hi = mine.filter(t=>t.fm.priority==="high").length;
     h += statBar();
-    const mineF = mine.filter(passP);
     h += filterBar(false);
-    h += mineF.length ? `<div class="list">${mineF.map(t => taskCard(t, true)).join("")}</div>` : `<div class="empty">${mine.length ? "No tasks match this filter." : "Nothing waiting on you. 🎉"}</div>`;
+    if (F.q.trim()) h += searchResults(tasks, me);
+    else { const mineF = mine.filter(passP);
+    h += mineF.length ? `<div class="list">${mineF.map(t => taskCard(t, true)).join("")}</div>` : `<div class="empty">${mine.length ? "No tasks match this filter." : "Nothing waiting on you. 🎉"}</div>`; }
   } else if (tab === "team") {
     const groups = [[me, "You ("+nm(me)+")", mine, true], [other, nm(other), theirs, false], ...agentIds.filter(id=>id!=="brief").map(id => [id, "Agent: "+id, agentTasks(id), false])];
     h += statBar();
     h += filterBar(true, groups.map(g => g[0]));
     const sec = (title, list, act) => { const l = list.filter(passP); return `<h3 class="section">${title} · ${l.length}</h3>${l.length ? `<div class="list">${l.map(t=>taskCard(t, act)).join("")}</div>` : '<div class="empty">Nothing open.</div>'}`; };
-    h += groups.filter(g => F.who === "all" || F.who === g[0]).map(g => sec(g[1], g[2], g[3])).join("");
+    if (F.q.trim()) h += searchResults(tasks, me);
+    else h += groups.filter(g => F.who === "all" || F.who === g[0]).map(g => sec(g[1], g[2], g[3])).join("");
     const ho = D.handoffs;
     if (F.who === "all") h += `<h3 class="section">Open handoffs (AI ↔ AI) · ${ho.length}</h3><div class="list">${ho.map(handoffRow).join("")}</div>`;
   } else if (tab === "clients") {
@@ -429,8 +454,20 @@ $("#go").onclick = async () => {
 $("#pw").addEventListener("keydown", e => { if (e.key === "Enter") $("#go").click(); });
 $("#out").onclick = async () => { await sb.auth.signOut(); showLogin(); };
 $("#refresh").onclick = load;
+document.addEventListener("input", (e) => {
+  const q = e.target.closest("[data-q]"); if (!q) return;
+  F.q = q.value; saveF(); const pos = q.selectionStart; render();
+  const n = $("[data-q]"); if (n) { n.focus(); try { n.setSelectionRange(pos, pos); } catch {} }
+});
+document.addEventListener("click", (e) => {
+  const c = e.target.closest("[data-copy]"); if (!c) return;
+  e.stopPropagation();
+  const url = location.origin + location.pathname + "#" + c.dataset.copy;
+  try { navigator.clipboard.writeText(url); c.textContent = "Link copied"; setTimeout(() => (c.textContent = c.dataset.copy), 1200); } catch {}
+}, true);
+window.addEventListener("hashchange", () => { fromHash(); if (D) render(); });
 document.addEventListener("change", (e) => { const f = e.target.closest("[data-f]"); if (!f) return; F[f.dataset.f] = f.value; saveF(); render(); });
-async function start() { $("#login").hidden = true; $("#app").hidden = false; await load(); }
+async function start() { $("#login").hidden = true; $("#app").hidden = false; fromHash(); await load(); }
 sb.auth.getSession().then(({ data }) => data.session ? start() : showLogin());
 </script>
 </body>
