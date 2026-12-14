@@ -100,6 +100,18 @@
   .filters{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin:0 0 14px;font-size:14px;color:var(--muted)}
   .filters select{background:var(--panel);color:var(--text);border:1px solid var(--line);border-radius:8px;padding:7px 10px;font:inherit;font-size:14px}
   .section{margin:22px 0 10px;font-size:14px;text-transform:uppercase;letter-spacing:.6px;color:var(--muted)}
+  .dec{margin-top:12px;padding:12px;border:1px solid var(--line);border-radius:10px;background:var(--panel2)}
+  .dec .dq{font-size:14px;margin-bottom:8px}
+  .opts{display:flex;flex-direction:column;gap:6px}
+  .opt{display:flex;gap:10px;align-items:flex-start;text-align:left;width:100%;border:1px solid var(--line);background:var(--panel);color:var(--text);padding:9px 11px;border-radius:9px;font:inherit;font-size:13px;line-height:1.4}
+  button.opt{cursor:pointer}button.opt:hover{border-color:var(--accent)}
+  .opt .ol{flex:none;width:24px;height:24px;border-radius:6px;background:var(--panel2);border:1px solid var(--line);display:grid;place-items:center;font-weight:700;font-size:13px}
+  .opt.rec .ol{background:#1d2a4d;border-color:var(--accent);color:#cfe0ff}
+  .opt .star{color:var(--normal);font-size:12px;font-weight:600;white-space:nowrap}
+  .opt.sel{border-color:var(--accent);background:#1d2a4d}
+  .opt .vt{margin-left:auto;flex:none;font-size:12px;color:var(--ok);white-space:nowrap}
+  .dmeta{display:flex;flex-wrap:wrap;gap:4px 14px;margin-top:9px;font-size:13px;color:var(--muted)}
+  .dmeta b{color:var(--text);font-weight:600}.dmeta .late{color:var(--high)}.dmeta .split{color:var(--high);font-weight:600}
   @media (max-width:760px){#meP,#upd{display:none}header h1{white-space:nowrap}.row .top{grid-template-columns:1fr}.row .actions{flex-wrap:wrap;justify-content:flex-start;margin-top:4px}}
 </style>
 </head>
@@ -191,6 +203,38 @@ try { Object.assign(F, JSON.parse(localStorage.getItem("z1brain.filters") || "{}
 const saveF = () => { try { localStorage.setItem("z1brain.filters", JSON.stringify(F)); } catch {} };
 const passP = t => F.prio === "all" || (t.fm.priority || "normal") === F.prio;
 
+// Decision cards: "- **Options:** A) ... B) ..." on one line, plus decide_by / recommended / reversible / votes in frontmatter.
+function cardOf(t) {
+  if (!/^## Decision card/m.test(t.body)) return null;
+  const om = t.body.match(/^\s*-\s*\*\*Options:\*\*(.*)$/m); if (!om) return null;
+  const parts = om[1].split(/(?:^|\s)([A-D])\)\s+/), opts = [];
+  for (let i = 1; i < parts.length; i += 2) opts.push([parts[i], (parts[i+1]||"").trim()]);
+  if (opts.length < 2) return null;
+  const q = (t.body.match(/^\s*-\s*\*\*Decide:\*\*\s*(.*)$/m) || [])[1] || "";
+  const votes = {}; (t.fm.votes||"").split(",").forEach(v => { const m = v.trim().match(/^([a-z]+)\s*=\s*([A-D])$/i); if (m) votes[m[1]] = m[2].toUpperCase(); });
+  const humans = assignees(t).filter(w => HUMANS[w]);
+  return { q, opts, votes, humans, rec: (t.fm.recommended||"").toUpperCase(), by: t.fm.decide_by || "", rev: t.fm.reversible === "yes" };
+}
+const todayET = () => new Intl.DateTimeFormat("en-CA", { timeZone: "America/New_York" }).format(new Date());
+function decisionBlock(t, c, canPick) {
+  const lab = md1;
+  const myVote = c.votes[D.me];
+  const opts = c.opts.map(([k, txt]) => {
+    const who = c.humans.filter(h => c.votes[h] === k).map(nm);
+    const inner = `<span class="ol">${k}</span><span>${lab(txt)} ${k===c.rec?'<span class="star">★ Recommended</span>':''}</span>${who.length?`<span class="vt">✓ ${esc(who.join(", "))}</span>`:""}`;
+    return canPick ? `<button class="opt ${k===c.rec?"rec":""} ${k===myVote?"sel":""}" data-pick="${k}">${inner}</button>` : `<div class="opt ${k===c.rec?"rec":""}">${inner}</div>`;
+  }).join("");
+  const late = c.by && todayET() > c.by;
+  const picks = c.humans.map(h => `${nm(h)} <b>${c.votes[h] || "—"}</b>`).join(" · ");
+  const vals = c.humans.map(h => c.votes[h]).filter(Boolean);
+  const split = vals.length === c.humans.length && new Set(vals).size > 1;
+  const after = !c.by ? "" : c.rev && c.rec ? `if no pick: <b>auto-applies ${c.rec}</b>` : `if no pick: <b>escalates</b> (never auto-applied)`;
+  return `<div class="dec">${c.q ? `<div class="dq"><b>Decide:</b> ${md1(c.q)}</div>` : ""}<div class="opts">${opts}</div>
+    <div class="dmeta">${c.by ? `<span class="${late?"late":""}">⏳ Decide by <b>${fmtD(c.by)}</b>${late?" (past)":""}</span><span>${after}</span>` : ""}
+    <span>Picks: ${picks}${c.humans.length>1?" (both must match)":""}</span>${split?'<span class="split">Split: talk it through</span>':""}</div></div>`;
+}
+const md1 = s => md(s).replace(/^<p>|<\/p>$/g, "");
+
 function rowShell(cls, path, headHtml, actionsHtml, bodyHtml) {
   return `<div class="card row ${cls}" ${path ? `data-path="${esc(path)}"` : ""}>
     <div class="top"><div class="main">${headHtml}</div>${actionsHtml || "<div></div>"}</div>
@@ -212,12 +256,14 @@ function taskCard(t, actionable) {
       ${created ? `<span>📅 Created <b>${fmtD(created)}</b></span>` : ""}
       ${upd && upd !== created ? `<span>🕑 Updated <b>${fmtD(upd)}</b></span>` : ""}
     </div>`;
+  const c = t.fm.decision ? null : cardOf(t);
+  const head2 = c ? head + decisionBlock(t, c, actionable && c.humans.includes(D.me)) : head;
   const acts = actionable ? `<div class="actions">
       <button class="btn ok" data-a="done">✓ Done</button>
       <button class="btn" data-a="to_agent">→ Hand to ${myAgent()}</button>
       <button class="btn" data-a="note">✎ Add note</button>
       <button class="btn" data-a="drop">✕ Drop</button></div>` : "";
-  return rowShell(p, t.path, head, acts, md(t.body, t.path) + `<p><a href="${REPO_URL+t.path}" target="_blank" rel="noopener">Open in GitHub ↗</a></p>`);
+  return rowShell(p, t.path, head2, acts, md(t.body, t.path) + `<p><a href="${REPO_URL+t.path}" target="_blank" rel="noopener">Open in GitHub ↗</a></p>`);
 }
 
 function handoffRow(x) {
@@ -318,8 +364,10 @@ const ACT = {
   to_agent: { label: null,              ask: null,                                             need: true,  btn: "btn primary" },
   note:     { label: "Save note",       ask: "Your note or decision",                          need: true,  btn: "btn primary" },
   drop:     { label: "Drop task",       ask: "Why is this no longer needed?",                  need: true,  btn: "btn danger" },
+  pick:     { label: null,              ask: "Optional note: why, or any condition",            need: false, btn: "btn primary" },
 };
-const actLabel = a => a === "to_agent" ? `Hand to ${myAgent()}` : ACT[a].label;
+let pickOpt = null;
+const actLabel = a => a === "to_agent" ? `Hand to ${myAgent()}` : a === "pick" ? `Go with ${pickOpt}` : ACT[a].label;
 const actAsk = a => a === "to_agent" ? `What should ${myAgent()} do? (required)` : ACT[a].ask + (ACT[a].need ? " (required)" : "");
 function openPanel(card, action) {
   let p = card.querySelector(".panel");
@@ -332,22 +380,29 @@ function openPanel(card, action) {
     p.querySelector("textarea").addEventListener("input", () => p.querySelector(".perr").textContent = "");
   }
   p.dataset.action = action;
+  if (action === "pick") p.dataset.option = pickOpt;
   card.querySelectorAll("[data-a]").forEach(x => x.classList.toggle("sel", x.dataset.a === action));
+  card.querySelectorAll("[data-pick]").forEach(x => x.classList.toggle("sel", action === "pick" && x.dataset.pick === pickOpt));
   p.querySelector(".ptitle").textContent = actLabel(action);
   p.querySelector("textarea").placeholder = actAsk(action);
   const sb = p.querySelector("[data-submit]"); sb.className = ACT[action].btn; sb.textContent = actLabel(action);
   p.querySelector(".perr").textContent = "";
   p.querySelector("textarea").focus();
 }
-function closePanel(card) { card.querySelector(".panel")?.remove(); card.querySelectorAll("[data-a]").forEach(x => x.classList.remove("sel")); }
+function closePanel(card) { card.querySelector(".panel")?.remove(); card.querySelectorAll("[data-a],[data-pick]").forEach(x => x.classList.remove("sel")); }
 async function submitPanel(card) {
   const p = card.querySelector(".panel"); if (!p) return;
   const action = p.dataset.action, note = p.querySelector("textarea").value;
   if (ACT[action].need && !note.trim()) { p.querySelector(".perr").textContent = "Add a note first."; p.querySelector("textarea").focus(); return; }
   card.querySelectorAll("button").forEach(x => x.disabled = true);
   try {
-    await api("POST", { path: card.dataset.path, action, note });
-    p.innerHTML = `<div class="ptitle">Saved: ${esc(actLabel(action))}. It updates in about a minute.</div>`;
+    const option = p.dataset.option;
+    const r = await api("POST", { path: card.dataset.path, action, note, option });
+    const msg = action !== "pick" ? `Saved: ${esc(actLabel(action))}.`
+      : r.state === "decided" ? `Decided: ${esc(option)}. ops will write it into the docs and close the task.`
+      : r.state === "split" ? `Saved your pick (${esc(option)}). You two picked different options: talk it through.`
+      : `Saved your pick (${esc(option)}). Waiting on the other founder.`;
+    p.innerHTML = `<div class="ptitle">${msg} It updates in about a minute.</div>`;
     card.style.opacity = .55;
     setTimeout(load, 70000);
   } catch (err) { p.querySelector(".perr").textContent = "Couldn't save: " + err.message; card.querySelectorAll("button").forEach(x => x.disabled = false); }
@@ -358,6 +413,7 @@ document.addEventListener("click", async (e) => {
   const x = e.target.closest("[data-x]"); if (x) { const r = x.closest(".row"); const open = r.classList.toggle("open"); r.querySelector(".dxl").textContent = open ? "Hide full task" : "Show full task: context, history, links"; return; }
   if (e.target.closest("[data-cancel]")) { const c = e.target.closest(".card"); closePanel(c); return; }
   const sub = e.target.closest("[data-submit]"); if (sub) { submitPanel(sub.closest(".card")); return; }
+  const pk = e.target.closest("[data-pick]"); if (pk) { pickOpt = pk.dataset.pick; openPanel(pk.closest(".card"), "pick"); return; }
   const b = e.target.closest("[data-a]"); if (!b) return;
   openPanel(b.closest(".card"), b.dataset.a);
 });
