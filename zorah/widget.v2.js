@@ -176,7 +176,7 @@
     ".head .sub{display:block;margin-top:2px;font-size:12.5px;color:var(--muted)}.head.solid .sub{color:inherit;opacity:.85}",
     ".ava{position:relative;flex:none;width:38px;height:38px}",
     ".ava img,.ava .ph{width:38px;height:38px;border-radius:50%;object-fit:cover;display:flex;align-items:center;justify-content:center}",
-    ".ava img{background:var(--soft)}.ava .ph{background:var(--brand);color:var(--on-brand)}.head.solid .ava .ph{background:rgba(255,255,255,.18);color:inherit}",
+    ".ava img{background:#fff;object-fit:contain;padding:4px;box-shadow:inset 0 0 0 1px var(--line)}.ava .ph{background:var(--brand);color:var(--on-brand)}.head.solid .ava .ph{background:rgba(255,255,255,.18);color:inherit}",
     ".ava .on{position:absolute;right:-1px;bottom:-1px;width:12px;height:12px;border-radius:50%;background:#22c55e;border:2px solid var(--surface)}.head.solid .ava .on{border-color:var(--brand)}",
     ".head .badge{display:inline-block;margin-left:7px;padding:2px 7px;border-radius:999px;font:700 10px/1.4 " + BODY + ";letter-spacing:.05em;text-transform:uppercase;background:var(--tint);color:var(--text)}",
     ".head.solid .badge{background:rgba(255,255,255,.2);color:inherit}",
