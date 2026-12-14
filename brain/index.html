@@ -360,7 +360,7 @@ async function load() {
 }
 
 const ACT = {
-  done:     { label: "Mark done",       ask: "Optional note: what was decided or done",       need: false, btn: "btn ok" },
+  done:     { label: "Mark done",       ask: "Optional. With a note, ops files it in the docs and closes the task. No note = just close.", need: false, btn: "btn ok" },
   to_agent: { label: null,              ask: null,                                             need: true,  btn: "btn primary" },
   note:     { label: "Save note",       ask: "Your note or decision",                          need: true,  btn: "btn primary" },
   drop:     { label: "Drop task",       ask: "Why is this no longer needed?",                  need: true,  btn: "btn danger" },
@@ -398,7 +398,8 @@ async function submitPanel(card) {
   try {
     const option = p.dataset.option;
     const r = await api("POST", { path: card.dataset.path, action, note, option });
-    const msg = action !== "pick" ? `Saved: ${esc(actLabel(action))}.`
+    const msg = r.state === "filing" ? "Saved. ops will file your note in the docs and close the task (next run, about 2h)."
+      : action !== "pick" ? `Saved: ${esc(actLabel(action))}.`
       : r.state === "decided" ? `Decided: ${esc(option)}. ops will write it into the docs and close the task.`
       : r.state === "split" ? `Saved your pick (${esc(option)}). You two picked different options: talk it through.`
       : `Saved your pick (${esc(option)}). Waiting on the other founder.`;
