@@ -12,6 +12,7 @@
 <script src="assets/config.js"></script>
 <script src="assets/gate.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script src="assets/voice-usage.js"></script>
 <style>
 .dash{max-width:1200px;margin:0 auto;padding:24px 20px 60px}
 .tiles{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin:18px 0}
@@ -73,6 +74,7 @@
       <div class="tile closed"><b id="t-booked">0</b><span>Completed bookings</span></div>
       <div class="tile closed"><b id="t-closed">$0</b><span>Closed value (starting prices)</span></div>
     </div>
+    <section class="tile" id="voice-usage" aria-live="polite"><h2>Voice assistant usage</h2><p>Usage is not available yet.</p></section>
     <div class="filters" id="filters">
       <button data-f="all" class="on">All</button><button data-f="hot">Hot</button><button data-f="booking">Booking requests</button>
       <button data-f="quote">Quote only</button><button data-f="src-chat">From chat</button><button data-f="src-form">From quote form</button><button data-f="agent">From agents</button><button data-f="insurance">Insurance</button><button data-f="completed">Completed</button>
@@ -119,6 +121,7 @@
     if (error) throw error;
     leads = (data || []).map(flat);
     render();
+    if (typeof window.renderVoiceUsage === 'function') window.renderVoiceUsage($('#voice-usage'), sb, tenantId);
   }
   function render(){
     const now = Date.now();
