@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>Organizer · 4AM Run Club</title>
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&amp;family=Space+Mono:wght@400;700&amp;display=swap">
+<link rel="stylesheet" href="assets/style.css">
+<script src="assets/gate.js"></script>
+<script src="assets/org.js" defer></script>
+</head>
+<body>
+<div class="demo-banner"><strong>Concept demo by Zero1 Ventures.</strong> Not affiliated with or endorsed by 4AM Run Club. Not live, so please use test info.</div>
+<header class="site-head"><div class="wrap">
+  <a class="brand" href="./"><img src="assets/favicon.svg" alt="">4AM RUN CLUB</a>
+  <nav class="nav" aria-label="Main"><a href="./">Public site</a></nav>
+</div></header>
+
+<main><section style="padding-top:40px"><div class="wrap">
+  <p class="eyebrow">Organizer</p><h1 style="font-size:clamp(30px,5vw,44px)">Runs and RSVPs</h1>
+
+  <div id="key-box" class="card" style="max-width:420px;margin-top:20px">
+    <form id="key-form" style="display:grid;gap:12px">
+      <label style="display:grid;gap:6px;font-size:14px;color:var(--muted)">Organizer key<input name="key" type="password" autocomplete="off" required></label>
+      <p id="key-err" style="color:#FF9C7A;margin:0;min-height:1.2em" aria-live="polite"></p>
+      <button class="btn btn-primary" type="submit">Open organizer view</button>
+    </form>
+  </div>
+
+  <div id="org-main" hidden>
+    <div id="stats" class="stats" style="margin-top:24px"></div>
+
+    <div class="card" style="margin-bottom:32px">
+      <h2 id="form-title" style="font-size:22px">Add a run</h2>
+      <form id="run-form" class="form-grid">
+        <input type="hidden" name="id_">
+        <label>Date and time (Eastern)<input name="starts_at" type="datetime-local" required></label>
+        <label>Title<input name="title" maxlength="80" required></label>
+        <label>Meeting spot<input name="meet_spot" maxlength="120"></label>
+        <label>Address<input name="address" maxlength="160"></label>
+        <label>Distance (optional)<input name="distance" maxlength="40" placeholder="e.g. 3 or 6 miles"></label>
+        <label class="full">Notes for runners<textarea name="notes" maxlength="300"></textarea></label>
+        <div class="full" style="display:flex;gap:10px;flex-wrap:wrap">
+          <button class="btn btn-primary" type="submit">Save run</button>
+          <button class="btn btn-ghost" type="button" id="form-cancel" hidden>Cancel edit</button>
+        </div>
+      </form>
+    </div>
+
+    <h2 style="font-size:24px">Upcoming and recent runs</h2>
+    <div id="org-runs"><p class="muted">Loading…</p></div>
+  </div>
+</div></section></main>
+
+<footer><div class="wrap"><span>4AM Run Club · Organizer view</span><span>Concept demo by Zero1 Ventures LLC · zero1co.com</span></div></footer>
+</body>
+</html>
