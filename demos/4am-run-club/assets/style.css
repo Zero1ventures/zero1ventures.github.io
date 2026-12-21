@@ -164,3 +164,11 @@ footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
 .photo img{display:block;width:100%;height:auto;aspect-ratio:1/1;object-fit:cover}
 .photo figcaption{font-size:13px;color:var(--muted);padding:10px 12px}
 .meet-photo img{aspect-ratio:13/10}
+
+/* organizer entry points */
+.cog{display:inline-flex;align-items:center;justify-content:center;width:44px;height:44px;border-radius:var(--r);color:var(--muted);border:1px solid transparent;align-self:start}
+.cog:hover{color:var(--text);border-color:var(--line);background:var(--panel)}
+.cog svg{width:20px;height:20px}
+footer a{color:var(--muted)} footer a:hover{color:var(--text)}
+#schedule .section-head{flex-wrap:nowrap;align-items:flex-start}
+#schedule .section-head>div{min-width:0}
