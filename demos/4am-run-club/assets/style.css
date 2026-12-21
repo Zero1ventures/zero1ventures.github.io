@@ -36,6 +36,7 @@ h2{font-size:clamp(26px,4vw,36px)}
 .nav a:hover{color:var(--text)}
 .brand{white-space:nowrap}
 @media(max-width:640px){.nav{gap:12px}.nav a{font-size:14px;white-space:nowrap}.nav a.hide-sm{display:none}.brand{font-size:14px;gap:8px}.brand img{width:28px;height:28px}}
+@media(max-width:480px){.nav a.hide-xs{display:none}.site-head .wrap{gap:10px}}
 
 /* hero */
 .hero{position:relative;overflow:hidden;padding:56px 0 64px;border-bottom:1px solid var(--line)}
@@ -44,9 +45,10 @@ h2{font-size:clamp(26px,4vw,36px)}
   radial-gradient(1.5px 1.5px at 46% 14%,#fff7 50%,transparent 51%),radial-gradient(1px 1px at 63% 40%,#fff5 50%,transparent 51%),
   radial-gradient(1.5px 1.5px at 84% 18%,#fff8 50%,transparent 51%),radial-gradient(1px 1px at 91% 72%,#fff6 50%,transparent 51%),
   radial-gradient(1px 1px at 7% 86%,#fff5 50%,transparent 51%),radial-gradient(1px 1px at 55% 88%,#fff4 50%,transparent 51%)}
-.hero .wrap{position:relative;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:40px;align-items:center}
+.hero .wrap{position:relative;display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:40px;align-items:center}
 .hero-logo{width:100%;max-width:252px;justify-self:center}
-.hero h1{font-size:clamp(38px,6vw,60px);margin-bottom:14px}
+.hero h1{font-size:clamp(28px,4.6vw,52px);margin-bottom:14px;white-space:nowrap}
+@media(max-width:820px){.hero h1{font-size:min(7.1vw,52px)}}
 .hero h1 span{color:var(--orange)}
 .hero p.lead{font-size:18px;color:#D9D7D2;max-width:30em;margin:0 0 24px}
 .hero-actions{display:flex;flex-wrap:wrap;gap:12px}
