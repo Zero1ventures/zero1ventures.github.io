@@ -34,7 +34,8 @@ h2{font-size:clamp(26px,4vw,36px)}
 .nav{display:flex;gap:22px}
 .nav a{color:var(--muted);text-decoration:none;font-size:15px}
 .nav a:hover{color:var(--text)}
-@media(max-width:640px){.nav{gap:14px}.nav a.hide-sm{display:none}}
+.brand{white-space:nowrap}
+@media(max-width:640px){.nav{gap:12px}.nav a{font-size:14px;white-space:nowrap}.nav a.hide-sm{display:none}.brand{font-size:14px;gap:8px}.brand img{width:28px;height:28px}}
 
 /* hero */
 .hero{position:relative;overflow:hidden;padding:56px 0 64px;border-bottom:1px solid var(--line)}
