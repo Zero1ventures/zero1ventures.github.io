@@ -4,6 +4,13 @@
   var TZ = "America/New_York";
   var KEY = "arc_org";
   var runs = [];
+  var cal = null;
+  function focusEl(el) {
+    if (!el) return;
+    var still = window.matchMedia && matchMedia("(prefers-reduced-motion: reduce)").matches;
+    el.scrollIntoView({ behavior: still ? "auto" : "smooth", block: "center" });
+    el.classList.remove("flash"); void el.offsetWidth; el.classList.add("flash");
+  }
   var orgKey = function () { try { return sessionStorage.getItem(KEY) || ""; } catch (e) { return ""; } };
   var $ = function (s) { return document.querySelector(s); };
   function esc(s) { return String(s == null ? "" : s).replace(/[&<>"']/g, function (c) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]; }); }
@@ -53,7 +60,18 @@
   }
 
   function load() {
-    return call({ action: "org_list" }).then(function (res) { runs = res.runs || []; render(); });
+    if (!cal && window.ARCCal) cal = window.ARCCal(document.getElementById("org-cal"), {
+      pickEmpty: true,
+      badge: function (r) { return r.rsvps.length; },
+      onPick: function (k, r) {
+        if (r) return focusEl(document.querySelector('.org-run[data-id="' + r.id + '"]'));
+        fillForm(null);
+        $("#run-form").elements.starts_at.value = k + "T04:00";
+        focusEl($("#run-form").closest(".card"));
+        $("#run-form").elements.title.focus({ preventScroll: true });
+      },
+    });
+    return call({ action: "org_list" }).then(function (res) { runs = res.runs || []; render(); if (cal) cal.update(runs); });
   }
 
   function fillForm(r) {

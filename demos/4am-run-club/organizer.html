@@ -5,16 +5,17 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex,nofollow">
 <title>Organizer · 4AM Run Club</title>
-<link rel="icon" href="assets/mark.svg?v=7" type="image/svg+xml">
+<link rel="icon" href="assets/mark.svg?v=8" type="image/svg+xml">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&amp;family=Space+Mono:wght@400;700&amp;display=swap">
-<link rel="stylesheet" href="assets/style.css?v=7">
-<script src="assets/gate.js?v=7"></script>
-<script src="assets/org.js?v=7" defer></script>
+<link rel="stylesheet" href="assets/style.css?v=8">
+<script src="assets/gate.js?v=8"></script>
+<script src="assets/cal.js?v=8" defer></script>
+<script src="assets/org.js?v=8" defer></script>
 </head>
 <body>
 <div class="demo-banner"><strong>Concept demo by Zero1 Ventures.</strong> Not affiliated with or endorsed by 4AM Run Club. Not live, so please use test info.</div>
 <header class="site-head"><div class="wrap">
-  <a class="brand" href="./"><img src="assets/mark.svg?v=7" alt="">4AM RUN CLUB</a>
+  <a class="brand" href="./"><img src="assets/mark.svg?v=8" alt="">4AM RUN CLUB</a>
   <nav class="nav" aria-label="Main"><a href="./">Public site</a></nav>
 </div></header>
 
@@ -32,7 +33,8 @@
   <div id="org-main" hidden>
     <div id="stats" class="stats" style="margin-top:24px"></div>
 
-    <div class="card" style="margin-bottom:32px">
+    <div class="org-top"><aside><div id="org-cal" class="cal" role="region" aria-label="Run calendar"></div><p class="cal-hint muted">Numbers show who's coming. Tap an empty day to add a run.</p></aside>
+    <div class="card">
       <h2 id="form-title" style="font-size:22px">Add a run</h2>
       <form id="run-form" class="form-grid">
         <input type="hidden" name="id_">
@@ -47,7 +49,7 @@
           <button class="btn btn-ghost" type="button" id="form-cancel" hidden>Cancel edit</button>
         </div>
       </form>
-    </div>
+    </div></div>
 
     <h2 style="font-size:24px">Upcoming and recent runs</h2>
     <div id="org-runs"><p class="muted">Loading…</p></div>

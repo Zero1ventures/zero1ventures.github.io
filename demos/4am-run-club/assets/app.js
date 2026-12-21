@@ -9,6 +9,13 @@
   var tokens = store.get("tokens", {});   // run_id -> cancel token
   var me = store.get("me", {});           // {first_name, email}
   var runs = [];
+  var cal = null;
+  function focusRun(sel) {
+    var el = document.querySelector(sel); if (!el) return;
+    var still = window.matchMedia && matchMedia("(prefers-reduced-motion: reduce)").matches;
+    el.scrollIntoView({ behavior: still ? "auto" : "smooth", block: "center" });
+    el.classList.remove("flash"); void el.offsetWidth; el.classList.add("flash");
+  }
 
   function call(payload) {
     return fetch(API, {
@@ -75,6 +82,7 @@
     });
     list.innerHTML = html;
     renderNext();
+    if (cal) cal.update(runs);
   }
 
   function renderNext() {
@@ -131,6 +139,10 @@
   });
 
   function load() {
+    if (!cal && window.ARCCal) cal = window.ARCCal(document.getElementById("run-cal"), {
+      mine: function (r) { return !!tokens[r.id]; },
+      onPick: function (k, r) { if (r) focusRun('.run[data-id="' + r.id + '"]'); },
+    });
     return call({ action: "list" }).then(function (res) { runs = res.runs || []; render(); })
       .catch(function () { document.getElementById("run-list").innerHTML = '<p class="muted">Couldn\'t load the schedule. Refresh to try again.</p>'; });
   }
