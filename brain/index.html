@@ -33,6 +33,10 @@
   .panel .ptitle{font-weight:600;font-size:14px;margin-bottom:6px}
   .panel textarea{margin:0}
   .panel .perr{color:var(--high);font-size:13px;min-height:0;margin-top:4px}
+  .row.busy .top{opacity:.55}
+  .panel.saved{border-color:#2c6b50}
+  .panel.saved .ptitle{margin:0;color:#7ee2b0}
+  .orphan{white-space:pre-wrap;margin:6px 0 8px}
   .pbtns{display:flex;gap:8px;margin-top:8px}
   .btn.danger{background:#4a1f27;border-color:#7a2f3c}
   .btn.ghost{background:none}
@@ -372,12 +376,67 @@ function render() {
       <td class="nw"><span class="st st-${esc(a.status?.kind||"done")}">${esc(a.status?.text||"Complete")}</span></td></tr>`).join("")}
     </tbody></table></div>`;
   }
-  $("#view").innerHTML = h;
+  const keep = stashView();
+  $("#view").innerHTML = orphanNotes() + h;
+  restoreView(keep);
+}
+
+// Open panels (unsent notes, saves in progress) live outside the cards, keyed by task path, so rebuilding the view
+// (background refresh, tab switch, search, filter) never loses them.
+const panels = new Map();
+const taskAt = path => D.tasks.find(t => t.path === path);
+const stamp = path => { const t = taskAt(path); return t ? JSON.stringify([t.fm, t.body]) : ""; };
+const canAct = path => { const t = taskAt(path); return !!t && assignees(t).includes(D.me); };
+function markCard(card, p) {
+  const st = p.dataset.state || "";
+  card.classList.toggle("busy", !!st);
+  card.querySelectorAll("button").forEach(x => x.disabled = !!st);
+  card.querySelectorAll("[data-a]").forEach(x => x.classList.toggle("sel", x.dataset.a === p.dataset.action));
+  card.querySelectorAll("[data-pick]").forEach(x => x.classList.toggle("sel", p.dataset.action === "pick" && x.dataset.pick === p.dataset.option));
+}
+function stashView() {
+  const a = document.activeElement, view = $("#view");
+  const typing = a && view.contains(a) && a.matches("textarea,[data-q]") ? a : null;
+  const cards = [...view.querySelectorAll(".row[data-path]")];
+  // Keep the card being typed in (or the first one on screen) at the same spot.
+  const anchor = typing?.closest(".row[data-path]") || cards.find(c => c.getBoundingClientRect().bottom > 0);
+  return { typing, sel: typing && [typing.selectionStart, typing.selectionEnd], scroll: typing?.scrollTop,
+    open: cards.filter(c => c.classList.contains("open")).map(c => c.dataset.path),
+    path: anchor?.dataset.path, top: anchor?.getBoundingClientRect().top };
+}
+function restoreView(k) {
+  const byPath = new Map([...document.querySelectorAll("#view .row[data-path]")].map(c => [c.dataset.path, c]));
+  k.open.forEach(path => { const c = byPath.get(path); if (c) { c.classList.add("open"); c.querySelector(".dxl").textContent = "Hide full task"; } });
+  panels.forEach((p, path) => { const c = byPath.get(path); if (c && canAct(path)) { c.querySelector(".dx").before(p); markCard(c, p); } });
+  const el = k.typing?.matches("[data-q]") ? $("[data-q]") : k.typing;
+  if (el?.isConnected) { el.focus({ preventScroll: true }); try { el.setSelectionRange(...k.sel); } catch {} el.scrollTop = k.scroll; }
+  const c = byPath.get(k.path); if (c) window.scrollBy(0, c.getBoundingClientRect().top - k.top);
+}
+// A task can close or move to someone else while you're typing. Show the unsent note instead of dropping it.
+function orphanNotes() {
+  return [...panels].filter(([path, p]) => !p.dataset.state && !canAct(path) && p.querySelector("textarea").value.trim())
+    .map(([path, p]) => `<div class="alert">"${esc(p.dataset.title)}" was closed or reassigned while you were typing. Your unsent note:<div class="orphan">${esc(p.querySelector("textarea").value)}</div><button class="btn" data-orphan="${esc(path)}">Dismiss</button></div>`).join("");
+}
+// After a save, check until the change shows up in the data (the PR has merged), then release the card.
+const SYNC_FIRST = 70000, SYNC_EVERY = 45000, SYNC_MAX = 300000;
+let syncT = null;
+function scheduleSync(ms) { clearTimeout(syncT); syncT = setTimeout(async () => {
+  await load();
+  if ([...panels.values()].some(p => p.dataset.state === "saved")) scheduleSync(SYNC_EVERY);
+}, ms); }
+function releaseSaved() {
+  panels.forEach((p, path) => {
+    if (p.dataset.state !== "saved") return;
+    const late = Date.now() - p._at > SYNC_MAX;
+    if (stamp(path) === p._stamp && !late) return;
+    if (stamp(path) === p._stamp) toast(`"${p.dataset.title}" was saved but hasn't updated yet. Check the Activity tab before sending it again.`, 9000);
+    panels.delete(path); p.remove();
+  });
 }
 
 async function load() {
   $("#refresh").disabled = true;
-  try { D = await api(); render(); }
+  try { D = await api(); releaseSaved(); render(); }
   catch (e) { if (e.message === "signed out") return showLogin();
     if (e.message === "forbidden") { await sb.auth.signOut(); showLogin(); $("#lerr").textContent = `${e.email} isn't allowed here. Sign in with your Zero1 login (zero1support@ or zero1contact@gmail.com).`; return; }
     toast("Couldn't load: " + e.message, 6000); }
@@ -401,42 +460,48 @@ function openPanel(card, action) {
     p.innerHTML = `<div class="ptitle"></div><textarea></textarea><div class="perr"></div>
       <div class="pbtns"><button class="btn" data-submit="1"></button><button class="btn ghost" data-cancel="1">Cancel</button></div>`;
     card.querySelector(".dx").before(p);
-    p.querySelector("textarea").addEventListener("keydown", ev => { if (ev.key === "Enter" && (ev.ctrlKey || ev.metaKey)) submitPanel(card); });
+    p.dataset.title = taskAt(card.dataset.path)?.fm.title || card.dataset.path;
+    panels.set(card.dataset.path, p);
+    p.querySelector("textarea").addEventListener("keydown", ev => { if (ev.key === "Enter" && (ev.ctrlKey || ev.metaKey)) submitPanel(p.closest(".card")); });
     p.querySelector("textarea").addEventListener("input", () => p.querySelector(".perr").textContent = "");
   }
   p.dataset.action = action;
   if (action === "pick") p.dataset.option = pickOpt;
-  card.querySelectorAll("[data-a]").forEach(x => x.classList.toggle("sel", x.dataset.a === action));
-  card.querySelectorAll("[data-pick]").forEach(x => x.classList.toggle("sel", action === "pick" && x.dataset.pick === pickOpt));
+  markCard(card, p);
   p.querySelector(".ptitle").textContent = actLabel(action);
   p.querySelector("textarea").placeholder = actAsk(action);
   const sb = p.querySelector("[data-submit]"); sb.className = ACT[action].btn; sb.textContent = actLabel(action);
   p.querySelector(".perr").textContent = "";
   p.querySelector("textarea").focus();
 }
-function closePanel(card) { card.querySelector(".panel")?.remove(); card.querySelectorAll("[data-a],[data-pick]").forEach(x => x.classList.remove("sel")); }
+function closePanel(card) { panels.delete(card.dataset.path); card.querySelector(".panel")?.remove(); card.querySelectorAll("[data-a],[data-pick]").forEach(x => x.classList.remove("sel")); }
 async function submitPanel(card) {
-  const p = card.querySelector(".panel"); if (!p) return;
+  const p = card.querySelector(".panel"); if (!p || p.dataset.state) return;
+  const path = card.dataset.path;
   const action = p.dataset.action, note = p.querySelector("textarea").value;
   if (ACT[action].need && !note.trim()) { p.querySelector(".perr").textContent = "Add a note first."; p.querySelector("textarea").focus(); return; }
-  card.querySelectorAll("button").forEach(x => x.disabled = true);
+  // The view can be rebuilt while this is saving, so look the card up again instead of holding on to it.
+  const setState = st => { p.dataset.state = st; const c = p.closest(".card"); if (c) markCard(c, p); };
+  p._stamp = stamp(path);
+  setState("saving");
   try {
     const option = p.dataset.option;
-    const r = await api("POST", { path: card.dataset.path, action, note, option });
+    const r = await api("POST", { path, action, note, option });
     const msg = r.state === "filing" ? "Saved. ops will file your note in the docs and close the task (next run, about 2h)."
       : action !== "pick" ? `Saved: ${esc(actLabel(action))}.`
       : r.state === "decided" ? `Decided: ${esc(option)}. ops will write it into the docs and close the task.`
       : r.state === "split" ? `Saved your pick (${esc(option)}). You two picked different options: talk it through.`
       : `Saved your pick (${esc(option)}). Waiting on the other founder.`;
-    p.innerHTML = `<div class="ptitle">${msg} It updates in about a minute.</div>`;
-    card.style.opacity = .55;
-    setTimeout(load, 70000);
-  } catch (err) { p.querySelector(".perr").textContent = "Couldn't save: " + err.message; card.querySelectorAll("button").forEach(x => x.disabled = false); }
+    p.innerHTML = `<div class="ptitle">✓ ${msg} This card updates in about a minute; you can keep working.</div>`;
+    p.classList.add("saved"); p._at = Date.now(); setState("saved");
+    scheduleSync(SYNC_FIRST);
+  } catch (err) { p.querySelector(".perr").textContent = "Couldn't save: " + err.message; setState(""); }
 }
 
 document.addEventListener("click", async (e) => {
   const t = e.target.closest("[data-t]"); if (t) { tab = t.dataset.t; render(); return; }
   const x = e.target.closest("[data-x]"); if (x) { const r = x.closest(".row"); const open = r.classList.toggle("open"); r.querySelector(".dxl").textContent = open ? "Hide full task" : "Show full task: context, history, links"; return; }
+  const o = e.target.closest("[data-orphan]"); if (o) { panels.delete(o.dataset.orphan); render(); return; }
   if (e.target.closest("[data-cancel]")) { const c = e.target.closest(".card"); closePanel(c); return; }
   const sub = e.target.closest("[data-submit]"); if (sub) { submitPanel(sub.closest(".card")); return; }
   const pk = e.target.closest("[data-pick]"); if (pk) { pickOpt = pk.dataset.pick; openPanel(pk.closest(".card"), "pick"); return; }
@@ -452,7 +517,7 @@ $("#go").onclick = async () => {
   start();
 };
 $("#pw").addEventListener("keydown", e => { if (e.key === "Enter") $("#go").click(); });
-$("#out").onclick = async () => { await sb.auth.signOut(); showLogin(); };
+$("#out").onclick = async () => { panels.clear(); clearTimeout(syncT); await sb.auth.signOut(); showLogin(); };
 $("#refresh").onclick = load;
 document.addEventListener("input", (e) => {
   const q = e.target.closest("[data-q]"); if (!q) return;
