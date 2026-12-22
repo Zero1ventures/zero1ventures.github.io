@@ -49,3 +49,44 @@
     });
   });
 })();
+
+// Hero water: starts choppy, settles once in under 5 seconds, then stops.
+// The page already contains the settled drawing, so no JS or reduced motion just shows calm water.
+(function () {
+  var W = 1600, H = 240, N = 11, STEP = 20, MS = 4800;
+  function draw(chop, drift) {
+    var d = "";
+    for (var i = 0; i < N; i++) {
+      var k = i / (N - 1);
+      var yc = 24 + (H - 24) * Math.pow(k, 0.92);
+      var next = 24 + (H - 24) * Math.pow((i + 1) / (N - 1), 0.92);
+      var th = 1.2 + (next - yc + 3) * Math.pow(k, 1.5);
+      var amp = Math.pow(1 - k, 1.2) * 10 * chop + 1.6 * (1 - k);
+      var top = [], bot = [];
+      for (var x = 0; x <= W; x += STEP) {
+        var y = yc + amp * (Math.sin(x / 74 + i * 1.3 - drift) * 0.6 + Math.sin(x / 31 - i * 2.1 + drift * 1.7) * 0.4);
+        top.push(x + " " + (y - th / 2).toFixed(1));
+        bot.unshift(x + " " + (y + th / 2).toFixed(1));
+      }
+      d += "M" + top.join("L") + "L" + bot.join("L") + "Z";
+    }
+    return d + "M0 " + (H - 36) + "H" + W + "V" + H + "H0Z";
+  }
+  document.addEventListener("DOMContentLoaded", function () {
+    var svg = document.querySelector("[data-water]");
+    if (!svg || !("IntersectionObserver" in window) || matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    var path = svg.querySelector("path");
+    var io = new IntersectionObserver(function (es) {
+      if (!es[0].isIntersecting) return;
+      io.disconnect();
+      var t0 = null;
+      requestAnimationFrame(function step(now) {
+        if (t0 === null) t0 = now;
+        var left = 1 - Math.min(1, (now - t0) / MS);
+        path.setAttribute("d", draw(0.35 + 1.5 * left * left, 7 * left * left));
+        if (left > 0) requestAnimationFrame(step);
+      });
+    });
+    io.observe(svg);
+  });
+})();
