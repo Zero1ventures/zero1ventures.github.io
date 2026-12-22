@@ -1,5 +1,5 @@
 /* Downing Home Inspections, 2026-12 redesign
-   Sky = the cyan in Neil's logo and badge. Ink = his black polo. Flag yellow = what the inspector marks.
+   Sky = the cyan in Neil's logo and badge, used as an accent; large areas use the pale tint. Ink = his black polo. Flag yellow = what the inspector marks.
    Signature: the cutaway house (tools/scene.py); parts light up per inspection. */
 @font-face{font-family:"Zilla Slab";src:url("fonts/zilla-slab-600.woff2") format("woff2");font-weight:600;font-display:swap}
 @font-face{font-family:"Zilla Slab";src:url("fonts/zilla-slab-700.woff2") format("woff2");font-weight:700;font-display:swap}
@@ -71,7 +71,9 @@ p{margin:0 0 1em;text-wrap:pretty}
 .linkbtn{background:none;border:0;padding:0;font:inherit;color:var(--accent-2);text-decoration:underline;text-underline-offset:3px;cursor:pointer}
 
 /* hero */
-.hero{background:var(--sky);overflow:hidden}
+.hero{position:relative;isolation:isolate;overflow:hidden;background:#EEF4F7}
+.hero-bg{position:absolute;inset:-12px;z-index:-2;width:calc(100% + 24px);height:calc(100% + 24px);max-width:none;object-fit:cover;object-position:60% 62%;filter:blur(2px) saturate(.95)}
+.hero::after{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(90deg,rgba(255,255,255,.93) 0%,rgba(255,255,255,.88) 45%,rgba(255,255,255,.5) 72%,rgba(255,255,255,.3) 100%)}
 .hero .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(300px,430px);gap:clamp(2rem,6vw,5.5rem);align-items:center;padding-top:clamp(2.25rem,4.5vw,4rem);padding-bottom:clamp(2.5rem,5vw,4.5rem)}
 .hero h1{font-size:clamp(3.1rem,8vw,6.5rem);line-height:.92;letter-spacing:-.03em;margin-bottom:.3em}
 .hero .lead{color:var(--ink);max-width:31em}
@@ -82,19 +84,20 @@ p{margin:0 0 1em;text-wrap:pretty}
 @media (max-width:820px){
   .hero .wrap{grid-template-columns:1fr;gap:1.5rem;padding-top:1.5rem}
   .lens{order:-1;width:150px;margin:0}
+  .hero::after{background:linear-gradient(180deg,rgba(255,255,255,.35) 0%,rgba(255,255,255,.88) 34%,rgba(255,255,255,.94) 100%)}
 }
 
 /* house explorer */
-.explore{background:var(--sky);overflow:hidden}
-.explore-top{padding-top:clamp(1rem,2vw,1.5rem)}
+.explore{background:var(--pale);overflow:hidden}
+.explore-top{padding-top:clamp(2.75rem,5vw,4.25rem)}
 .explore h2{margin-bottom:.25em}
 .explore .lead{color:var(--ink)}
 .pick{border:0;margin:26px 0 0;padding:0;display:grid;grid-template-columns:repeat(4,1fr);gap:8px}
-.pick label{display:flex;justify-content:space-between;align-items:center;gap:10px;background:#fff;border-radius:var(--radius);padding:11px 14px;font-weight:600;line-height:1.25;cursor:pointer;min-height:56px}
+.pick label{display:flex;justify-content:space-between;align-items:center;gap:10px;background:#fff;border:1.5px solid #9DB1BC;border-radius:var(--radius);padding:11px 14px;font-weight:600;line-height:1.25;cursor:pointer;min-height:56px}
 .pick span{font-weight:500;color:var(--muted);white-space:nowrap}
 .pick input{position:absolute;opacity:0;width:1px;height:1px}
-.pick label:hover{background:var(--pale)}
-.pick label:has(:checked){background:var(--ink);color:#fff}
+.pick label:hover{border-color:var(--ink)}
+.pick label:has(:checked){background:var(--ink);border-color:var(--ink);color:#fff}
 .pick label:has(:checked) span{color:var(--flag)}
 .pick label:has(:focus-visible){outline:3px solid var(--ink);outline-offset:3px}
 .scene{margin-top:10px}
@@ -106,12 +109,12 @@ p{margin:0 0 1em;text-wrap:pretty}
 .house .wall{fill:#fff}
 .house .wl{fill:none;stroke-width:9;stroke-linecap:butt}
 .house .ln,.house .wd{fill:none}
-.house .fl{fill:#D5EFFB}
+.house .fl{fill:#CBE8F6}
 .house .cov{fill:#fff}
 .house .fx{fill:#fff}
 .house .gl{fill:#BFE8FA}
 .house .tr{fill:none;stroke-width:4}
-.house .leaf{fill:#0C97CF}
+.house .leaf{fill:var(--sky)}
 .house .dot{fill:var(--ink)}
 .house [data-p=slab] .fx,.house [data-p=wdo] .fx{fill:#A9BCC7}
 .house [data-p=wdo] .tube{fill:none;stroke:none}
@@ -201,7 +204,7 @@ p{margin:0 0 1em;text-wrap:pretty}
 .cmap path{fill:var(--sky);stroke:#fff;stroke-width:5;stroke-linejoin:round;transition:fill .15s}
 .cmap text{font:700 30px var(--head);fill:var(--ink);pointer-events:none}
 .cmap a:hover path,.cmap a:focus-visible path,.cmap .cur path{fill:var(--flag)}
-.page-head .cmap path{fill:#fff;stroke:var(--sky)}
+.page-head .cmap path{stroke:var(--pale)}
 .page-head .cmap a:hover path,.page-head .cmap .cur path{fill:var(--flag)}
 .areas{display:flex;flex-wrap:wrap;gap:4px 22px;margin-top:20px}
 .areas a{font-weight:600;padding:6px 0}
@@ -237,7 +240,7 @@ p{margin:0 0 1em;text-wrap:pretty}
 .band .btn-primary:hover{background:#000}
 
 /* inner page heads */
-.page-head{background:var(--sky);padding:clamp(1.75rem,3.5vw,3rem) 0 clamp(2.25rem,4.5vw,3.75rem);overflow:hidden}
+.page-head{background:var(--pale);padding:clamp(1.75rem,3.5vw,3rem) 0 clamp(2.25rem,4.5vw,3.75rem);overflow:hidden}
 .page-head .lead{color:var(--ink);margin:0}
 .page-head h1{max-width:15em;margin-bottom:.35em}
 .crumbs{font-size:.9375rem;margin-bottom:18px}
@@ -379,7 +382,7 @@ input:focus,select:focus,textarea:focus{outline:3px solid var(--sky);outline-off
   .mbar .quote{background:var(--flag);color:var(--ink);border-top:1px solid var(--flag)}
 }
 
-#gate{position:fixed;inset:0;z-index:999;background:var(--sky);display:grid;place-items:center;padding:20px}
+#gate{position:fixed;inset:0;z-index:999;background:var(--pale);display:grid;place-items:center;padding:20px}
 #gate form{background:#fff;border-radius:6px;padding:30px;width:100%;max-width:400px}
 #gate h2{font-size:1.9rem}
 .notes ul{padding-left:1.2em}
