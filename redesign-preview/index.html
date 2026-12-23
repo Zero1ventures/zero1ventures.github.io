@@ -40,21 +40,22 @@ h1{font-weight:800;font-size:clamp(3.4rem,7.6vw,7rem);line-height:.9;letter-spac
 h2{font-weight:800;font-size:clamp(2.35rem,5vw,4.25rem);line-height:.98;letter-spacing:-.045em;text-wrap:balance}
 h3{font-weight:700;font-size:1.4rem;line-height:1.2;letter-spacing:-.02em}
 p{text-wrap:pretty}
-.lede{margin-top:1.4rem;font-size:clamp(1.13rem,1.5vw,1.3rem);line-height:1.5;color:var(--muted);max-width:40em}
+.lede{margin-top:1.4rem;font-size:clamp(1.13rem,1.5vw,1.3rem);line-height:1.5;color:var(--muted);max-width:36em}
 .note{color:var(--muted);font-size:1rem}
 .btn{display:inline-flex;align-items:center;justify-content:center;min-height:52px;padding:.7rem 1.6rem;border:0;border-radius:8px;background:var(--blue);color:#fff;font:700 1.0625rem/1.2 var(--font);text-decoration:none;cursor:pointer;transition:background-color .15s}
 .btn:hover{background:var(--blue-dk);color:#fff}.btn:disabled{opacity:.6;cursor:wait}
 .btn-ink{background:var(--ink)}.btn-ink:hover{background:#26324A}
+.tap{display:inline-block;padding:.65rem 0;margin:-.65rem 0}
 .skip{position:absolute;left:-999px}.skip:focus{left:1rem;top:1rem;z-index:99;background:#fff;padding:.6rem 1rem}
 
 /* header */
 header{position:sticky;top:0;z-index:20;background:#fff;border-bottom:1px solid var(--line)}
 .header-inner{display:flex;align-items:center;justify-content:space-between;gap:1rem;min-height:72px}
-.logo{display:flex;align-items:center;gap:.7rem;color:var(--ink);text-decoration:none;font-weight:800;font-size:1.25rem;letter-spacing:-.03em}
+.logo{display:flex;align-items:center;min-height:44px;gap:.7rem;color:var(--ink);text-decoration:none;font-weight:800;font-size:1.25rem;letter-spacing:-.03em}
 .logo-mark{width:38px;height:38px;border-radius:9px;background:var(--blue);color:#fff;display:flex;align-items:center;justify-content:center;font-weight:700;font-size:1.4rem;letter-spacing:-.05em}
 .logo-mark sup{font-size:.56em;line-height:1;position:relative;top:-.32em;margin-left:1px}
 nav ul{display:flex;align-items:center;gap:1.9rem;list-style:none}
-nav a:not(.btn){color:var(--ink);text-decoration:none;font-weight:500;font-size:1rem}nav a:not(.btn):hover{text-decoration:underline}
+nav a:not(.btn){color:var(--ink);text-decoration:none;font-weight:500;font-size:1rem;padding:.8rem 0}nav a:not(.btn):hover{text-decoration:underline}
 header .btn{min-height:44px;padding:.5rem 1.1rem;font-size:1rem}
 .mobile-header-actions{display:none;align-items:center;gap:.5rem}
 .mobile-menu summary{list-style:none;cursor:pointer;min-height:44px;padding:0 .8rem;display:grid;place-items:center;font-weight:700;border:1.5px solid var(--ink);border-radius:8px}
@@ -70,6 +71,7 @@ header .btn{min-height:44px;padding:.5rem 1.1rem;font-size:1rem}
 .hero h1 span{display:block}
 .hero .lede{max-width:28em}
 .hero-actions{display:flex;flex-wrap:wrap;align-items:center;gap:1rem 1.5rem;margin-top:2.1rem}
+.proof{margin-top:1.6rem;font-weight:600;max-width:27em}
 .desk{position:relative;height:clamp(500px,45vw,600px)}
 .slip{--w:31.6%;position:absolute;left:calc(var(--c)*34.2%);top:calc(var(--r)*34.4%);width:var(--w);height:31.2%;padding:.95rem 1rem .8rem;background:var(--p,#fff);display:flex;flex-direction:column;justify-content:space-between;box-shadow:0 1px 0 rgba(13,18,27,.12),0 10px 18px -12px rgba(13,18,27,.45);transition:transform .75s cubic-bezier(.3,1.15,.45,1);transition-delay:calc(var(--i)*110ms)}
 .slip p{font:400 1.68rem/.98 var(--hand);letter-spacing:-.005em}
@@ -84,7 +86,7 @@ header .btn{min-height:44px;padding:.5rem 1.1rem;font-size:1rem}
 .slip.pad{padding-top:1.45rem}
 .slip.pad::before{content:"";position:absolute;left:0;right:0;top:0;height:14px;background:rgba(13,18,27,.07)}
 .desk-foot{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:.5rem 1.25rem;margin-top:1.1rem}
-.desk-foot button{font:700 1rem/1.2 var(--font);color:var(--blue-dk);background:none;border:0;padding:.65rem 0;text-decoration:underline;text-underline-offset:4px;cursor:pointer}
+.desk-foot button{font:700 1rem/1.2 var(--font);color:var(--blue-dk);background:none;border:0;min-height:44px;padding:.65rem 0;text-decoration:underline;text-underline-offset:4px;cursor:pointer}
 @media (max-width:1280px){.slip{padding:.85rem .85rem .7rem}.slip p{font-size:1.5rem}}
 @media (max-width:1120px){.hero{grid-template-columns:1fr;padding-top:2.25rem}.desk{height:520px}.slip p{font-size:1.7rem}}
 @media (max-width:620px){
@@ -96,11 +98,9 @@ header .btn{min-height:44px;padding:.5rem 1.1rem;font-size:1rem}
 }
 
 /* offers */
-.meet{display:grid;grid-template-columns:5fr 7fr;gap:2.5rem clamp(2.5rem,6vw,6rem);align-items:center;margin:clamp(3rem,6vw,5rem) 0 0;padding:clamp(1.75rem,4vw,3.25rem);background:var(--desk);border-radius:10px}
+.meet{display:grid;grid-template-columns:5fr 7fr;gap:.8rem clamp(2.5rem,6vw,6rem);align-items:baseline;margin:clamp(3rem,6vw,5rem) 0 0;padding:clamp(1.75rem,4vw,3.25rem);background:var(--desk);border-radius:10px}
 .meet h3{font-size:clamp(1.8rem,3vw,2.5rem);font-weight:800;letter-spacing:-.035em}
-.meet p{margin-top:.8rem;color:var(--muted)}
-.meet svg{width:100%;height:auto}
-.meet text{font:700 19px var(--font);fill:var(--ink)}
+.meet p{color:var(--muted);font-size:1.15rem;max-width:36em}
 .offers{list-style:none}
 .offers>li{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,6fr);gap:2rem clamp(2.5rem,7vw,7rem);align-items:center;padding:clamp(3rem,6vw,5.5rem) 0;border-bottom:1px solid var(--line)}
 .offers>li:last-child{border-bottom:0;padding-bottom:0}
@@ -135,7 +135,7 @@ header .btn{min-height:44px;padding:.5rem 1.1rem;font-size:1rem}
 .approach-image img{width:100%;height:100%;min-height:420px;object-fit:cover}
 .approach-copy{align-self:center;padding:clamp(3rem,6vw,6.5rem) clamp(1.25rem,6vw,6.5rem)}
 .approach-copy p{margin-top:1.4rem;color:#C4CEDD;font-size:1.2rem;line-height:1.5;max-width:30em}
-.approach-copy a{display:inline-block;margin-top:1.6rem;color:#fff;font-weight:700}
+.approach-copy a{display:inline-block;margin-top:1rem;padding:.65rem 0;color:#fff;font-weight:700}
 @media (max-width:900px){.approach-layout{grid-template-columns:1fr}.approach-image img{min-height:0;height:auto}}
 
 /* ideas */
@@ -156,7 +156,7 @@ header .btn{min-height:44px;padding:.5rem 1.1rem;font-size:1rem}
 .bay{display:grid;grid-template-columns:minmax(0,1fr) 380px;gap:clamp(2rem,6vw,6rem);align-items:center;margin-top:clamp(2rem,4vw,3rem);background:var(--canary);border-radius:10px;padding:clamp(1.75rem,5vw,4.5rem)}
 .bay h3,.ask h3{font-size:clamp(1.9rem,3.4vw,3rem);font-weight:800;letter-spacing:-.04em;line-height:1}
 .bay p{margin-top:1rem;max-width:32em}.bay .btn{margin-top:1.8rem}
-.hero-demo{position:relative;padding-bottom:2.5rem}
+.hero-demo{position:relative;padding-bottom:4.9rem}
 .phone{background:#F3F6FB;border-radius:26px;overflow:hidden;border:9px solid var(--ink);font-size:.9375rem;line-height:1.42}
 .phone-top{display:flex;align-items:center;gap:.7rem;background:var(--ink);color:#fff;padding:.35rem .8rem .8rem}
 .phone-top .av{width:34px;height:34px;border-radius:8px;background:#B8470C;display:grid;place-items:center;font-weight:700}
@@ -170,14 +170,14 @@ header .btn{min-height:44px;padding:.5rem 1.1rem;font-size:1rem}
 .toast{position:absolute;left:-46px;bottom:0;width:270px;background:#fff;padding:.85rem 1rem;border-top:8px solid var(--blue);font-size:.9375rem;line-height:1.35;box-shadow:0 1px 0 rgba(13,18,27,.15),0 14px 22px -12px rgba(13,18,27,.5);opacity:0;transform:translateY(10px) rotate(-2deg);transition:opacity .35s,transform .35s}.toast.show{opacity:1;transform:rotate(-2deg)}.toast b,.toast small{display:block}.toast small{color:var(--muted)}
 @keyframes pop{from{opacity:0;transform:translateY(7px)}}@keyframes blink{0%,80%,100%{opacity:.3}40%{opacity:1}}
 .ask{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:1.5rem 3rem;align-items:center;margin-top:1.25rem;background:#fff;border-radius:10px;padding:clamp(1.75rem,4vw,3.25rem) clamp(1.75rem,5vw,4.5rem)}
-.ask p{margin-top:.8rem;color:var(--muted);max-width:44em}
-.built-head{margin:clamp(3.5rem,7vw,6rem) 0 1.75rem}.built-head p{margin-top:1rem;color:var(--muted);max-width:44em}
+.ask p{margin-top:.8rem;color:var(--muted);max-width:36em}
+.built-head{margin:clamp(3.5rem,7vw,6rem) 0 1.75rem}.built-head p{margin-top:1rem;color:var(--muted);max-width:36em}
 .built-head h3{font-size:clamp(2rem,4vw,3.25rem);font-weight:800;letter-spacing:-.04em;line-height:1}
 .project{background:#16384A;color:#fff;border-radius:10px;padding:clamp(1.75rem,5vw,4.5rem);overflow:hidden}
 .project-top{display:grid;grid-template-columns:1.15fr 1fr;gap:clamp(2rem,5vw,4.5rem);align-items:center}
 .project-name{display:flex;align-items:center;gap:1rem;font-weight:800;font-size:clamp(2.3rem,4.4vw,3.5rem);letter-spacing:-.04em;line-height:1}.project-name img{width:56px;height:56px;border-radius:13px}
 .project-lede{margin-top:1.2rem;font-weight:600;font-size:clamp(1.3rem,2vw,1.6rem)}.project-made,.project-body{color:#C3D5DF}.project-made{font-size:1rem}.project-body{margin-top:1rem;max-width:34em}
-.stores{display:flex;flex-wrap:wrap;align-items:center;gap:.8rem 1.2rem;margin-top:1.8rem}.stores img{height:46px;width:auto}.stores .site-link{color:#fff;font-weight:700}
+.stores{display:flex;flex-wrap:wrap;align-items:center;gap:.8rem 1.2rem;margin-top:1.8rem}.stores img{height:46px;width:auto}.stores .site-link{color:#fff;font-weight:700;padding:.6rem 0}
 .project-shot img{width:100%;max-width:410px;margin-inline:auto;height:auto}
 .project-facts{list-style:none;display:grid;grid-template-columns:repeat(4,1fr);gap:1.5rem;margin-top:clamp(2rem,4vw,3.5rem);padding-top:1.5rem;border-top:1px solid #3F6072}.project-facts span{display:block}.project-facts span:first-child{color:#C3D5DF;font-size:.9375rem}.project-facts span+span{font-weight:600}
 @media (max-width:900px){.bay{grid-template-columns:1fr}.hero-demo{width:100%;max-width:360px;margin-inline:auto}.toast{left:-12px}.ask,.project-top{grid-template-columns:1fr}.project-facts{grid-template-columns:1fr 1fr}}
@@ -204,12 +204,13 @@ form{background:#fff;color:var(--ink);border-top:14px solid var(--canary);paddin
 .two{display:grid;grid-template-columns:1fr 1fr;gap:1.15rem}.field{display:grid;gap:.4rem}label{font-weight:700;font-size:1rem}
 input,textarea{width:100%;font:400 1.0625rem/1.5 var(--font);color:var(--ink);background:#fff;border:1.5px solid #8693A6;border-radius:6px;padding:.75rem .85rem}
 #contact input:focus,#contact textarea:focus{outline:3px solid var(--sky);border-color:var(--blue)}
+#contact [aria-invalid=true]{border-color:#B42318;box-shadow:0 0 0 1px #B42318;background:#FFF6F5}
 textarea{min-height:130px;resize:vertical}.hp{position:absolute;left:-9999px}
 #contact form .btn:focus-visible{outline-color:var(--blue)}
 .form-row{display:flex;flex-wrap:wrap;align-items:center;gap:1rem}#form-status.ok{font-weight:700}#form-status.err{color:#B42318;font-weight:600}
 @media (max-width:900px){.contact{grid-template-columns:1fr}}@media (max-width:520px){.two{grid-template-columns:1fr}}
 footer{background:var(--ink);color:#B4BFCE;padding:2.25rem 0 5.5rem}
-.footer-inner{display:flex;flex-wrap:wrap;justify-content:space-between;gap:1rem 2rem}.footer-links{display:flex;flex-wrap:wrap;gap:.5rem 1.6rem}footer a{color:#fff}
+.footer-inner{display:flex;flex-wrap:wrap;justify-content:space-between;gap:1rem 2rem}.footer-links{display:flex;flex-wrap:wrap;gap:.5rem 1.6rem}footer a{color:#fff;padding:.6rem 0}
 @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important;animation:none!important}}
 </style>
 </head>
@@ -228,11 +229,11 @@ footer{background:var(--ink);color:#B4BFCE;padding:2.25rem 0 5.5rem}
         <li class="hide-sm"><a href="#work">Work</a></li>
         <li class="hide-sm"><a href="#process">How it works</a></li>
         <li class="hide-sm"><a href="#about">About</a></li>
-        <li><a href="#contact" class="btn">Request a call</a></li>
+        <li><a href="#contact" class="btn">Request a free call</a></li>
       </ul>
     </nav>
     <div class="mobile-header-actions">
-      <a href="#contact" class="btn">Request a call</a>
+      <a href="#contact" class="btn" aria-label="Request a free call">Free call</a>
       <details class="mobile-menu">
         <summary aria-label="Open navigation menu">Menu</summary>
         <div class="mobile-menu-panel" aria-label="Mobile navigation">
@@ -251,7 +252,8 @@ footer{background:var(--ink);color:#B4BFCE;padding:2.25rem 0 5.5rem}
   <div>
     <h1><span>Less busywork.</span> <span>More business.</span></h1>
     <p class="lede">We use AI and custom software to simplify everyday work, respond to customers faster, and give you more time for what matters.</p>
-    <div class="hero-actions"><a href="#contact" class="btn">Request a free call</a><span>or <a href="#work" data-open-zorah>try our AI assistant</a></span></div>
+    <div class="hero-actions"><a href="#contact" class="btn">Request a free call</a><span>or <a class="tap" href="#work" data-open-zorah>try our AI assistant</a></span></div>
+    <p class="proof">Based in Tampa Bay. Makers of HeyCrew, live on the App Store and Google Play.</p>
   </div>
   <div>
     <ul class="desk" id="desk" style="list-style:none" aria-label="Examples of everyday busywork and how it gets handled">
@@ -272,10 +274,7 @@ footer{background:var(--ink);color:#B4BFCE;padding:2.25rem 0 5.5rem}
 <section id="services"><div class="wrap">
   <h2>Technology that works for your business</h2>
   <p class="lede">New technology should make your work easier. We help you find practical ways to use AI and software, so you can spend less time on routine tasks and more time on what matters to your business.</p>
-  <div class="meet"><div><h3>Meet Zorah</h3><p>Zorah is Zero1’s AI platform, built to help businesses connect their information and workflows with the people who need them. It powers our customer-facing AI assistants and supports tools for your team.</p></div><svg viewBox="0 0 620 300" role="img" aria-label="Zorah connects your business, knowledge, team and customers">
-<g fill="none" stroke="#2563FF" stroke-width="4"><path d="M190 65H250V150H310M190 235H250V150M430 65H370V150H310M430 235H370V150"/></g>
-<g stroke="none"><rect x="6" y="28" width="186" height="74" fill="#FFE680"/><rect x="6" y="198" width="186" height="74" fill="#BDEBD2"/><rect x="428" y="28" width="186" height="74" fill="#FFC4D2"/><rect x="428" y="198" width="186" height="74" fill="#fff"/><rect x="248" y="88" width="124" height="124" rx="22" fill="#2563FF"/></g>
-<g text-anchor="middle"><text x="99" y="71">Your business</text><text x="99" y="241">Your team</text><text x="521" y="71">Your knowledge</text><text x="521" y="241">Your customers</text><text x="310" y="158" style="fill:#fff;font-size:26px;font-weight:800">Zorah</text></g></svg></div>
+  <div class="meet"><h3>Meet Zorah</h3><p>Zorah is Zero1’s AI platform, built to help businesses connect their information and workflows with the people who need them. It powers our customer-facing AI assistants and supports tools for your team.</p></div>
   <ul class="offers">
 <li><div class="txt">
           <h3>Zorah Response</h3>
@@ -343,8 +342,8 @@ footer{background:var(--ink);color:#B4BFCE;padding:2.25rem 0 5.5rem}
         <button type="button" data-ind="retail" aria-pressed="false">Retail &amp; restaurants</button>
         <button type="button" data-ind="creative" aria-pressed="false">Marketing &amp; creative</button>
       </div>
-  <ul class="ideas" id="ideas-list" aria-live="polite"></ul>
-  <div class="ideas-cta"><a href="#contact" class="btn">Talk through your ideas</a><span>Free call, no pressure.</span></div>
+  <ul class="ideas" id="ideas-list" aria-live="polite"><li class="canary"><b>Make booking easier</b><span>Let customers book an available time or send a request for your team to confirm.</span></li><li class="pink"><b>Answer the same questions for you</b><span>Pricing ranges, service area, hours and what to expect.</span></li><li class="mint"><b>Follow up on open estimates</b><span>Friendly check-ins so quotes don't go cold.</span></li><li class="blue"><b>Ask for reviews after each job</b><span>A short message at the right moment, every time.</span></li></ul>
+  <div class="ideas-cta"><a href="#contact" class="btn">Request a free call</a><span>Talk through your ideas with us, no pressure.</span></div>
 </div></section>
 
 <section id="work"><div class="wrap">
@@ -370,13 +369,13 @@ footer{background:var(--ink);color:#B4BFCE;padding:2.25rem 0 5.5rem}
             <p class="project-made">Group trip and event planner · Built by Zero1 Labs</p>
             <p class="project-body">An app for planning trips and events with friends. Members mark when they're free, save and vote on ideas, settle decisions with live polls, and turn the winners into a day-by-day itinerary with one chat per event.</p>
             <div class="stores">
-              <a href="https://apps.apple.com/us/app/heycrew-group-event-planner/id6777246695" target="_blank" rel="noopener"><img src="https://heycrewapp.com/images/apple_app_store.svg" alt="Download on the App Store" /></a>
-              <a href="https://play.google.com/store/apps/details?id=com.zero1.heycrew" target="_blank" rel="noopener"><img src="https://heycrewapp.com/images/google_play_store.png" alt="Get it on Google Play" /></a>
+              <a href="https://apps.apple.com/us/app/heycrew-group-event-planner/id6777246695" target="_blank" rel="noopener"><img src="https://heycrewapp.com/images/apple_app_store.svg" width="120" height="40" alt="Download on the App Store" /></a>
+              <a href="https://play.google.com/store/apps/details?id=com.zero1.heycrew" target="_blank" rel="noopener"><img src="https://heycrewapp.com/images/google_play_store.png" width="478" height="142" alt="Get it on Google Play" /></a>
               <a class="site-link" href="https://www.heycrewapp.com" target="_blank" rel="noopener">heycrewapp.com</a>
             </div>
           </div>
           <div class="project-shot">
-            <img src="https://heycrewapp.com/images/phone-3d-560.webp" alt="HeyCrew on a phone, showing the plan for a Miami Beach weekend" loading="lazy" />
+            <img src="https://heycrewapp.com/images/phone-3d-560.webp" width="560" height="1159" alt="HeyCrew on a phone, showing the plan for a Miami Beach weekend" loading="lazy" />
           </div>
         </div>
         <ul class="project-facts">
@@ -418,7 +417,7 @@ footer{background:var(--ink);color:#B4BFCE;padding:2.25rem 0 5.5rem}
       </div></div></section>
 
 <section id="contact"><div class="wrap contact">
-  <div class="contact-intro"><h2>Request a free call</h2><p>Tell us a little about your business and what's taking up your time. We usually reply within a day.</p><p>Prefer email? Write to <a href="mailto:contact@zero1co.com">contact@zero1co.com</a>.</p></div>
+  <div class="contact-intro"><h2>Request a free call</h2><p>Tell us a little about your business and what's taking up your time. We usually reply within a day.</p><p>Prefer email? Write to <a class="tap" href="mailto:contact@zero1co.com">contact@zero1co.com</a>.</p></div>
   <form id="contact-form" novalidate>
         <!-- Web3Forms access key (sends to contact@zero1co.com) -->
         <input type="hidden" name="access_key" value="57ed8e4d-d0b3-43bd-9b40-02a66d9e960d" />
@@ -443,7 +442,7 @@ footer{background:var(--ink);color:#B4BFCE;padding:2.25rem 0 5.5rem}
           <textarea id="message" name="message" required></textarea>
         </div>
         <div class="form-row">
-          <button type="submit" class="btn" id="send-btn">Send</button>
+          <button type="submit" class="btn" id="send-btn">Request a free call</button>
           <p id="form-status" role="status" aria-live="polite"></p>
         </div>
       </form>
@@ -477,7 +476,11 @@ footer{background:var(--ink);color:#B4BFCE;padding:2.25rem 0 5.5rem}
     let t = 0;
     if (reduceMotion) return;
     desk.classList.add('messy'); label();
-    t = setTimeout(() => { desk.classList.remove('messy'); label(); }, 1700);
+    const tidy = () => { t = setTimeout(() => { desk.classList.remove('messy'); label(); }, 1500); };
+    // Wait until most of the desk is on screen, so phone visitors see it happen
+    if (!('IntersectionObserver' in window)) return tidy();
+    const io = new IntersectionObserver((e) => { if (e[0].isIntersecting) { io.disconnect(); if (desk.classList.contains('messy')) tidy(); } }, { threshold: 0.8 });
+    io.observe(desk);
   })();
 
   // Industry ideas
@@ -538,7 +541,7 @@ footer{background:var(--ink);color:#B4BFCE;padding:2.25rem 0 5.5rem}
       add("My AC's blowing warm air. Can someone come out Tuesday?", 'msg u');
       add('Sorry about that! A repair visit is $79, credited toward the repair. Here\'s what\'s open Tuesday:', 'msg z');
       add('<span>8:00 AM</span><span class="on">9:00 AM</span><span>1:00 PM</span>', 'slots');
-      add('<b>Repair visit</b><div>Tue · 9:00 AM · Seminole Heights</div><div class="go done">Booked ✓</div>', 'card');
+      add('<b>Repair visit</b><div>Tue · 9:00 AM · Seminole Heights</div><div class="go done">Booked</div>', 'card');
       toast.classList.add('show');
     }
     if (reduceMotion) { finalState(); return; }
@@ -557,7 +560,7 @@ footer{background:var(--ink);color:#B4BFCE;padding:2.25rem 0 5.5rem}
         await wait(1500); s.children[1].classList.add('on');
         await wait(700); await typing(900);
         const c = add('<b>Repair visit</b><div>Tue · 9:00 AM · Seminole Heights</div><div class="go">Confirm</div>', 'card');
-        await wait(1600); const go = c.querySelector('.go'); go.textContent = 'Booked ✓'; go.classList.add('done');
+        await wait(1600); const go = c.querySelector('.go'); go.textContent = 'Booked'; go.classList.add('done');
         await wait(500); toast.classList.add('show');
         await wait(4500);
       }
@@ -582,14 +585,25 @@ footer{background:var(--ink);color:#B4BFCE;padding:2.25rem 0 5.5rem}
     status.className = kind || '';
   }
 
+  form.addEventListener('input', (e) => e.target.removeAttribute('aria-invalid'));
+
   form.addEventListener('submit', async (e) => {
     e.preventDefault();
 
     const name = form.elements.namedItem("name").value.trim();
     const email = form.elements.namedItem("email").value.trim();
     const message = form.elements.namedItem("message").value.trim();
-    if (!name || !message || !/^\S+@\S+\.\S+$/.test(email)) {
-      setStatus('Add your name, a valid email and a short message.', 'err');
+    const checks = [
+      ['name', !!name, 'your name'],
+      ['email', /^\S+@\S+\.\S+$/.test(email), 'a valid email'],
+      ['message', !!message, 'a short message'],
+    ];
+    checks.forEach(([id, ok]) => { const f = document.getElementById(id); if (ok) f.removeAttribute('aria-invalid'); else f.setAttribute('aria-invalid', 'true'); });
+    const missing = checks.filter((c) => !c[1]);
+    if (missing.length) {
+      const words = missing.map((c) => c[2]);
+      setStatus('Add ' + (words.length > 1 ? words.slice(0, -1).join(', ') + ' and ' : '') + words[words.length - 1] + '.', 'err');
+      document.getElementById(missing[0][0]).focus();
       return;
     }
 
@@ -611,7 +625,7 @@ footer{background:var(--ink);color:#B4BFCE;padding:2.25rem 0 5.5rem}
       setStatus('Your message wasn’t sent. Try again, or email contact@zero1co.com.', 'err');
     } finally {
       btn.disabled = false;
-      btn.textContent = 'Send';
+      btn.textContent = 'Request a free call';
     }
   });
 </script>
@@ -623,20 +637,32 @@ footer{background:var(--ink);color:#B4BFCE;padding:2.25rem 0 5.5rem}
   data-avatar="https://www.zero1co.com/z1-icon.svg"
   data-badge="AI"
   data-greeting="Hi! I'm Zorah, Zero1 Labs' AI assistant. Ask me what we do or whether we can help your business. I can also set up a free consult call for you."
-  data-hide-while=".hero-wrap"
   data-label="Ask Zorah"
   data-teaser="Wondering if AI could help your business? Ask me."
   data-teaser-delay="15"
   data-suggestions="What does Zero1 Labs do?|Can you help a business that misses calls?|Set up a free consult call"
   data-color="#0D121B"
   data-accent="#2563FF"
-  data-launcher-color="#2563FF"
+  data-launcher-color="#0D121B"
   data-ink="#0D121B"
   data-font="'Schibsted Grotesk'"
   data-heading-font="'Schibsted Grotesk'"
   data-support-email="contact@zero1co.com"
   data-privacy-url="https://www.zero1co.com/privacy.html#website-assistant"
   data-consent="Hi, I'm Zorah, Zero1 Labs' AI assistant. I can make mistakes, so double-check anything important. Chats are kept for 30 days and may be reviewed to improve answers. Please don't share passwords or payment details."></script>
+<script>
+  // Phones: icon-only chat button, and out of the way of the hero, the booking demo and the contact form
+  (function () {
+    const small = matchMedia('(max-width: 700px)');
+    if (small.matches) document.querySelector('script[data-key]').removeAttribute('data-label');
+    if (!('IntersectionObserver' in window)) return;
+    const on = new Set();
+    const apply = () => { const h = document.querySelector('[data-zorah]'); if (h) h.toggleAttribute('data-away', small.matches && on.size > 0); };
+    const io = new IntersectionObserver((es) => { es.forEach((e) => { if (e.isIntersecting) on.add(e.target); else on.delete(e.target); }); apply(); }, { rootMargin: '-80px 0px -40px 0px' });
+    document.querySelectorAll('.hero-wrap, .hero-demo, #contact').forEach((el) => io.observe(el));
+    addEventListener('load', apply); small.addEventListener('change', apply);
+  })();
+</script>
 
 </body>
 </html>
