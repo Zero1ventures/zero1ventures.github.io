@@ -1,0 +1,642 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="robots" content="noindex,nofollow" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content="Zero1 Labs | Boutique Applied AI Consultancy" />
+  <meta property="og:description" content="Practical AI and software to help businesses work better." />
+  <meta property="og:url" content="https://www.zero1co.com/" />
+  <meta property="og:image" content="https://www.zero1co.com/assets/zero1-home/workshop-laptop.jpg" />
+  <meta property="og:image:alt" content="Hands using a laptop at a workbench surrounded by tools" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <title>Zero1 Labs | Boutique Applied AI Consultancy</title>
+  <meta name="description" content="Zero1 Labs is a boutique applied AI consultancy helping businesses solve problems with AI assistants, automation and custom software." />
+  <link rel="icon" href="/z1-icon.svg" type="image/svg+xml" />
+  <link rel="preload" href="assets/schibsted-grotesk.woff2" as="font" type="font/woff2" crossorigin />
+  <style>
+/* Zero1 Labs, 2026-12 redesign.
+   Idea: busywork is paper. Slips use real office form colors (white, canary, pink, mint); brand blue marks what's handled.
+   Signature: the hero desk, where slips sort themselves. */
+@font-face{font-family:"Schibsted Grotesk";src:url("assets/schibsted-grotesk.woff2") format("woff2");font-weight:400 900;font-display:swap}
+@font-face{font-family:"Desk Hand";src:url("assets/hand.woff2") format("woff2");font-weight:400;font-display:swap}
+:root{color-scheme:light;
+  --ink:#0D121B;--muted:#4C586A;--desk:#E9EEF5;--line:#CBD5E2;--white:#fff;
+  --blue:#2563FF;--blue-dk:#1748D1;
+  --canary:#FFE680;--pink:#FFC4D2;--mint:#BDEBD2;--sky:#C9DDFF;
+  --font:"Schibsted Grotesk",system-ui,sans-serif;--hand:"Desk Hand","Segoe Print",cursive;
+  --gap:clamp(4.5rem,9vw,8.5rem)}
+*,*::before,*::after{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:84px;-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--white);color:var(--ink);font:400 1.0938rem/1.6 var(--font);-webkit-font-smoothing:antialiased}
+h1,h2,h3,h4,p,ul,ol,dl,dd,figure{margin:0}ul,ol{padding:0}
+img,svg{display:block;max-width:100%}
+a{color:var(--blue-dk);text-underline-offset:3px}a:hover{text-decoration-thickness:2px}
+:focus-visible{outline:3px solid var(--blue);outline-offset:3px;border-radius:3px}
+.wrap{width:min(1240px,100% - clamp(2.5rem,7vw,6rem));margin-inline:auto}
+section{padding:var(--gap) 0}
+h1{font-weight:800;font-size:clamp(3.4rem,7.6vw,7rem);line-height:.9;letter-spacing:-.055em}
+h2{font-weight:800;font-size:clamp(2.35rem,5vw,4.25rem);line-height:.98;letter-spacing:-.045em;text-wrap:balance}
+h3{font-weight:700;font-size:1.4rem;line-height:1.2;letter-spacing:-.02em}
+p{text-wrap:pretty}
+.lede{margin-top:1.4rem;font-size:clamp(1.13rem,1.5vw,1.3rem);line-height:1.5;color:var(--muted);max-width:40em}
+.note{color:var(--muted);font-size:1rem}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:52px;padding:.7rem 1.6rem;border:0;border-radius:8px;background:var(--blue);color:#fff;font:700 1.0625rem/1.2 var(--font);text-decoration:none;cursor:pointer;transition:background-color .15s}
+.btn:hover{background:var(--blue-dk);color:#fff}.btn:disabled{opacity:.6;cursor:wait}
+.btn-ink{background:var(--ink)}.btn-ink:hover{background:#26324A}
+.skip{position:absolute;left:-999px}.skip:focus{left:1rem;top:1rem;z-index:99;background:#fff;padding:.6rem 1rem}
+
+/* header */
+header{position:sticky;top:0;z-index:20;background:#fff;border-bottom:1px solid var(--line)}
+.header-inner{display:flex;align-items:center;justify-content:space-between;gap:1rem;min-height:72px}
+.logo{display:flex;align-items:center;gap:.7rem;color:var(--ink);text-decoration:none;font-weight:800;font-size:1.25rem;letter-spacing:-.03em}
+.logo-mark{width:38px;height:38px;border-radius:9px;background:var(--blue);color:#fff;display:flex;align-items:center;justify-content:center;font-weight:700;font-size:1.4rem;letter-spacing:-.05em}
+.logo-mark sup{font-size:.56em;line-height:1;position:relative;top:-.32em;margin-left:1px}
+nav ul{display:flex;align-items:center;gap:1.9rem;list-style:none}
+nav a:not(.btn){color:var(--ink);text-decoration:none;font-weight:500;font-size:1rem}nav a:not(.btn):hover{text-decoration:underline}
+header .btn{min-height:44px;padding:.5rem 1.1rem;font-size:1rem}
+.mobile-header-actions{display:none;align-items:center;gap:.5rem}
+.mobile-menu summary{list-style:none;cursor:pointer;min-height:44px;padding:0 .8rem;display:grid;place-items:center;font-weight:700;border:1.5px solid var(--ink);border-radius:8px}
+.mobile-menu summary::-webkit-details-marker{display:none}
+.mobile-menu-panel{position:absolute;top:100%;left:0;right:0;background:#fff;border-bottom:1px solid var(--line);padding:.4rem 1.25rem 1.2rem}
+.mobile-menu-panel a{display:flex;align-items:center;min-height:50px;color:var(--ink);text-decoration:none;font-weight:600;border-bottom:1px solid var(--line)}
+@media (max-width:940px){.header-inner>nav{display:none}.mobile-header-actions{display:flex}}
+@media (max-width:400px){.logo{font-size:1.08rem;gap:.5rem}.logo-mark{width:34px;height:34px}header .btn,.mobile-menu summary{padding-inline:.7rem;font-size:.9375rem}}
+
+/* hero: the desk */
+.hero-wrap{background:var(--desk);overflow:hidden}
+.hero{display:grid;grid-template-columns:minmax(0,.92fr) minmax(0,1.08fr);gap:clamp(2rem,4vw,4rem);align-items:center;padding:clamp(2.5rem,5vw,4.5rem) 0 clamp(3rem,5vw,5rem)}
+.hero h1 span{display:block}
+.hero .lede{max-width:28em}
+.hero-actions{display:flex;flex-wrap:wrap;align-items:center;gap:1rem 1.5rem;margin-top:2.1rem}
+.desk{position:relative;height:clamp(500px,45vw,600px)}
+.slip{--w:31.6%;position:absolute;left:calc(var(--c)*34.2%);top:calc(var(--r)*34.4%);width:var(--w);height:31.2%;padding:.95rem 1rem .8rem;background:var(--p,#fff);display:flex;flex-direction:column;justify-content:space-between;box-shadow:0 1px 0 rgba(13,18,27,.12),0 10px 18px -12px rgba(13,18,27,.45);transition:transform .75s cubic-bezier(.3,1.15,.45,1);transition-delay:calc(var(--i)*110ms)}
+.slip p{font:400 1.68rem/.98 var(--hand);letter-spacing:-.005em}
+.slip .job{display:block;margin-bottom:.4rem;font:600 .8125rem/1.3 var(--font);color:#3C4657}
+.slip .done{display:flex;align-items:center;gap:.5rem;font:700 .9375rem/1.2 var(--font);color:var(--ink);opacity:0;transition:opacity .3s;transition-delay:0s}
+.slip .done i{flex:none;width:24px;height:24px;border-radius:50%;background:var(--blue);display:grid;place-items:center}
+.slip .done svg{width:14px;height:14px}
+.desk.messy .slip{transform:translate(var(--x),var(--y)) rotate(var(--a))}
+.desk:not(.messy) .slip .done{opacity:1;transition-delay:calc(var(--i)*110ms + 620ms)}
+.canary{--p:var(--canary)}.pink{--p:var(--pink)}.mint{--p:var(--mint)}.blue{--p:var(--sky)}
+.slip.form{border-top:9px solid var(--blue)}
+.slip.pad{padding-top:1.45rem}
+.slip.pad::before{content:"";position:absolute;left:0;right:0;top:0;height:14px;background:rgba(13,18,27,.07)}
+.desk-foot{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:.5rem 1.25rem;margin-top:1.1rem}
+.desk-foot button{font:700 1rem/1.2 var(--font);color:var(--blue-dk);background:none;border:0;padding:.65rem 0;text-decoration:underline;text-underline-offset:4px;cursor:pointer}
+@media (max-width:1280px){.slip{padding:.85rem .85rem .7rem}.slip p{font-size:1.5rem}}
+@media (max-width:1120px){.hero{grid-template-columns:1fr;padding-top:2.25rem}.desk{height:520px}.slip p{font-size:1.7rem}}
+@media (max-width:620px){
+  .desk{height:400px}
+  .slip{--w:48%;left:calc(var(--mc)*52%);top:calc(var(--mr)*51.5%);height:48%}
+  .slip.lg{display:none}
+  .desk.messy .slip{transform:translate(var(--mx),var(--my)) rotate(var(--a))}
+  .slip p{font-size:1.75rem}
+}
+
+/* offers */
+.meet{display:grid;grid-template-columns:5fr 7fr;gap:2.5rem clamp(2.5rem,6vw,6rem);align-items:center;margin:clamp(3rem,6vw,5rem) 0 0;padding:clamp(1.75rem,4vw,3.25rem);background:var(--desk);border-radius:10px}
+.meet h3{font-size:clamp(1.8rem,3vw,2.5rem);font-weight:800;letter-spacing:-.035em}
+.meet p{margin-top:.8rem;color:var(--muted)}
+.meet svg{width:100%;height:auto}
+.meet text{font:700 19px var(--font);fill:var(--ink)}
+.offers{list-style:none}
+.offers>li{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,6fr);gap:2rem clamp(2.5rem,7vw,7rem);align-items:center;padding:clamp(3rem,6vw,5.5rem) 0;border-bottom:1px solid var(--line)}
+.offers>li:last-child{border-bottom:0;padding-bottom:0}
+.offers h3{font-size:clamp(1.9rem,3.2vw,2.8rem);font-weight:800;letter-spacing:-.04em;line-height:1.02}
+.offers h4{margin-top:.7rem;font-weight:600;font-size:1.2rem;line-height:1.35}
+.offers .txt>p{margin-top:.9rem;color:var(--muted)}
+.offers .txt ul{margin-top:1.1rem;list-style:none}
+.offers .txt li{position:relative;padding:.35rem 0 .35rem 1.75rem}
+.offers .txt li::before{content:"";position:absolute;left:0;top:.72rem;width:15px;height:8px;border:solid var(--blue);border-width:0 0 3px 3px;transform:rotate(-45deg) scale(.85)}
+.offers .txt .fit{margin-top:1.2rem;color:var(--ink);font-weight:600}
+.scene{background:var(--p,var(--desk));padding:clamp(1.25rem,3.4vw,2.75rem);border-radius:10px;min-height:340px;display:grid;align-content:center;gap:.9rem}
+.ui{background:#fff;border-radius:8px;padding:1.1rem 1.2rem;font-size:.9688rem;line-height:1.45;box-shadow:0 1px 0 rgba(13,18,27,.1),0 14px 24px -18px rgba(13,18,27,.5)}
+.ui b{font-weight:700}.ui small{display:block;font-size:.875rem;color:var(--muted)}
+.mail-h{display:flex;gap:.7rem;align-items:center;padding-bottom:.8rem;border-bottom:1px solid var(--line)}
+.mail-h .av{flex:none;width:34px;height:34px;border-radius:8px;background:var(--blue);color:#fff;display:grid;place-items:center;font-weight:700}
+.kv{display:grid;grid-template-columns:4.2rem 1fr;gap:.25rem .8rem;margin-top:.8rem}.kv dt{color:var(--muted)}.kv dd{font-weight:600}
+.row{display:grid;grid-template-columns:1fr auto;align-items:center;gap:.8rem;padding:.65rem 0;border-top:1px solid var(--line)}.row:first-child{border-top:0;padding-top:0}.row:last-child{padding-bottom:0}
+.pill{font-weight:700;font-size:.875rem;padding:.2rem .65rem;border-radius:4px;background:var(--sky)}.pill.sc{background:var(--mint)}.pill.ct{background:var(--canary)}
+.ui.q{background:var(--ink);color:#fff;margin-left:14%}.ui.a{margin-right:8%}
+.src{display:inline-block;margin-top:.7rem;font-weight:700;font-size:.875rem;background:var(--desk);border-radius:4px;padding:.25rem .6rem}
+.plan{counter-reset:p;list-style:none}.plan li{counter-increment:p;display:grid;grid-template-columns:2.1rem 1fr auto;gap:.2rem .6rem;align-items:baseline;padding:.75rem 0;border-top:1px solid var(--line)}.plan li:first-child{border-top:0;padding-top:0}.plan li:last-child{padding-bottom:0}
+.plan li::before{content:counter(p);font-weight:800;font-size:1.5rem;letter-spacing:-.04em;color:var(--blue)}
+.board{display:grid;grid-template-columns:repeat(3,1fr);gap:.7rem}.board>div>b{display:block;margin-bottom:.5rem;font-size:.9375rem}
+.job-c{background:#fff;border-radius:6px;padding:.65rem .7rem;font-size:.9063rem;line-height:1.35;margin-bottom:.5rem;box-shadow:0 1px 0 rgba(13,18,27,.12)}
+@media (min-width:901px){.offers>li:nth-child(even) .scene{order:-1}}
+@media (max-width:900px){.meet,.offers>li{grid-template-columns:minmax(0,1fr)}.scene{min-height:0}}
+@media (max-width:480px){.board{grid-template-columns:1fr 1fr}.board>div:last-child{display:none}}
+
+/* approach */
+#approach{padding:0;background:var(--ink);color:#fff}
+.approach-layout{display:grid;grid-template-columns:1.15fr 1fr;align-items:stretch}
+.approach-image img{width:100%;height:100%;min-height:420px;object-fit:cover}
+.approach-copy{align-self:center;padding:clamp(3rem,6vw,6.5rem) clamp(1.25rem,6vw,6.5rem)}
+.approach-copy p{margin-top:1.4rem;color:#C4CEDD;font-size:1.2rem;line-height:1.5;max-width:30em}
+.approach-copy a{display:inline-block;margin-top:1.6rem;color:#fff;font-weight:700}
+@media (max-width:900px){.approach-layout{grid-template-columns:1fr}.approach-image img{min-height:0;height:auto}}
+
+/* ideas */
+.chips{display:flex;flex-wrap:wrap;gap:.5rem;margin:2.2rem 0 1.6rem}
+.chips button{font:600 1rem/1.2 var(--font);color:var(--ink);background:#fff;border:1.5px solid #8693A6;border-radius:8px;min-height:46px;padding:.5rem 1.05rem;cursor:pointer}
+.chips button:hover{border-color:var(--ink)}.chips button[aria-pressed=true]{background:var(--ink);border-color:var(--ink);color:#fff}
+.ideas{list-style:none;display:grid;grid-template-columns:repeat(4,1fr);gap:1.1rem}
+.ideas li{background:var(--p);padding:2rem 1.3rem 1.4rem;min-height:250px;display:flex;flex-direction:column;justify-content:space-between;gap:1.2rem;position:relative;box-shadow:0 1px 0 rgba(13,18,27,.12),0 10px 18px -14px rgba(13,18,27,.45)}
+.ideas li::before{content:"";position:absolute;inset:0 0 auto;height:14px;background:rgba(13,18,27,.07)}
+.ideas b{font:400 2.1rem/.98 var(--hand)}
+.ideas span{font-weight:500;line-height:1.45}
+.ideas-cta{display:flex;flex-wrap:wrap;align-items:center;gap:1rem 1.4rem;margin-top:2.2rem;color:var(--muted)}
+@media (max-width:1000px){.ideas{grid-template-columns:1fr 1fr}.ideas li{min-height:215px}}
+@media (max-width:520px){.ideas{grid-template-columns:1fr;gap:.7rem}.ideas li{min-height:0}}
+
+/* work */
+#work{background:var(--desk)}
+.bay{display:grid;grid-template-columns:minmax(0,1fr) 380px;gap:clamp(2rem,6vw,6rem);align-items:center;margin-top:clamp(2rem,4vw,3rem);background:var(--canary);border-radius:10px;padding:clamp(1.75rem,5vw,4.5rem)}
+.bay h3,.ask h3{font-size:clamp(1.9rem,3.4vw,3rem);font-weight:800;letter-spacing:-.04em;line-height:1}
+.bay p{margin-top:1rem;max-width:32em}.bay .btn{margin-top:1.8rem}
+.hero-demo{position:relative;padding-bottom:2.5rem}
+.phone{background:#F3F6FB;border-radius:26px;overflow:hidden;border:9px solid var(--ink);font-size:.9375rem;line-height:1.42}
+.phone-top{display:flex;align-items:center;gap:.7rem;background:var(--ink);color:#fff;padding:.35rem .8rem .8rem}
+.phone-top .av{width:34px;height:34px;border-radius:8px;background:#B8470C;display:grid;place-items:center;font-weight:700}
+.phone-top small{display:block;color:#B4BFCE;font-size:.8125rem}.ai-badge{margin-left:auto;font-weight:700;font-size:.8125rem;border:1px solid #6B778A;border-radius:4px;padding:.1rem .4rem}
+.chat{height:400px;padding:.9rem;display:flex;flex-direction:column;gap:.6rem;justify-content:flex-end;overflow:hidden}
+.msg{max-width:86%;padding:.55rem .8rem;border-radius:14px;animation:pop .3s ease-out both}
+.msg.u{align-self:flex-end;background:var(--blue);color:#fff;border-bottom-right-radius:4px}.msg.z{align-self:flex-start;background:#fff;border:1px solid var(--line);border-bottom-left-radius:4px}
+.typing{align-self:flex-start;background:#fff;border:1px solid var(--line);border-radius:14px;padding:.75rem .85rem;display:flex;gap:4px}.typing i{width:6px;height:6px;border-radius:50%;background:#8693A6;animation:blink 1s infinite}.typing i:nth-child(2){animation-delay:.15s}.typing i:nth-child(3){animation-delay:.3s}
+.slots{display:flex;flex-wrap:wrap;gap:.4rem;animation:pop .3s ease-out both}.slots span{border:1.5px solid var(--blue);color:var(--blue-dk);background:#fff;font-weight:700;padding:.35rem .7rem;border-radius:6px;font-size:.875rem}.slots span.on{background:var(--blue);color:#fff}
+.card{background:#fff;border:1px solid var(--line);border-radius:10px;padding:.8rem;animation:pop .3s ease-out both}.card div{color:var(--muted)}.card .go{margin-top:.6rem;background:var(--blue);color:#fff;text-align:center;border-radius:6px;padding:.5rem;font-weight:700}.card .go.done{background:#0F7350}
+.toast{position:absolute;left:-46px;bottom:0;width:270px;background:#fff;padding:.85rem 1rem;border-top:8px solid var(--blue);font-size:.9375rem;line-height:1.35;box-shadow:0 1px 0 rgba(13,18,27,.15),0 14px 22px -12px rgba(13,18,27,.5);opacity:0;transform:translateY(10px) rotate(-2deg);transition:opacity .35s,transform .35s}.toast.show{opacity:1;transform:rotate(-2deg)}.toast b,.toast small{display:block}.toast small{color:var(--muted)}
+@keyframes pop{from{opacity:0;transform:translateY(7px)}}@keyframes blink{0%,80%,100%{opacity:.3}40%{opacity:1}}
+.ask{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:1.5rem 3rem;align-items:center;margin-top:1.25rem;background:#fff;border-radius:10px;padding:clamp(1.75rem,4vw,3.25rem) clamp(1.75rem,5vw,4.5rem)}
+.ask p{margin-top:.8rem;color:var(--muted);max-width:44em}
+.built-head{margin:clamp(3.5rem,7vw,6rem) 0 1.75rem}.built-head p{margin-top:1rem;color:var(--muted);max-width:44em}
+.built-head h3{font-size:clamp(2rem,4vw,3.25rem);font-weight:800;letter-spacing:-.04em;line-height:1}
+.project{background:#16384A;color:#fff;border-radius:10px;padding:clamp(1.75rem,5vw,4.5rem);overflow:hidden}
+.project-top{display:grid;grid-template-columns:1.15fr 1fr;gap:clamp(2rem,5vw,4.5rem);align-items:center}
+.project-name{display:flex;align-items:center;gap:1rem;font-weight:800;font-size:clamp(2.3rem,4.4vw,3.5rem);letter-spacing:-.04em;line-height:1}.project-name img{width:56px;height:56px;border-radius:13px}
+.project-lede{margin-top:1.2rem;font-weight:600;font-size:clamp(1.3rem,2vw,1.6rem)}.project-made,.project-body{color:#C3D5DF}.project-made{font-size:1rem}.project-body{margin-top:1rem;max-width:34em}
+.stores{display:flex;flex-wrap:wrap;align-items:center;gap:.8rem 1.2rem;margin-top:1.8rem}.stores img{height:46px;width:auto}.stores .site-link{color:#fff;font-weight:700}
+.project-shot img{width:100%;max-width:410px;margin-inline:auto;height:auto}
+.project-facts{list-style:none;display:grid;grid-template-columns:repeat(4,1fr);gap:1.5rem;margin-top:clamp(2rem,4vw,3.5rem);padding-top:1.5rem;border-top:1px solid #3F6072}.project-facts span{display:block}.project-facts span:first-child{color:#C3D5DF;font-size:.9375rem}.project-facts span+span{font-weight:600}
+@media (max-width:900px){.bay{grid-template-columns:1fr}.hero-demo{width:100%;max-width:360px;margin-inline:auto}.toast{left:-12px}.ask,.project-top{grid-template-columns:1fr}.project-facts{grid-template-columns:1fr 1fr}}
+
+/* process */
+.steps{list-style:none;display:grid;grid-template-columns:repeat(4,1fr);margin-top:clamp(2.2rem,4.5vw,3.75rem);counter-reset:s}
+.steps li{counter-increment:s;position:relative;padding-right:2.25rem}
+.steps li::before{content:counter(s);display:grid;place-items:center;width:60px;height:60px;border-radius:50%;background:var(--blue);color:#fff;font-weight:800;font-size:1.6rem;margin-bottom:1.3rem;position:relative;z-index:1}
+.steps li::after{content:"";position:absolute;left:60px;right:0;top:28px;height:4px;background:var(--sky)}.steps li:last-child::after{display:none}
+.steps p{margin-top:.5rem;color:var(--muted)}
+#process .note{margin-top:2.5rem}
+@media (max-width:900px){.steps{grid-template-columns:1fr}.steps li{display:grid;grid-template-columns:60px 1fr;column-gap:1.2rem;padding:0 0 2rem}.steps li::before{grid-row:span 2;margin:0}.steps li::after{left:28px;right:auto;top:60px;bottom:0;width:4px;height:auto}.steps li:last-child{padding-bottom:0}}
+#about{padding-top:0}
+.about{display:grid;grid-template-columns:5fr 6fr;gap:1.75rem clamp(2.5rem,7vw,7rem);border-top:1px solid var(--line);padding-top:var(--gap)}
+.about p{font-size:1.15rem}.about p+p{margin-top:1.1rem}
+@media (max-width:900px){.about{grid-template-columns:1fr}}
+
+/* contact: a call-request form */
+#contact{background:var(--blue);color:#fff}
+.contact{display:grid;grid-template-columns:5fr 6fr;gap:2.5rem clamp(2.5rem,7vw,7rem);align-items:start}
+.contact-intro p{margin-top:1.3rem;font-size:1.2rem;line-height:1.5;max-width:26em}.contact-intro a{color:#fff;font-weight:700}
+#contact :focus-visible{outline-color:#fff}
+form{background:#fff;color:var(--ink);border-top:14px solid var(--canary);padding:clamp(1.4rem,3.2vw,2.5rem);display:grid;gap:1.15rem;box-shadow:0 26px 40px -30px rgba(13,18,27,.8)}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:1.15rem}.field{display:grid;gap:.4rem}label{font-weight:700;font-size:1rem}
+input,textarea{width:100%;font:400 1.0625rem/1.5 var(--font);color:var(--ink);background:#fff;border:1.5px solid #8693A6;border-radius:6px;padding:.75rem .85rem}
+#contact input:focus,#contact textarea:focus{outline:3px solid var(--sky);border-color:var(--blue)}
+textarea{min-height:130px;resize:vertical}.hp{position:absolute;left:-9999px}
+#contact form .btn:focus-visible{outline-color:var(--blue)}
+.form-row{display:flex;flex-wrap:wrap;align-items:center;gap:1rem}#form-status.ok{font-weight:700}#form-status.err{color:#B42318;font-weight:600}
+@media (max-width:900px){.contact{grid-template-columns:1fr}}@media (max-width:520px){.two{grid-template-columns:1fr}}
+footer{background:var(--ink);color:#B4BFCE;padding:2.25rem 0 5.5rem}
+.footer-inner{display:flex;flex-wrap:wrap;justify-content:space-between;gap:1rem 2rem}.footer-links{display:flex;flex-wrap:wrap;gap:.5rem 1.6rem}footer a{color:#fff}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important;animation:none!important}}
+</style>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header>
+  <div class="wrap header-inner">
+    <a href="#" class="logo" aria-label="Zero1 Labs home">
+      <span class="logo-mark" aria-hidden="true">Z<sup>1</sup></span>
+      Zero1 Labs
+    </a>
+    <nav aria-label="Main">
+      <ul>
+        <li class="hide-sm"><a href="#services">Services</a></li>
+        <li class="hide-sm"><a href="#ideas">Ideas</a></li>
+        <li class="hide-sm"><a href="#work">Work</a></li>
+        <li class="hide-sm"><a href="#process">How it works</a></li>
+        <li class="hide-sm"><a href="#about">About</a></li>
+        <li><a href="#contact" class="btn">Request a call</a></li>
+      </ul>
+    </nav>
+    <div class="mobile-header-actions">
+      <a href="#contact" class="btn">Request a call</a>
+      <details class="mobile-menu">
+        <summary aria-label="Open navigation menu">Menu</summary>
+        <div class="mobile-menu-panel" aria-label="Mobile navigation">
+          <a href="#services">Services</a>
+          <a href="#ideas">Ideas</a>
+          <a href="#work">Work</a>
+          <a href="#process">How it works</a>
+          <a href="#about">About</a>
+        </div>
+      </details>
+    </div>
+  </div>
+</header>
+<main id="main">
+<div class="hero-wrap"><div class="wrap hero">
+  <div>
+    <h1><span>Less busywork.</span> <span>More business.</span></h1>
+    <p class="lede">We use AI and custom software to simplify everyday work, respond to customers faster, and give you more time for what matters.</p>
+    <div class="hero-actions"><a href="#contact" class="btn">Request a free call</a><span>or <a href="#work" data-open-zorah>try our AI assistant</a></span></div>
+  </div>
+  <div>
+    <ul class="desk" id="desk" style="list-style:none" aria-label="Examples of everyday busywork and how it gets handled">
+<li class="slip canary pad" style="--i:0;--c:0;--r:0;--x:14%;--y:12%;--a:-11deg;--mc:0;--mr:0;--mx:30%;--my:24%"><div><span class="job">Sticky note</span><p>Call Dev back re: tune-up!!</p></div><span class="done"><i><svg viewBox="0 0 14 14" fill="none" stroke="#fff" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M2.5 7.5 5.7 10.5 11.5 4"/></svg></i>Lead saved, alert sent</span></li>
+<li class="slip " style="--i:1;--c:1;--r:0;--x:10%;--y:30%;--a:7deg;--mc:1;--mr:0;--mx:-26%;--my:30%"><div><span class="job">Website, 9:40 PM</span><p>Do you service Riverview?</p></div><span class="done"><i><svg viewBox="0 0 14 14" fill="none" stroke="#fff" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M2.5 7.5 5.7 10.5 11.5 4"/></svg></i>Answered in chat</span></li>
+<li class="slip pink pad" style="--i:2;--c:2;--r:0;--x:-20%;--y:8%;--a:13deg;--mc:0;--mr:1;--mx:38%;--my:-34%"><div><span class="job">Sticky note</span><p>Lauren's quote. Did she ever reply?</p></div><span class="done"><i><svg viewBox="0 0 14 14" fill="none" stroke="#fff" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M2.5 7.5 5.7 10.5 11.5 4"/></svg></i>Check-in drafted</span></li>
+<li class="slip mint pad lg" style="--i:3;--c:0;--r:1;--x:34%;--y:-10%;--a:9deg"><div><span class="job">To do</span><p>Retype Friday's job sheets</p></div><span class="done"><i><svg viewBox="0 0 14 14" fill="none" stroke="#fff" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M2.5 7.5 5.7 10.5 11.5 4"/></svg></i>Automated</span></li>
+<li class="slip form" style="--i:4;--c:1;--r:1;--x:-12%;--y:16%;--a:-6deg;--mc:1;--mr:1;--mx:-34%;--my:-26%"><div><span class="job">Appointment</span><p>Maria: Tuesday at 9 or 1?</p></div><span class="done"><i><svg viewBox="0 0 14 14" fill="none" stroke="#fff" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M2.5 7.5 5.7 10.5 11.5 4"/></svg></i>Request sent to you</span></li>
+<li class="slip canary pad lg" style="--i:5;--c:2;--r:1;--x:-26%;--y:-6%;--a:-14deg"><div><span class="job">Staff question</span><p>What's our refund policy again?</p></div><span class="done"><i><svg viewBox="0 0 14 14" fill="none" stroke="#fff" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M2.5 7.5 5.7 10.5 11.5 4"/></svg></i>Found in your policies</span></li>
+<li class="slip pink pad lg" style="--i:6;--c:0;--r:2;--x:6%;--y:-18%;--a:-8deg"><div><span class="job">Website, 7:15 AM</span><p>What are your hours? (5th time today)</p></div><span class="done"><i><svg viewBox="0 0 14 14" fill="none" stroke="#fff" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M2.5 7.5 5.7 10.5 11.5 4"/></svg></i>Answered in chat</span></li>
+<li class="slip  lg" style="--i:7;--c:1;--r:2;--x:22%;--y:-30%;--a:11deg"><div><span class="job">To do</span><p>Weekly report, due Friday</p></div><span class="done"><i><svg viewBox="0 0 14 14" fill="none" stroke="#fff" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M2.5 7.5 5.7 10.5 11.5 4"/></svg></i>Drafted for your review</span></li>
+<li class="slip blue pad lg" style="--i:8;--c:2;--r:2;--x:-12%;--y:-12%;--a:-5deg"><div><span class="job">Napkin</span><p>New app idea!! Call someone</p></div><span class="done"><i><svg viewBox="0 0 14 14" fill="none" stroke="#fff" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M2.5 7.5 5.7 10.5 11.5 4"/></svg></i>Let's talk</span></li>
+</ul>
+    <div class="desk-foot"><button type="button" id="desk-btn">Mess up the desk</button><span class="note">Examples, not real customers</span></div>
+  </div>
+</div></div>
+
+<section id="services"><div class="wrap">
+  <h2>Technology that works for your business</h2>
+  <p class="lede">New technology should make your work easier. We help you find practical ways to use AI and software, so you can spend less time on routine tasks and more time on what matters to your business.</p>
+  <div class="meet"><div><h3>Meet Zorah</h3><p>Zorah is Zero1’s AI platform, built to help businesses connect their information and workflows with the people who need them. It powers our customer-facing AI assistants and supports tools for your team.</p></div><svg viewBox="0 0 620 300" role="img" aria-label="Zorah connects your business, knowledge, team and customers">
+<g fill="none" stroke="#2563FF" stroke-width="4"><path d="M190 65H250V150H310M190 235H250V150M430 65H370V150H310M430 235H370V150"/></g>
+<g stroke="none"><rect x="6" y="28" width="186" height="74" fill="#FFE680"/><rect x="6" y="198" width="186" height="74" fill="#BDEBD2"/><rect x="428" y="28" width="186" height="74" fill="#FFC4D2"/><rect x="428" y="198" width="186" height="74" fill="#fff"/><rect x="248" y="88" width="124" height="124" rx="22" fill="#2563FF"/></g>
+<g text-anchor="middle"><text x="99" y="71">Your business</text><text x="99" y="241">Your team</text><text x="521" y="71">Your knowledge</text><text x="521" y="241">Your customers</text><text x="310" y="158" style="fill:#fff;font-size:26px;font-weight:800">Zorah</text></g></svg></div>
+  <ul class="offers">
+<li><div class="txt">
+          <h3>Zorah Response</h3>
+          <h4>An assistant that answers customers and books the work</h4>
+          <p>Zorah answers questions on your website day and night, from your own services, prices and policies.</p>
+          <ul>
+            <li>Captures leads and emails you right away</li>
+            <li>Books appointments or takes requests, based on your workflow</li>
+            <li>Hands off to your team when it should</li>
+          </ul>
+          <p class="fit">Good for: businesses that miss calls or answer the same questions all day.</p>
+        </div><div class="scene canary" aria-hidden="true"><div class="ui"><div class="mail-h"><span class="av">Z</span><span><b>New booking: Maria G., AC repair</b><small>Zorah Leads, just now</small></span></div>
+<dl class="kv"><dt>When</dt><dd>Tue, 9:00 AM</dd><dt>Phone</dt><dd>(813) 555-0142</dd><dt>Where</dt><dd>Seminole Heights, 33603</dd><dt>Note</dt><dd>Blowing warm air since Sunday</dd></dl></div>
+<div class="ui"><div class="row"><span><b>Dev P., tune-up</b><small>Yesterday, website form</small></span><span class="pill sc">Booked</span></div><div class="row"><span><b>Lauren K., new system quote</b><small>Monday, callback request</small></span><span class="pill ct">Called</span></div></div></div></li>
+<li><div class="txt">
+          <h3>Zorah Knowledge</h3>
+          <h4>A custom AI that knows your business</h4>
+          <p>An assistant built on your documents, procedures and FAQs, for your staff, your customers, or both.</p>
+          <ul>
+            <li>Answers grounded in your material</li>
+            <li>New hires find answers without asking around</li>
+            <li>Your data stays separate from every other client</li>
+          </ul>
+          <p class="fit">Good for: teams with knowledge stuck in people's heads or scattered files.</p>
+        </div><div class="scene mint" aria-hidden="true"><div class="ui q">Do we refund the deposit if a client cancels a week out?</div><div class="ui a">Yes. Deposits are fully refundable up to 72 hours before the appointment. After that, they apply to a rescheduled visit.<br><span class="src">From: Policies, Deposits</span></div></div></li>
+<li><div class="txt">
+          <h3>AI Business Review</h3>
+          <h4>Find where AI saves you time and money</h4>
+          <p>We look at how your business runs, from first contact to invoice, and show you what to automate first.</p>
+          <ul>
+            <li>A clear, prioritized plan, not a pile of buzzwords</li>
+            <li>We automate the repetitive tasks we find</li>
+            <li>Honest advice on what isn't worth it yet</li>
+          </ul>
+          <p class="fit">Good for: owners who know AI could help but don't know where to start.</p>
+        </div><div class="scene pink" aria-hidden="true"><div class="ui"><div class="mail-h"><span><b>What to automate first</b><small>Example plan for a service business</small></span></div>
+<ol class="plan" style="margin-top:.9rem"><li><span><b>Answer website questions</b><small>Same ten questions, every day</small></span><span class="pill sc">Do now</span></li><li><span><b>Follow up on open estimates</b><small>Nobody owns it today</small></span><span class="pill">Next</span></li><li><span><b>Automatic job pricing</b><small>Too many exceptions to trust yet</small></span><span class="pill ct">Not yet</span></li></ol></div></div></li>
+<li><div class="txt">
+          <h3>Software development</h3>
+          <h4>Apps and tools built for how you work</h4>
+          <p>Mobile apps, web apps, dashboards and integrations, designed, built and launched by our team.</p>
+          <ul>
+            <li>iPhone, Android and web</li>
+            <li>Connects to the tools you already use</li>
+            <li>We stay on for fixes and new features</li>
+          </ul>
+          <p class="fit">Good for: an idea, or a process, that off-the-shelf software doesn't fit.</p>
+        </div><div class="scene" style="--p:var(--sky)" aria-hidden="true"><div class="board"><div><b>To schedule</b><div class="job-c"><b>Oak St.</b><br>Panel swap</div><div class="job-c"><b>Bay Ave.</b><br>New outlets</div></div><div><b>Today</b><div class="job-c"><b>Palm Dr.</b><br>Rewire, 8 AM</div><div class="job-c"><b>Kings Rd.</b><br>Inspection, 1 PM</div><div class="job-c"><b>5th St.</b><br>Lighting, 3 PM</div></div><div><b>Invoiced</b><div class="job-c"><b>Lake Blvd.</b><br>EV charger</div></div></div></div></li>
+  </ul>
+  <p class="note" style="margin-top:2rem">Examples with made-up customers.</p>
+</div></section>
+
+<section id="approach"><div class="approach-layout">
+  <div class="approach-image"><img src="assets/workshop.webp" alt="Hands using a laptop at a workbench surrounded by tools" width="1500" height="933" loading="lazy"></div>
+  <div class="approach-copy"><h2>Practical AI starts with your business.</h2><p>We get to know how your business works, find opportunities worth pursuing, and build a solution around the people who will use it.</p><a href="#process">See how we work</a></div>
+</div></section>
+
+<section id="ideas"><div class="wrap">
+  <h2>What could AI do for your business?</h2>
+  <p class="lede">Pick your industry for a few ideas we can set up.</p>
+  <div class="chips" role="group" aria-label="Industry">
+        <button type="button" data-ind="home" aria-pressed="true">Home services</button>
+        <button type="button" data-ind="health" aria-pressed="false">Health &amp; wellness</button>
+        <button type="button" data-ind="pro" aria-pressed="false">Professional services</button>
+        <button type="button" data-ind="retail" aria-pressed="false">Retail &amp; restaurants</button>
+        <button type="button" data-ind="creative" aria-pressed="false">Marketing &amp; creative</button>
+      </div>
+  <ul class="ideas" id="ideas-list" aria-live="polite"></ul>
+  <div class="ideas-cta"><a href="#contact" class="btn">Talk through your ideas</a><span>Free call, no pressure.</span></div>
+</div></section>
+
+<section id="work"><div class="wrap">
+  <h2>See it working</h2>
+  <article class="bay"><div><h3>Bayline Heating &amp; Air</h3><p>A made-up Tampa Bay HVAC company where Zorah answers questions, checks the service area and books a visit on a real calendar.</p><a class="btn btn-ink" href="/demos/zorah-booking/">Try the booking demo</a></div>
+    <div class="hero-demo"><div class="phone" role="img" aria-label="Example: an AI assistant answers a customer and books a repair visit for Tuesday at 9 AM, and the owner gets a new booking alert.">
+        <div class="phone-top" aria-hidden="true">
+          <span class="av">B</span>
+          <span><b>Bayline Assistant</b><small>Usually replies instantly</small></span>
+          <span class="ai-badge">AI</span>
+        </div>
+        <div class="chat" id="demo-chat" aria-hidden="true"></div>
+      </div>
+      
+      <div class="toast" id="demo-toast" aria-hidden="true"><b>New booking</b>Repair visit, Tue 9:00 AM<small>Sent to your inbox just now</small></div></div></article>
+  <article class="ask"><div><h3>Ask Zorah about Zero1 Labs</h3><p>The chat button in the corner is Zorah, our AI assistant. Ask it anything about us, or have it set up your free consult call right in the chat. It's the same thing we set up for clients, with their information.</p></div><a href="#contact" class="btn" data-open-zorah>Start a chat</a></article>
+  <div class="built-head"><h3>From idea to app stores: meet HeyCrew</h3><p>HeyCrew is our own consumer app, live on the App Store and Google Play. It's the same team and process we bring to custom software for clients.</p></div>
+  <article class="project">
+        <div class="project-top">
+          <div>
+            <div class="project-name"><img src="https://heycrewapp.com/images/logo-96.png" alt="" width="56" height="56" />HeyCrew</div>
+            <p class="project-lede">Everyone in. No chaos.</p>
+            <p class="project-made">Group trip and event planner · Built by Zero1 Labs</p>
+            <p class="project-body">An app for planning trips and events with friends. Members mark when they're free, save and vote on ideas, settle decisions with live polls, and turn the winners into a day-by-day itinerary with one chat per event.</p>
+            <div class="stores">
+              <a href="https://apps.apple.com/us/app/heycrew-group-event-planner/id6777246695" target="_blank" rel="noopener"><img src="https://heycrewapp.com/images/apple_app_store.svg" alt="Download on the App Store" /></a>
+              <a href="https://play.google.com/store/apps/details?id=com.zero1.heycrew" target="_blank" rel="noopener"><img src="https://heycrewapp.com/images/google_play_store.png" alt="Get it on Google Play" /></a>
+              <a class="site-link" href="https://www.heycrewapp.com" target="_blank" rel="noopener">heycrewapp.com</a>
+            </div>
+          </div>
+          <div class="project-shot">
+            <img src="https://heycrewapp.com/images/phone-3d-560.webp" alt="HeyCrew on a phone, showing the plan for a Miami Beach weekend" loading="lazy" />
+          </div>
+        </div>
+        <ul class="project-facts">
+          <li><span>What we did</span><span>Product design, app, backend, AI help assistant, launch</span></li>
+          <li><span>Built with</span><span>Flutter, Supabase, RevenueCat</span></li>
+          <li><span>Platforms</span><span>iPhone and Android</span></li>
+          <li><span>Status</span><span>Live on the App Store and Google Play</span></li>
+        </ul>
+      </article>
+</div></section>
+
+<section id="process"><div class="wrap">
+  <h2>How it works</h2>
+  <ol class="steps">
+        <li>
+          <h3>Free call</h3>
+          <p>Tell us how your business runs and where time goes. We'll say honestly whether we can help.</p>
+        </li>
+        <li>
+          <h3>Plan and price</h3>
+          <p>We recommend a starting point and give you a clear price before any work begins.</p>
+        </li>
+        <li>
+          <h3>Build</h3>
+          <p>We set it up with your information and test it with you before your customers see it.</p>
+        </li>
+        <li>
+          <h3>Run and improve</h3>
+          <p>We watch how it performs, fix what's missing and report back on what it's doing for you.</p>
+        </li>
+      </ol>
+  <p class="note">Every business is different, so we price after the first call rather than guess here.</p>
+</div></section>
+
+<section id="about"><div class="wrap about"><h2>Small team, <span style="white-space:nowrap">hands-on</span> approach</h2><div>
+        <p>Zero1 Labs is a Florida-based boutique applied AI consultancy, with roots in Tampa Bay. We've shipped our own apps and run our own AI platform, so we build with tools we use every day.</p>
+        <p>You work directly with the people building your project, and you can reach us when something needs attention.</p>
+        <p>We start by listening to how your business works and where you need help. Then we agree on a practical plan, build around your existing workflow, and test it with you before your customers use it.</p>
+      </div></div></section>
+
+<section id="contact"><div class="wrap contact">
+  <div class="contact-intro"><h2>Request a free call</h2><p>Tell us a little about your business and what's taking up your time. We usually reply within a day.</p><p>Prefer email? Write to <a href="mailto:contact@zero1co.com">contact@zero1co.com</a>.</p></div>
+  <form id="contact-form" novalidate>
+        <!-- Web3Forms access key (sends to contact@zero1co.com) -->
+        <input type="hidden" name="access_key" value="57ed8e4d-d0b3-43bd-9b40-02a66d9e960d" />
+        <input type="hidden" name="subject" value="New call request from zero1co.com" />
+        <input type="hidden" name="from_name" value="Zero1 Labs website" />
+        <input type="checkbox" name="botcheck" class="hp" tabindex="-1" autocomplete="off" aria-hidden="true" />
+
+        <div class="two"><div class="field">
+          <label for="name">Name</label>
+          <input id="name" name="name" type="text" autocomplete="name" required />
+        </div><div class="field">
+          <label for="business">Business (optional)</label>
+          <input id="business" name="business" type="text" autocomplete="organization" />
+        </div></div><div class="field">
+          <label for="email">Email</label>
+          <input id="email" name="email" type="email" autocomplete="email" required />
+        </div>
+        
+        
+        <div class="field">
+          <label for="message">What would you like help with?</label>
+          <textarea id="message" name="message" required></textarea>
+        </div>
+        <div class="form-row">
+          <button type="submit" class="btn" id="send-btn">Send</button>
+          <p id="form-status" role="status" aria-live="polite"></p>
+        </div>
+      </form>
+</div></section>
+</main>
+
+<footer>
+  <div class="wrap footer-inner">
+    <p>© <span id="year">2026</span> Zero1 Ventures LLC, doing business as Zero1 Labs, Tampa Bay, Florida</p>
+    <div class="footer-links">
+      <a href="/privacy.html">Privacy</a>
+      <a href="mailto:contact@zero1co.com">contact@zero1co.com</a>
+    </div>
+  </div>
+</footer>
+
+<script>
+  document.getElementById('year').textContent = new Date().getFullYear();
+
+  const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  // Mobile menu closes after a tap
+  document.querySelectorAll('.mobile-menu-panel a').forEach((link) => link.addEventListener('click', () => {
+    link.closest('details').open = false;
+  }));
+  // Hero desk: slips start messy, then sort themselves once. The button lets visitors replay it.
+  (function () {
+    const desk = document.getElementById('desk'), btn = document.getElementById('desk-btn');
+    const label = () => { btn.textContent = desk.classList.contains('messy') ? 'Clear the desk' : 'Mess up the desk'; };
+    btn.addEventListener('click', () => { clearTimeout(t); desk.classList.toggle('messy'); label(); });
+    let t = 0;
+    if (reduceMotion) return;
+    desk.classList.add('messy'); label();
+    t = setTimeout(() => { desk.classList.remove('messy'); label(); }, 1700);
+  })();
+
+  // Industry ideas
+  const IDEAS = {
+    home: [
+      ['Make booking easier', 'Let customers book an available time or send a request for your team to confirm.'],
+      ['Answer the same questions for you', 'Pricing ranges, service area, hours and what to expect.'],
+      ['Follow up on open estimates', 'Friendly check-ins so quotes don\'t go cold.'],
+      ['Ask for reviews after each job', 'A short message at the right moment, every time.'],
+    ],
+    health: [
+      ['Answer new-client questions', 'Fees, insurance, telehealth and how to get started.'],
+      ['Organize new inquiries', 'Route general questions to your team without collecting health details.'],
+      ['Cut no-shows with reminders', 'Automatic reminders before each appointment.'],
+      ['A policy assistant for your staff', 'Quick answers from your own procedures and handbook.'],
+    ],
+    pro: [
+      ['Qualify inquiries before the call', 'Know what someone needs before you pick up the phone.'],
+      ['Draft routine emails and documents', 'First drafts from your templates, ready for your review.'],
+      ['Chase missing client paperwork', 'Polite, automatic reminders until it\'s in.'],
+      ['Search your own know-how', 'An assistant over your procedures, forms and past work.'],
+    ],
+    retail: [
+      ['Answer hours, menu and stock questions', 'Day or night, in your words.'],
+      ['Take catering and event inquiries', 'Collect the date, headcount and details, then alert you.'],
+      ['Summarize your reviews', 'See what customers love and what to fix, at a glance.'],
+      ['Reorder before you run out', 'Alerts when popular items run low.'],
+    ],
+    creative: [
+      ['Track orders across vendors', 'One view of what\'s ordered, shipped and late.'],
+      ['Chase client approvals', 'Automatic nudges so proofs don\'t sit in inboxes.'],
+      ['Draft status updates for you', 'Weekly client updates written from your project notes.'],
+      ['Keep brand details on hand', 'Ask for a client\'s colors, fonts or specs and get them instantly.'],
+    ],
+  };
+  const list = document.getElementById('ideas-list');
+  const chips = document.querySelectorAll('.chips button');
+  const esc = (s) => s.replace(/[&<>]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;' }[c]));
+  function showIdeas(key) {
+    chips.forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.ind === key)));
+    list.innerHTML = IDEAS[key].map((it, i) => '<li class="' + ['canary', 'pink', 'mint', 'blue'][i] + '"><b>' + esc(it[0]) + '</b><span>' + esc(it[1]) + '</span></li>').join('');
+  }
+  chips.forEach((b) => b.addEventListener('click', () => showIdeas(b.dataset.ind)));
+  showIdeas('home');
+
+  // Hero demo: a scripted booking conversation on a loop
+  (function () {
+    const chat = document.getElementById('demo-chat');
+    const toast = document.getElementById('demo-toast');
+    const add = (html, cls) => { const d = document.createElement('div'); if (cls) d.className = cls; d.innerHTML = html; chat.appendChild(d); while (chat.scrollHeight > chat.clientHeight + 4 && chat.children.length > 1) chat.removeChild(chat.firstChild); return d; };
+    const wait = (ms) => new Promise((r) => setTimeout(r, ms));
+    let visible = true;
+    if ('IntersectionObserver' in window) new IntersectionObserver((e) => { visible = e[0].isIntersecting; }).observe(chat);
+    const until = async () => { while (!visible || document.hidden) await wait(400); };
+
+    function finalState() {
+      chat.innerHTML = '';
+      add("My AC's blowing warm air. Can someone come out Tuesday?", 'msg u');
+      add('Sorry about that! A repair visit is $79, credited toward the repair. Here\'s what\'s open Tuesday:', 'msg z');
+      add('<span>8:00 AM</span><span class="on">9:00 AM</span><span>1:00 PM</span>', 'slots');
+      add('<b>Repair visit</b><div>Tue · 9:00 AM · Seminole Heights</div><div class="go done">Booked ✓</div>', 'card');
+      toast.classList.add('show');
+    }
+    if (reduceMotion) { finalState(); return; }
+
+    async function typing(ms) { const t = add('<i></i><i></i><i></i>', 'typing'); await wait(ms); t.remove(); }
+    async function run() {
+      for (;;) {
+        await until();
+        chat.innerHTML = ''; toast.classList.remove('show');
+        await wait(700);
+        add("My AC's blowing warm air. Can someone come out Tuesday?", 'msg u');
+        await wait(600); await typing(1300);
+        add('Sorry about that! A repair visit is $79, credited toward the repair. Here\'s what\'s open Tuesday:', 'msg z');
+        await wait(500);
+        const s = add('<span>8:00 AM</span><span>9:00 AM</span><span>1:00 PM</span>', 'slots');
+        await wait(1500); s.children[1].classList.add('on');
+        await wait(700); await typing(900);
+        const c = add('<b>Repair visit</b><div>Tue · 9:00 AM · Seminole Heights</div><div class="go">Confirm</div>', 'card');
+        await wait(1600); const go = c.querySelector('.go'); go.textContent = 'Booked ✓'; go.classList.add('done');
+        await wait(500); toast.classList.add('show');
+        await wait(4500);
+      }
+    }
+    run();
+  })();
+
+
+  // "Try our assistant" links open the Zorah chat once it has loaded
+  document.querySelectorAll('[data-open-zorah]').forEach((el) => {
+    el.addEventListener('click', (e) => {
+      if (window.Zorah && typeof window.Zorah.open === 'function') { e.preventDefault(); window.Zorah.open(); }
+    });
+  });
+
+  const form = document.getElementById('contact-form');
+  const status = document.getElementById('form-status');
+  const btn = document.getElementById('send-btn');
+
+  function setStatus(text, kind) {
+    status.textContent = text;
+    status.className = kind || '';
+  }
+
+  form.addEventListener('submit', async (e) => {
+    e.preventDefault();
+
+    const name = form.elements.namedItem("name").value.trim();
+    const email = form.elements.namedItem("email").value.trim();
+    const message = form.elements.namedItem("message").value.trim();
+    if (!name || !message || !/^\S+@\S+\.\S+$/.test(email)) {
+      setStatus('Add your name, a valid email and a short message.', 'err');
+      return;
+    }
+
+    btn.disabled = true;
+    btn.textContent = 'Sending…';
+    setStatus('');
+
+    try {
+      const res = await fetch('https://api.web3forms.com/submit', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' },
+        body: JSON.stringify(Object.fromEntries(new FormData(form)))
+      });
+      const data = await res.json();
+      if (!res.ok || !data.success) throw new Error(data.message || 'Request failed');
+      form.reset();
+      setStatus("Message sent. We'll reply to " + email + '.', 'ok');
+    } catch (err) {
+      setStatus('Your message wasn’t sent. Try again, or email contact@zero1co.com.', 'err');
+    } finally {
+      btn.disabled = false;
+      btn.textContent = 'Send';
+    }
+  });
+</script>
+
+<script src="/zorah/widget.v2.js?v=20261213a" defer
+  data-theme="auto"
+  data-key="zpw_zero1_70bf1df8929715ba68e06f0b"
+  data-title="Zero1 Labs"
+  data-avatar="https://www.zero1co.com/z1-icon.svg"
+  data-badge="AI"
+  data-greeting="Hi! I'm Zorah, Zero1 Labs' AI assistant. Ask me what we do or whether we can help your business. I can also set up a free consult call for you."
+  data-hide-while=".hero-wrap"
+  data-label="Ask Zorah"
+  data-teaser="Wondering if AI could help your business? Ask me."
+  data-teaser-delay="15"
+  data-suggestions="What does Zero1 Labs do?|Can you help a business that misses calls?|Set up a free consult call"
+  data-color="#0D121B"
+  data-accent="#2563FF"
+  data-launcher-color="#2563FF"
+  data-ink="#0D121B"
+  data-font="'Schibsted Grotesk'"
+  data-heading-font="'Schibsted Grotesk'"
+  data-support-email="contact@zero1co.com"
+  data-privacy-url="https://www.zero1co.com/privacy.html#website-assistant"
+  data-consent="Hi, I'm Zorah, Zero1 Labs' AI assistant. I can make mistakes, so double-check anything important. Chats are kept for 30 days and may be reviewed to improve answers. Please don't share passwords or payment details."></script>
+
+</body>
+</html>
