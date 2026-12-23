@@ -86,8 +86,10 @@
 (function(){
   // Real logins (Dec 2026): Supabase Auth email + password. Leads are read through RLS (tenant members only)
   // and status changes go through the set_lead_status function. No shared password or API key in the browser.
-  const sb = window.supabase.createClient(window.DHI.supabaseUrl, window.DHI.publishableKey);
+  // Every data request names this page's business, so a login that belongs to several sees the right one.
   let tenantId = null;
+  const named = (url, o = {}) => { const h = new Headers(o.headers); if (tenantId && String(url).includes("/rest/v1/")) h.set("x-zorah-tenant", tenantId); return fetch(url, { ...o, headers: h }); };
+  const sb = window.supabase.createClient(window.DHI.supabaseUrl, window.DHI.publishableKey, { global: { fetch: named } });
   const NAMES = {general:"Home inspection",prelisting:"Pre-listing",warranty11:"11-month warranty",wind:"Wind mitigation",fourpoint:"4-point",wdo:"WDO",pool:"Pool & spa",sewer:"Sewer scope",rush:"EXPRESS requested",hud:"Manufactured (HUD)"};
   try { sessionStorage.removeItem("dhi_key"); } catch(e){} // old shared-password session
   let leads = [], filter = "all", selId = null;
